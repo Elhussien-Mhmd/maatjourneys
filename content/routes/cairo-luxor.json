@@ -1,0 +1,53 @@
+{
+  "slug": "cairo-luxor",
+  "from": {
+    "en": "Cairo",
+    "ar": "القاهرة",
+    "fr": "Le Caire",
+    "de": "Kairo",
+    "es": "El Cairo",
+    "it": "Il Cairo",
+    "ru": "Каир",
+    "zh": "开罗",
+    "ja": "カイロ",
+    "pt": "Cairo"
+  },
+  "to": {
+    "en": "Luxor",
+    "ar": "الأقصر",
+    "fr": "Louxor",
+    "de": "Luxor",
+    "es": "Lúxor",
+    "it": "Luxor",
+    "ru": "Луксор",
+    "zh": "卢克索",
+    "ja": "ルクソール",
+    "pt": "Luxor"
+  },
+  "summary": {
+    "en": "Direct overland private transfer down the Nile Valley highway with optional stops at Abydos or Dendera Temple.",
+    "ar": "توصيل بري خاص ومباشر عبر طريق الصعيد مع إمكانية التوقف في معبد أبيدوس أو دندرة.",
+    "fr": "Transfert privé direct le long de la vallée du Nil avec arrêt optionnel à Abydos ou Dendérah.",
+    "de": "Direkter Privattransfer entlang des Niltals mit optionalem Halt in Abydos oder Dendera.",
+    "es": "Traslado privado directo por el Valle del Nilo con paradas opcionales en Abidos o Dendera."
+  },
+  "distanceKm": 656,
+  "durationHours": "8–9h",
+  "pricing": {
+    "sedan": 135,
+    "minivan": 185,
+    "minibus": 250
+  },
+  "coordinates": {
+    "from": [30.0444, 31.2357],
+    "to": [25.6872, 32.6396]
+  },
+  "highlights": [
+    { "en": "Optional stop at Dendera Temple of Hathor", "ar": "توقف اختياري في معبد دندرة (حتحور)", "fr": "Arrêt optionnel au temple de Dendérah" },
+    { "en": "Rest stops along the Western Desert Highway", "ar": "استراحات مجهزة على الطريق الصحراوي الغربي", "fr": "Aires de repos sur l'autoroute du désert occidental" },
+    { "en": "Door-to-door hotel pickup & drop-off", "ar": "توصيل من باب الفندق إلى باب الفندق", "fr": "Prise en charge porte-à-porte à l'hôtel" }
+  ],
+  "providerIds": ["nile-horizon-cairo", "thebes-wheel-luxor"],
+  "image": "/images/sites/karnak-temple.jpg"
+}
+

@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCALES, getLocale, getTranslations, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const t = getTranslations(lang);
+
+const numbers = [
+  { label: t.emergency.touristPolice, dial: '126', note: '24/7 Multilingual Tourist Assistance' },
+  { label: t.emergency.ambulance, dial: '123', note: 'Medical Emergency' },
+  { label: t.emergency.police, dial: '122', note: 'Emergency Police' },
+  { label: t.emergency.fire, dial: '180', note: 'Civil Defense / Fire' },
+  { label: t.emergency.roadRescue, dial: '01221110000', note: 'Highway Emergency Rescue' },
+];
+---
+
+<BaseLayout lang={lang} title={t.nav.emergency}>
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <h1 class="font-display text-4xl font-bold text-[var(--lapis)] sm:text-5xl">
+      {t.emergency.title}
+    </h1>
+    <p class="mt-3 max-w-2xl text-base text-[var(--ink-muted)]">
+      {t.emergency.subtitle}
+    </p>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      {
+        numbers.map((item) => (
+          <a
+            href={`tel:${item.dial}`}
+            class="flex items-center justify-between gap-4 rounded-2xl border border-[var(--border-sand)] bg-[var(--surface)] p-5 shadow-2xs transition hover:border-[var(--terracotta)]"
+          >
+            <div>
+              <p class="font-semibold text-[var(--lapis)]">{item.label}</p>
+              <p class="mt-0.5 text-xs text-[var(--ink-muted)]">{item.note}</p>
+            </div>
+            <span class="rounded-xl bg-[var(--terracotta)] px-4 py-2 font-mono text-lg font-bold text-white" dir="ltr">
+              {item.dial}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-[var(--gold)]/50 bg-[var(--bg-sand)]/70 p-6">
+      <h2 class="font-display text-2xl font-bold text-[var(--lapis)]">{t.emergency.embassyNote}</h2>
+      <p class="mt-2 text-sm leading-relaxed text-[var(--ink)]">{t.emergency.embassyDesc}</p>
+    </div>
+  </div>
+</BaseLayout>
+

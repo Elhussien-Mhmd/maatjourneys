@@ -1,0 +1,119 @@
+{
+  "brand": {
+    "name": "Maat Journeys",
+    "tagline": "Faire Routen, zeitlose Tempel.",
+    "description": "Open-Source-Reiseführer für Ägypten: private Fahrten zwischen Gouvernements, antike Tempel und direkte WhatsApp-Buchung."
+  },
+  "nav": {
+    "home": "Start",
+    "routes": "Routen",
+    "sites": "Tempel & Orte",
+    "tours": "Touren",
+    "plan": "Reiseplan",
+    "emergency": "Notfall",
+    "contact": "Kontakt",
+    "menu": "Menü",
+    "language": "Sprache"
+  },
+  "hero": {
+    "eyebrow": "Open-Source Ägypten-Reisen · 10 Sprachen",
+    "title": "Ägypten im Gleichgewicht erleben.",
+    "subtitle": "Transparente Fahrten zwischen Gouvernements, Tempel-Guides und direkte WhatsApp-Buchung bei geprüften lokalen Fahrern — ohne Vermittlergebühren.",
+    "ctaRoutes": "Routen entdecken",
+    "ctaSites": "Tempel ansehen",
+    "ctaPlan": "Reiseplan erstellen"
+  },
+  "home": {
+    "featuredRoutesTitle": "Beliebte Strecken zwischen Städten",
+    "featuredRoutesSubtitle": "Private Limousinen, Minivans und Minibusse von Tür zu Tür mit klaren Richtpreisen.",
+    "featuredSitesTitle": "Berühmte Tempel & heilige Stätten",
+    "featuredSitesSubtitle": "Öffnungszeiten, Eintrittspreise, Kleiderordnung, Karten und Offline-Infos.",
+    "featuredToursTitle": "Ausgewählte Tages- & Mehrtagestouren",
+    "featuredToursSubtitle": "Flexible Programme direkt mit lokalen Guides und Agenturen bestätigt.",
+    "howItWorksTitle": "So funktioniert die WhatsApp-Buchung",
+    "step1Title": "1. Route & Fahrzeug wählen",
+    "step1Desc": "Städte, Datum, Personenanzahl und Fahrzeug auswählen und Preis schätzen lassen.",
+    "step2Title": "2. Über WhatsApp anfragen",
+    "step2Desc": "Eine vorausgefüllte Nachricht in Ihrer Sprache öffnet sich direkt beim geprüften Anbieter.",
+    "step3Title": "3. Bestätigen & vor Ort zahlen",
+    "step3Desc": "Abholung direkt absprechen — Bezahlung bei Ankunft oder per Zahlungslink.",
+    "viewAll": "Alle ansehen",
+    "fromPrice": "Ab"
+  },
+  "booking": {
+    "title": "Preis schätzen & per WhatsApp buchen",
+    "subtitle": "Sofortige Schätzung im Browser. Kein Konto oder Kreditkarte nötig.",
+    "travelDate": "Reisedatum",
+    "passengers": "Personen",
+    "vehicle": "Fahrzeugklasse",
+    "sedan": "Privatwagen (1–3)",
+    "minivan": "Privat-Minivan (4–7)",
+    "minibus": "HiAce Minibus (8–14)",
+    "roundTrip": "Hin- und Rückfahrt (15 % Rückfahrtrabatt)",
+    "withGuide": "Lizenzierten Guide hinzufügen (+35 $)",
+    "currency": "Währung",
+    "travelerName": "Ihr Name",
+    "notes": "Hotel / Flug / Hinweise (optional)",
+    "estimatedTotal": "Geschätzter Preis",
+    "estimateDisclaimer": "Richtpreis. Der Endpreis wird direkt per WhatsApp bestätigt.",
+    "bookWhatsApp": "Per WhatsApp buchen",
+    "fallbackEmail": "Kein WhatsApp? Per E-Mail anfragen",
+    "callProvider": "Anrufen",
+    "telegram": "Telegram",
+    "verifiedProvider": "Geprüfter lokaler Anbieter",
+    "dateError": "Bitte wählen Sie ein gültiges Reisedatum.",
+    "nameError": "Bitte geben Sie Ihren Namen ein."
+  },
+  "sites": {
+    "hours": "Öffnungszeiten",
+    "tickets": "Eintrittspreise",
+    "dressCode": "Kleiderordnung & Etikette",
+    "bestTime": "Beste Besuchszeit",
+    "governorate": "Gouvernement",
+    "saveFavorite": "Im Reiseplan speichern",
+    "savedFavorite": "Im Reiseplan gespeichert",
+    "locationMap": "Standortkarte"
+  },
+  "routes": {
+    "distance": "Entfernung",
+    "duration": "Fahrzeit",
+    "highlights": "Stopps & Highlights unterwegs",
+    "providersTitle": "Geprüfte Anbieter auf dieser Strecke"
+  },
+  "plan": {
+    "title": "Ihr Ägypten-Reiseplan",
+    "subtitle": "Lokal im Browser gespeichert und offline verfügbar. Als Link teilen oder per WhatsApp senden.",
+    "empty": "Noch keine Orte oder Routen gespeichert. Tippen Sie auf „Im Reiseplan speichern“.",
+    "copyShareLink": "Teilen-Link kopieren",
+    "copied": "Link kopiert!",
+    "clearAll": "Reiseplan leeren",
+    "sendPlanWhatsApp": "Plan per WhatsApp senden"
+  },
+  "emergency": {
+    "title": "Notrufnummern & Touristenhilfe in Ägypten",
+    "subtitle": "Diese Seite funktioniert nach dem ersten Besuch auch offline.",
+    "touristPolice": "Touristen- & Altertümerpolizei",
+    "ambulance": "Rettungsdienst",
+    "police": "Polizei",
+    "fire": "Feuerwehr",
+    "roadRescue": "Pannenhilfe / Autobahnnotruf",
+    "embassyNote": "Hinweis zu Botschaften",
+    "embassyDesc": "Die meisten Botschaften befinden sich in Zamalek und Garden City in Kairo. Bewahren Sie eine Offline-Kopie Ihres Reisepasses auf."
+  },
+  "contact": {
+    "title": "Kontakt & Open-Source-Beiträge",
+    "subtitle": "Schreiben Sie uns per E-Mail oder tragen Sie Routen, Tempel und Übersetzungen auf GitHub bei.",
+    "emailLabel": "E-Mail-Adresse",
+    "messageLabel": "Nachricht",
+    "sendEmail": "Anfrage senden",
+    "emailError": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "messageError": "Bitte schreiben Sie eine kurze Nachricht.",
+    "submitted": "Ihr E-Mail-Programm wird mit der vorausgefüllten Nachricht geöffnet."
+  },
+  "footer": {
+    "openSource": "Open Source unter der MIT-Lizenz.",
+    "contribute": "Auf GitHub mitwirken",
+    "offlineReady": "Offline-fähige PWA"
+  }
+}
+

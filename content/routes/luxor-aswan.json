@@ -1,0 +1,53 @@
+{
+  "slug": "luxor-aswan",
+  "from": {
+    "en": "Luxor",
+    "ar": "الأقصر",
+    "fr": "Louxor",
+    "de": "Luxor",
+    "es": "Lúxor",
+    "it": "Luxor",
+    "ru": "Луксор",
+    "zh": "卢克索",
+    "ja": "ルクソール",
+    "pt": "Luxor"
+  },
+  "to": {
+    "en": "Aswan",
+    "ar": "أسوان",
+    "fr": "Assouan",
+    "de": "Assuan",
+    "es": "Asuán",
+    "it": "Assuan",
+    "ru": "Асуан",
+    "zh": "阿斯旺",
+    "ja": "アスワン",
+    "pt": "Assuã"
+  },
+  "summary": {
+    "en": "Scenic Upper Egypt Nile road connecting Luxor and Aswan — ideal for visiting Edfu and Kom Ombo temples along the way.",
+    "ar": "طريق النيل الخلاب في صعيد مصر بين الأقصر وأسوان — مثالي لزيارة معبدي إدفو وكوم أمبو على الطريق.",
+    "fr": "Route panoramique de Haute-Égypte entre Louxor et Assouan, idéale pour visiter Edfou et Kom Ombo.",
+    "de": "Malerische Nilstrecke zwischen Luxor und Assuan — ideal mit Stopps in Edfu und Kom Ombo.",
+    "es": "Ruta panorámica del Alto Egipto entre Lúxor y Asuán, perfecta para visitar Edfu y Kom Ombo."
+  },
+  "distanceKm": 238,
+  "durationHours": "3.5–4h (7h with temple stops)",
+  "pricing": {
+    "sedan": 70,
+    "minivan": 95,
+    "minibus": 135
+  },
+  "coordinates": {
+    "from": [25.6872, 32.6396],
+    "to": [24.0889, 32.8998]
+  },
+  "highlights": [
+    { "en": "Temple of Horus at Edfu (most intact temple in Egypt)", "ar": "معبد حورس في إدفو (أكثر معابد مصر اكتمالاً)", "fr": "Temple d'Horus à Edfou" },
+    { "en": "Double Temple of Kom Ombo overlooking the Nile", "ar": "معبد كوم أمبو المزدوج المطل على النيل", "fr": "Double temple de Kom Ombo" },
+    { "en": "Flexible waiting time at each archaeological stop", "ar": "وقت انتظار مرن عند كل معبد", "fr": "Temps d'attente flexible à chaque site" }
+  ],
+  "providerIds": ["thebes-wheel-luxor", "nubia-routes-aswan"],
+  "image": "/images/sites/philae-temple.jpg"
+}
+

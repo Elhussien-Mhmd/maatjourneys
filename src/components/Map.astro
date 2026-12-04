@@ -1,0 +1,107 @@
+---
+interface Props {
+  id?: string;
+  lat: number;
+  lng: number;
+  label: string;
+  toLat?: number;
+  toLng?: number;
+  toLabel?: string;
+  zoom?: number;
+}
+
+const {
+  id = `map-${Math.random().toString(36).slice(2, 8)}`,
+  lat,
+  lng,
+  label,
+  toLat,
+  toLng,
+  toLabel,
+  zoom = 12,
+} = Astro.props;
+---
+
+<div class="overflow-hidden rounded-2xl border border-[var(--border-sand)] bg-[var(--bg-sand)] shadow-xs">
+  <div
+    id={id}
+    class="maat-map h-72 w-full sm:h-80"
+    data-lat={lat}
+    data-lng={lng}
+    data-label={label}
+    data-to-lat={toLat}
+    data-to-lng={toLng}
+    data-to-label={toLabel}
+    data-zoom={zoom}
+    role="region"
+    aria-label={label}
+  ></div>
+</div>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  document.querySelectorAll<HTMLElement>('.maat-map').forEach((el) => {
+    if (el.dataset.initialized === 'true') return;
+    el.dataset.initialized = 'true';
+
+    const lat = Number(el.dataset.lat);
+    const lng = Number(el.dataset.lng);
+    const label = el.dataset.label || 'Egypt';
+    const zoom = Number(el.dataset.zoom || 12);
+    const hasTo = el.dataset.toLat !== undefined && el.dataset.toLng !== undefined;
+
+    const map = L.map(el, { scrollWheelZoom: false }).setView([lat, lng], zoom);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(map);
+
+    const startMarker = L.circleMarker([lat, lng], {
+      radius: 9,
+      color: '#173753',
+      weight: 3,
+      fillColor: '#B8862D',
+      fillOpacity: 0.95,
+    })
+      .addTo(map)
+      .bindPopup(label);
+
+    if (hasTo) {
+      const toLat = Number(el.dataset.toLat);
+      const toLng = Number(el.dataset.toLng);
+      const toLabel = el.dataset.toLabel || 'Destination';
+
+      const endMarker = L.circleMarker([toLat, toLng], {
+        radius: 9,
+        color: '#173753',
+        weight: 3,
+        fillColor: '#A84A2E',
+        fillOpacity: 0.95,
+      })
+        .addTo(map)
+        .bindPopup(toLabel);
+
+      const line = L.polyline(
+        [
+          [lat, lng],
+          [toLat, toLng],
+        ],
+        {
+          color: '#173753',
+          weight: 3,
+          dashArray: '8 8',
+        },
+      ).addTo(map);
+
+      map.fitBounds(line.getBounds().pad(0.25));
+      startMarker.openPopup();
+      void endMarker;
+    } else {
+      startMarker.openPopup();
+    }
+  });
+</script>
+

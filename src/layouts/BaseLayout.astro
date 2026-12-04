@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import {
+  LOCALES,
+  getDir,
+  getTranslations,
+  switchLocalePath,
+  type Locale,
+} from '../lib/i18n';
+import { DEFAULT_THEME, GOOGLE_FONTS_URL } from '../lib/theme';
+
+interface Props {
+  lang: Locale;
+  title?: string;
+  description?: string;
+}
+
+const { lang, title, description } = Astro.props;
+const t = getTranslations(lang);
+const dir = getDir(lang);
+const pageTitle = title ? `${title} · ${t.brand.name}` : `${t.brand.name} — ${t.brand.tagline}`;
+const pageDescription = description ?? t.brand.description;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://maatjourneys.com');
+---
+
+<!doctype html>
+<html lang={lang} dir={dir} data-theme={DEFAULT_THEME}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#132E47" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="canonical" href={canonicalUrl.href} />
+
+    {
+      LOCALES.map((code) => (
+        <link
+          rel="alternate"
+          hreflang={code}
+          href={new URL(switchLocalePath(Astro.url.pathname, code), Astro.site ?? 'https://maatjourneys.com').href}
+        />
+      ))
+    }
+
+    <script is:inline define:vars={{ defaultTheme: DEFAULT_THEME }}>
+      (function () {
+        try {
+          var saved = localStorage.getItem('maat_theme_v1');
+          if (saved) document.documentElement.setAttribute('data-theme', saved);
+          else document.documentElement.setAttribute('data-theme', defaultTheme);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={GOOGLE_FONTS_URL} rel="stylesheet" />
+  </head>
+  <body class="flex min-h-dvh flex-col antialiased">
+    <Header lang={lang} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+      if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+        const script = document.createElement('script');
+        script.type = 'module';
+        script.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+        document.head.appendChild(script);
+      }
+    </script>
+  </body>
+</html>

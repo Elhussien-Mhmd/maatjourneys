@@ -1,0 +1,45 @@
+{
+  "slug": "aswan-philae-nubia",
+  "title": {
+    "en": "Aswan Heritage: Philae Island, High Dam & Nubian Village",
+    "ar": "تراث أسوان: معبد فيلة، السد العالي والقرية النوبية",
+    "fr": "Patrimoine d'Assouan : Philae, Haut Barrage & Village Nubien",
+    "de": "Assuan Erbe: Insel Philae, Hochdamm & Nubisches Dorf",
+    "es": "Esencia de Asuán: Filae, Gran Presa y Pueblo Nubio",
+    "it": "Tesori di Assuan: Philae, Alta Diga e Villaggio Nubiano",
+    "ru": "Наследие Асуана: Филы, Высотная плотина и Нубийская деревня",
+    "zh": "阿斯旺风情：菲莱岛、高坝与努比亚村",
+    "ja": "アスワン遺産巡り：フィラエ島・ハイダム・ヌビア村",
+    "pt": "Patrimônio de Assuã: Filas, Alta Represa e Vila Núbia"
+  },
+  "summary": {
+    "en": "Experience Nubian hospitality, granite Nile islands, and the serene Temple of Isis with local Aswan drivers.",
+    "ar": "عِش كرم الضيافة النوبية وجزر النيل الجرانيتية ومعبد إيزيس الهادئ مع سائقين من أهل أسوان.",
+    "fr": "Découvrez l'hospitalité nubienne, les îles granitiques du Nil et le temple d'Isis."
+  },
+  "duration": {
+    "en": "Half to full day (6 hours)",
+    "ar": "نصف إلى يوم كامل (٦ ساعات)",
+    "fr": "Demi-journée à journée (6h)"
+  },
+  "startCity": {
+    "en": "Aswan",
+    "ar": "أسوان",
+    "fr": "Assouan"
+  },
+  "basePriceUsd": 55,
+  "highlights": [
+    { "en": "Philae Temple on Agilkia Island", "ar": "معبد فيلة على جزيرة أجيليكا" },
+    { "en": "Unfinished Obelisk granite quarry", "ar": "المسلة الناقصة بمحجر الجرانيت" },
+    { "en": "Colorful Gharb Soheil Nubian village tea & sunset", "ar": "قرية غرب سهيل النوبية وشاي الغروب" }
+  ],
+  "includes": [
+    { "en": "Private Nubian driver & A/C vehicle", "ar": "سائق نوبي خاص وسيارة مكيفة" },
+    { "en": "Marina drop-off & pickup coordination", "ar": "تنظيم التوصيل إلى مرسى القوارب والعودة" }
+  ],
+  "providerId": "nubia-routes-aswan",
+  "lat": 24.0889,
+  "lng": 32.8998,
+  "image": "/images/tours/aswan-philae-nubia.jpg"
+}
+

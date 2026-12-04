@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    accent-color: var(--color-primary);
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-arabic-body);
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-monumental);
+  }
+
+  h3, .font-editorial {
+    font-family: var(--font-editorial);
+    letter-spacing: -0.005em;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-display,
+  html[dir="rtl"] .font-editorial {
+    font-family: var(--font-arabic-display);
+    letter-spacing: 0;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background-image:
+      radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 44%),
+      radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 46%);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.frieze-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent) 20%,
+    var(--color-border) 50%,
+    var(--color-accent) 80%,
+    transparent
+  );
+}
+
+/* Accessible visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Modern Web Guidance: Forms & post-interaction validation */
+.maat-input,
+.maat-select,
+.maat-textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-block-size: 48px;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  padding-inline: 0.875rem;
+  padding-block: 0.625rem;
+  color: var(--color-ink);
+  inline-size: 100%;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.maat-input:is(:user-invalid, .user-invalid-fallback),
+.maat-select:is(:user-invalid, .user-invalid-fallback),
+.maat-textarea:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #c62828;
+  background-color: color-mix(in srgb, #c62828 8%, var(--color-surface));
+}
+
+.maat-input:is(:user-valid, .user-valid-fallback),
+.maat-select:is(:user-valid, .user-valid-fallback),
+.maat-textarea:is(:user-valid, .user-valid-fallback) {
+  border-color: #1b6e37;
+}
+
+.field-error {
+  display: none;
+  color: #c62828;
+  font-size: 0.875rem;
+  margin-block-start: 0.35rem;
+}
+
+:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: block;
+}
+
+/* Popover baseline + fallback compatibility */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.nav-popover {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.5rem;
+  inset-inline-end: 1rem;
+  inline-size: min(88dvw, 21rem);
+  max-block-size: calc(100dvh - 6rem);
+  overflow: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  padding: 0.75rem;
+  box-shadow: var(--shadow-elevated);
+  color: var(--color-ink);
+}
+
+.nav-popover::backdrop {
+  background: rgba(11, 29, 46, 0.35);
+}
+
+/* Current page indicator (non-color cue per WCAG 1.4.1) */
+.nav-link[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .reveal {
+    animation: fade-up 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .reveal-delay-1 {
+    animation-delay: 100ms;
+  }
+  .reveal-delay-2 {
+    animation-delay: 200ms;
+  }
+}

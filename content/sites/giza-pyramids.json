@@ -1,0 +1,69 @@
+{
+  "slug": "giza-pyramids",
+  "name": {
+    "en": "Giza Plateau & Great Sphinx",
+    "ar": "أهرامات الجيزة وأبو الهول",
+    "fr": "Plateau de Gizeh & Grand Sphinx",
+    "de": "Pyramiden von Gizeh & Sphinx",
+    "es": "Pirámides de Guiza y Gran Esfinge",
+    "it": "Piramidi di Giza e Grande Sfinge",
+    "ru": "Пирамиды Гизы и Большой Сфинкс",
+    "zh": "吉萨金字塔群与狮身人面像",
+    "ja": "ギザの三大ピラミッドとスフィンクス",
+    "pt": "Pirâmides de Gizé e Grande Esfinge"
+  },
+  "governorate": {
+    "en": "Giza",
+    "ar": "الجيزة",
+    "fr": "Gizeh",
+    "de": "Gizeh",
+    "es": "Guiza",
+    "it": "Giza",
+    "ru": "Гиза",
+    "zh": "吉萨",
+    "ja": "ギザ",
+    "pt": "Gizé"
+  },
+  "era": {
+    "en": "Old Kingdom, 4th Dynasty (c. 2580–2510 BCE)",
+    "ar": "الدولة القديمة، الأسرة الرابعة (حوالي ٢٥٨٠–٢٥١٠ ق.م)",
+    "fr": "Ancien Empire, IVe dynastie (v. 2580–2510 av. J.-C.)",
+    "de": "Altes Reich, 4. Dynastie (ca. 2580–2510 v. Chr.)"
+  },
+  "summary": {
+    "en": "The last surviving Wonder of the Ancient World: the Great Pyramid of Khufu, Khafre, Menkaure, and the limestone Great Sphinx.",
+    "ar": "آخر عجائب الدنيا السبع القديمة الباقية: أهرامات خوفو وخفرع ومنقرع وتمثال أبو الهول العظيم.",
+    "fr": "La dernière merveille du monde antique encore debout : Khéops, Khéphren, Mykérinos et le Grand Sphinx.",
+    "de": "Das letzte erhaltene Weltwunder der Antike: die Pyramiden von Cheops, Chephren, Mykerinos und die Große Sphinx."
+  },
+  "history": {
+    "en": "Built over 4,500 years ago on the western edge of the Nile floodplain, the Giza necropolis represents the peak of Old Kingdom pyramid engineering. Enter via the new Grand Egyptian Museum–Fayoum Road visitor gate for electric shuttle access across the plateau.",
+    "ar": "بُنيت جبانة الجيزة قبل أكثر من ٤٥٠٠ عام على الحافة الغربية لوادي النيل، وتمثل ذروة الهندسة المعمارية في الدولة القديمة. يُنصح بالدخول عبر بوابة الزوار الحديثة على طريق الفيوم للاستفادة من الحافلات الكهربائية الداخلية.",
+    "fr": "Érigée il y a plus de 4 500 ans, la nécropole de Gizeh incarne l'apogée de l'architecture de l'Ancien Empire."
+  },
+  "hours": {
+    "en": "Daily 07:00 – 17:00 (winter) · 07:00 – 18:00 (summer)",
+    "ar": "يومياً ٠٧:٠٠ – ١٧:٠٠ شتاءً · ٠٧:٠٠ – ١٨:٠٠ صيفاً",
+    "fr": "Tous les jours 07h00 – 17h00 (hiver)"
+  },
+  "ticketPrice": {
+    "en": "Plateau: ~700 EGP · Great Pyramid interior: +1500 EGP (card only)",
+    "ar": "دخول المنطقة: ~٧٠٠ ج.م للأجانب · ٦٠ ج.م للمصريين (الدفع بالبطاقة)",
+    "fr": "Plateau : ~700 EGP · Intérieur Khéops : +1500 EGP"
+  },
+  "dressCode": {
+    "en": "Closed walking shoes for sandy stone paths, sunglasses, and water.",
+    "ar": "حذاء مغلق مريح للمشي على الحجر والرمل، نظارة شمسية، ومياه.",
+    "fr": "Chaussures fermées, lunettes de soleil et eau."
+  },
+  "bestTime": {
+    "en": "07:00–09:30 AM before tour buses arrive",
+    "ar": "٠٧:٠٠–٠٩:٣٠ صباحاً قبل وصول الأفواج",
+    "fr": "07h00–09h30 avant les cars touristiques"
+  },
+  "lat": 29.9792,
+  "lng": 31.1342,
+  "image": "/images/sites/giza-pyramids.jpg",
+  "accentColor": "#A84A2E"
+}
+

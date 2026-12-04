@@ -1,0 +1,119 @@
+{
+  "brand": {
+    "name": "Maat Journeys",
+    "tagline": "Honest routes, timeless temples.",
+    "description": "Open-source Egypt travel guide for governorate-to-governorate private rides, ancient temples, and direct WhatsApp booking with verified local drivers."
+  },
+  "nav": {
+    "home": "Home",
+    "routes": "Routes",
+    "sites": "Temples & Sites",
+    "tours": "Tours",
+    "plan": "Itinerary",
+    "emergency": "Emergency",
+    "contact": "Contact",
+    "menu": "Menu",
+    "language": "Language"
+  },
+  "hero": {
+    "eyebrow": "Open-Source Egypt Travel · 10 Languages",
+    "title": "Travel Egypt in balance.",
+    "subtitle": "Transparent governorate-to-governorate rides, ancient temple guides, and direct WhatsApp booking with verified Egyptian drivers — zero middleman fees.",
+    "ctaRoutes": "Explore Routes",
+    "ctaSites": "Discover Temples",
+    "ctaPlan": "Build Itinerary"
+  },
+  "home": {
+    "featuredRoutesTitle": "Popular Governorate Routes",
+    "featuredRoutesSubtitle": "Door-to-door private cars, minivans, and minibuses across Egypt with upfront estimates.",
+    "featuredSitesTitle": "Iconic Temples & Sacred Sites",
+    "featuredSitesSubtitle": "Opening hours, ticket prices, dress codes, maps, and offline-ready historical notes.",
+    "featuredToursTitle": "Curated Day & Multi-Day Tours",
+    "featuredToursSubtitle": "Flexible itineraries confirmed directly with local agencies and Egyptologists.",
+    "howItWorksTitle": "How Direct WhatsApp Booking Works",
+    "step1Title": "1. Pick your route & vehicle",
+    "step1Desc": "Select cities, travel date, passenger count, and vehicle class to see an instant estimate.",
+    "step2Title": "2. Tap Book via WhatsApp",
+    "step2Desc": "A pre-filled message opens in your language directly with a verified local provider.",
+    "step3Title": "3. Confirm & pay on arrival",
+    "step3Desc": "Agree on pickup details directly — pay in cash on arrival or via a provider payment link.",
+    "viewAll": "View all",
+    "fromPrice": "From"
+  },
+  "booking": {
+    "title": "Estimate & Book via WhatsApp",
+    "subtitle": "Instant browser estimate. No account or credit card required.",
+    "travelDate": "Travel date",
+    "passengers": "Passengers",
+    "vehicle": "Vehicle class",
+    "sedan": "Private Sedan (1–3)",
+    "minivan": "Private Minivan (4–7)",
+    "minibus": "HiAce Minibus (8–14)",
+    "roundTrip": "Round trip (15% return savings)",
+    "withGuide": "Add licensed local guide (+$35)",
+    "currency": "Display currency",
+    "travelerName": "Your name",
+    "notes": "Pickup hotel / flight / notes (optional)",
+    "estimatedTotal": "Estimated price",
+    "estimateDisclaimer": "Indicative estimate. Final price is confirmed directly with the driver on WhatsApp.",
+    "bookWhatsApp": "Book via WhatsApp",
+    "fallbackEmail": "No WhatsApp? Request by Email",
+    "callProvider": "Call",
+    "telegram": "Telegram",
+    "verifiedProvider": "Verified local provider",
+    "dateError": "Please choose a valid travel date.",
+    "nameError": "Please enter your name so the provider can greet you."
+  },
+  "sites": {
+    "hours": "Opening hours",
+    "tickets": "Ticket prices",
+    "dressCode": "Dress code & etiquette",
+    "bestTime": "Best time to visit",
+    "governorate": "Governorate",
+    "saveFavorite": "Save to Itinerary",
+    "savedFavorite": "Saved in Itinerary",
+    "locationMap": "Location Map"
+  },
+  "routes": {
+    "distance": "Distance",
+    "duration": "Driving time",
+    "highlights": "Stops & highlights along the way",
+    "providersTitle": "Verified Providers on This Route"
+  },
+  "plan": {
+    "title": "Your Egypt Itinerary",
+    "subtitle": "Saved locally in your browser for offline use. Share your plan as a link or send it to a driver on WhatsApp.",
+    "empty": "You haven't saved any temples, routes, or tours yet. Tap 'Save to Itinerary' on any page to build your trip.",
+    "copyShareLink": "Copy shareable link",
+    "copied": "Link copied!",
+    "clearAll": "Clear itinerary",
+    "sendPlanWhatsApp": "Send itinerary via WhatsApp"
+  },
+  "emergency": {
+    "title": "Egypt Emergency & Tourist Help",
+    "subtitle": "Keep these numbers handy — this page works offline once visited.",
+    "touristPolice": "Tourist & Antiquities Police",
+    "ambulance": "Ambulance",
+    "police": "General Police",
+    "fire": "Fire Department",
+    "roadRescue": "Highway & Road Rescue",
+    "embassyNote": "Embassy Directory Note",
+    "embassyDesc": "Most embassies are located in Zamalek and Garden City, Cairo. Always keep a photo of your passport and entry visa offline on your phone."
+  },
+  "contact": {
+    "title": "Contact & Open-Source Contributions",
+    "subtitle": "Reach us by email if you don't use WhatsApp, or contribute routes, temples, and translations on GitHub.",
+    "emailLabel": "Email address",
+    "messageLabel": "Message",
+    "sendEmail": "Send inquiry",
+    "emailError": "Enter a valid email address like you@example.com.",
+    "messageError": "Please write a short message with your travel details.",
+    "submitted": "Opening your email client with your message pre-filled. You can also connect Formspree or Web3Forms in production."
+  },
+  "footer": {
+    "openSource": "Open source under the MIT License.",
+    "contribute": "Contribute on GitHub",
+    "offlineReady": "Offline-ready PWA"
+  }
+}
+

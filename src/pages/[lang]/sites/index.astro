@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  LOCALES,
+  getLocale,
+  getLocalizedText,
+  getTranslations,
+  localizePath,
+  type Locale,
+} from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const t = getTranslations(lang);
+const sites = await getCollection('sites');
+---
+
+<BaseLayout lang={lang} title={t.nav.sites}>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <span class="cartouche-badge text-[var(--color-primary)]">{t.nav.sites}</span>
+    <h1 class="mt-3 font-display text-4xl font-bold text-[var(--color-primary)] sm:text-5xl">
+      {t.home.featuredSitesTitle}
+    </h1>
+    <p class="mt-3 max-w-2xl text-base text-[var(--color-ink-muted)]">
+      {t.home.featuredSitesSubtitle}
+    </p>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      {
+        sites.map(({ data: site }) => (
+          <a href={localizePath(`/sites/${site.slug}`, lang)} class="temple-card group flex flex-col">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-sand)]">
+              <img
+                src={site.image}
+                alt={getLocalizedText(site.name, lang)}
+                loading="lazy"
+                decoding="async"
+                class="card-photo h-full w-full object-cover"
+              />
+              <span class="absolute bottom-3 start-3 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold tracking-wider text-[var(--color-accent-soft)] uppercase backdrop-blur-xs">
+                {getLocalizedText(site.governorate, lang)} · {getLocalizedText(site.era, lang)}
+              </span>
+            </div>
+            <div class="p-6">
+              <h2 class="font-editorial text-3xl font-bold text-[var(--color-primary)] group-hover:text-[var(--color-terracotta)]">
+                {getLocalizedText(site.name, lang)}
+              </h2>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                {getLocalizedText(site.summary, lang)}
+              </p>
+              <div class="mt-4 flex flex-wrap gap-3 text-xs font-medium text-[var(--color-primary)]">
+                <span>🕒 {getLocalizedText(site.hours, lang)}</span>
+                <span>🎟 {getLocalizedText(site.ticketPrice, lang)}</span>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

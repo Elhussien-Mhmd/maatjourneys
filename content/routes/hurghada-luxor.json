@@ -1,0 +1,52 @@
+{
+  "slug": "hurghada-luxor",
+  "from": {
+    "en": "Hurghada",
+    "ar": "الغردقة",
+    "fr": "Hurghada",
+    "de": "Hurghada",
+    "es": "Hurgada",
+    "it": "Hurghada",
+    "ru": "Хургада",
+    "zh": "赫尔格达",
+    "ja": "ハルガダ",
+    "pt": "Hurghada"
+  },
+  "to": {
+    "en": "Luxor",
+    "ar": "الأقصر",
+    "fr": "Louxor",
+    "de": "Luxor",
+    "es": "Lúxor",
+    "it": "Luxor",
+    "ru": "Луксор",
+    "zh": "卢克索",
+    "ja": "ルクソール",
+    "pt": "Luxor"
+  },
+  "summary": {
+    "en": "Cross the Eastern Desert mountains from Red Sea resorts straight to the open-air museum of Luxor.",
+    "ar": "اعبر جبال الصحراء الشرقية من منتجعات البحر الأحمر مباشرة إلى متحف الأقصر المفتوح.",
+    "fr": "Traversez le désert Oriental depuis la mer Rouge jusqu'aux temples de Louxor.",
+    "de": "Vom Roten Meer durch die Östliche Wüste direkt zu den Tempeln von Luxor.",
+    "es": "Cruza el desierto Oriental desde el Mar Rojo hasta los templos de Lúxor."
+  },
+  "distanceKm": 304,
+  "durationHours": "4–4.5h",
+  "pricing": {
+    "sedan": 85,
+    "minivan": 115,
+    "minibus": 160
+  },
+  "coordinates": {
+    "from": [27.2579, 33.8116],
+    "to": [25.6872, 32.6396]
+  },
+  "highlights": [
+    { "en": "Red Sea mountain pass scenery through Safaga and Qena", "ar": "مناظر جبال البحر الأحمر عبر سفاجا وقنا", "fr": "Paysages montagneux via Safaga et Qena" },
+    { "en": "Optional stop at Dendera Temple near Qena", "ar": "توقف اختياري في معبد دندرة قرب قنا", "fr": "Arrêt optionnel au temple de Dendérah" }
+  ],
+  "providerIds": ["thebes-wheel-luxor"],
+  "image": "/images/tours/luxor-west-east-bank.jpg"
+}
+

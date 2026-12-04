@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCALES, getLocale, getTranslations, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const t = getTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t.nav.contact}>
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <h1 class="font-display text-4xl font-bold text-[var(--lapis)] sm:text-5xl">
+      {t.contact.title}
+    </h1>
+    <p class="mt-3 text-base text-[var(--ink-muted)]">
+      {t.contact.subtitle}
+    </p>
+
+    <form
+      id="contact-form"
+      class="mt-8 space-y-5 rounded-2xl border border-[var(--border-sand)] bg-[var(--surface)] p-6 shadow-xs sm:p-8"
+      data-submitted-msg={t.contact.submitted}
+    >
+      <div>
+        <label for="contact-email" class="mb-1.5 block text-sm font-semibold text-[var(--ink)]">
+          {t.contact.emailLabel} <span aria-hidden="true" class="text-[var(--terracotta)]">*</span>
+        </label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          aria-invalid="false"
+          data-error="contact-email-err"
+          class="maat-input"
+        />
+        <div id="contact-email-err" class="field-error">
+          <span role="img" aria-label="Error">⚠</span> {t.contact.emailError}
+        </div>
+      </div>
+
+      <div>
+        <label for="contact-message" class="mb-1.5 block text-sm font-semibold text-[var(--ink)]">
+          {t.contact.messageLabel} <span aria-hidden="true" class="text-[var(--terracotta)]">*</span>
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows="4"
+          required
+          minlength="10"
+          aria-invalid="false"
+          data-error="contact-message-err"
+          class="maat-textarea"
+        ></textarea>
+        <div id="contact-message-err" class="field-error">
+          <span role="img" aria-label="Error">⚠</span> {t.contact.messageError}
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--lapis)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--lapis-deep)]"
+      >
+        {t.contact.sendEmail}
+      </button>
+
+      <p id="contact-status" role="status" aria-live="polite" class="text-sm font-medium text-[var(--whatsapp)]"></p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const status = document.getElementById('contact-status');
+
+    function syncField(target: EventTarget | null) {
+      if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+      const invalid = target.matches(':user-invalid');
+      target.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    }
+
+    form?.addEventListener('blur', (e) => syncField(e.target), true);
+    form?.addEventListener('input', (e) => syncField(e.target));
+    form?.addEventListener('invalid', (e) => syncField(e.target), true);
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) {
+        form.querySelector<HTMLElement>(':invalid')?.focus();
+        return;
+      }
+      const fd = new FormData(form);
+      const email = String(fd.get('email') || '');
+      const message = String(fd.get('message') || '');
+      const subject = encodeURIComponent('Maat Journeys Booking / Inquiry');
+      const body = encodeURIComponent(`From: ${email}\n\n${message}`);
+      if (status) status.textContent = form.dataset.submittedMsg || '';
+      window.location.href = `mailto:hello@maatjourneys.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</BaseLayout>
+

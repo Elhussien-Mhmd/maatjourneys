@@ -1,0 +1,19 @@
+{
+  "name": "Maat Journeys — Egypt Travel & Routes",
+  "short_name": "Maat Journeys",
+  "description": "Open-source multilingual Egypt travel guide, governorate-to-governorate private rides, and temple directory with offline itinerary support.",
+  "start_url": "/en/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F2E8",
+  "theme_color": "#173753",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

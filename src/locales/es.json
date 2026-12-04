@@ -1,0 +1,119 @@
+{
+  "brand": {
+    "name": "Maat Journeys",
+    "tagline": "Rutas honestas, templos eternos.",
+    "description": "Guía de viaje open source por Egipto: traslados privados entre gobernaciones, templos antiguos y reserva directa por WhatsApp."
+  },
+  "nav": {
+    "home": "Inicio",
+    "routes": "Rutas",
+    "sites": "Templos y Sitios",
+    "tours": "Tours",
+    "plan": "Itinerario",
+    "emergency": "Emergencias",
+    "contact": "Contacto",
+    "menu": "Menú",
+    "language": "Idioma"
+  },
+  "hero": {
+    "eyebrow": "Viajes por Egipto Open Source · 10 Idiomas",
+    "title": "Viaja por Egipto en equilibrio.",
+    "subtitle": "Traslados privados transparentes entre ciudades, guías de templos y reserva directa por WhatsApp con conductores locales verificados.",
+    "ctaRoutes": "Explorar rutas",
+    "ctaSites": "Descubrir templos",
+    "ctaPlan": "Crear itinerario"
+  },
+  "home": {
+    "featuredRoutesTitle": "Rutas populares entre gobernaciones",
+    "featuredRoutesSubtitle": "Autos privados, minivans y minibuses puerta a puerta con tarifas estimadas claras.",
+    "featuredSitesTitle": "Templos icónicos y sitios sagrados",
+    "featuredSitesSubtitle": "Horarios, precios de entrada, código de vestimenta, mapas y notas históricas sin conexión.",
+    "featuredToursTitle": "Tours de uno y varios días",
+    "featuredToursSubtitle": "Itinerarios flexibles confirmados directamente con guías y agencias locales.",
+    "howItWorksTitle": "Cómo funciona la reserva por WhatsApp",
+    "step1Title": "1. Elige ruta y vehículo",
+    "step1Desc": "Selecciona ciudades, fecha, pasajeros y vehículo para ver un precio estimado al instante.",
+    "step2Title": "2. Pulsa Reservar por WhatsApp",
+    "step2Desc": "Se abre un mensaje prellenado en tu idioma directo con un proveedor local verificado.",
+    "step3Title": "3. Confirma y paga al llegar",
+    "step3Desc": "Acuerda el punto de recogida y paga al llegar o mediante un enlace de pago.",
+    "viewAll": "Ver todo",
+    "fromPrice": "Desde"
+  },
+  "booking": {
+    "title": "Calcular y Reservar por WhatsApp",
+    "subtitle": "Estimación instantánea en el navegador. Sin cuenta ni tarjeta.",
+    "travelDate": "Fecha del viaje",
+    "passengers": "Pasajeros",
+    "vehicle": "Tipo de vehículo",
+    "sedan": "Sedán privado (1–3)",
+    "minivan": "Minivan privada (4–7)",
+    "minibus": "Minibús HiAce (8–14)",
+    "roundTrip": "Ida y vuelta (15% ahorro en regreso)",
+    "withGuide": "Añadir guía local oficial (+$35)",
+    "currency": "Moneda",
+    "travelerName": "Tu nombre",
+    "notes": "Hotel / vuelo / notas (opcional)",
+    "estimatedTotal": "Precio estimado",
+    "estimateDisclaimer": "Precio orientativo. El importe final se confirma directamente por WhatsApp.",
+    "bookWhatsApp": "Reservar por WhatsApp",
+    "fallbackEmail": "¿Sin WhatsApp? Solicitar por correo",
+    "callProvider": "Llamar",
+    "telegram": "Telegram",
+    "verifiedProvider": "Proveedor local verificado",
+    "dateError": "Por favor elige una fecha válida.",
+    "nameError": "Por favor escribe tu nombre."
+  },
+  "sites": {
+    "hours": "Horario",
+    "tickets": "Entradas",
+    "dressCode": "Vestimenta y etiqueta",
+    "bestTime": "Mejor momento",
+    "governorate": "Gobernación",
+    "saveFavorite": "Guardar en itinerario",
+    "savedFavorite": "Guardado en itinerario",
+    "locationMap": "Mapa de ubicación"
+  },
+  "routes": {
+    "distance": "Distancia",
+    "duration": "Tiempo de viaje",
+    "highlights": "Paradas destacadas en el camino",
+    "providersTitle": "Proveedores verificados en esta ruta"
+  },
+  "plan": {
+    "title": "Tu itinerario por Egipto",
+    "subtitle": "Guardado en tu navegador para usarlo sin conexión. Compártelo por enlace o envíalo por WhatsApp.",
+    "empty": "Aún no has guardado sitios ni rutas. Pulsa «Guardar en itinerario» en cualquier página.",
+    "copyShareLink": "Copiar enlace",
+    "copied": "¡Enlace copiado!",
+    "clearAll": "Limpiar itinerario",
+    "sendPlanWhatsApp": "Enviar por WhatsApp"
+  },
+  "emergency": {
+    "title": "Emergencias y ayuda al turista en Egipto",
+    "subtitle": "Ten estos números a mano — esta página funciona sin conexión.",
+    "touristPolice": "Policía Turística y de Antigüedades",
+    "ambulance": "Ambulancia",
+    "police": "Policía",
+    "fire": "Bomberos",
+    "roadRescue": "Asistencia en carretera",
+    "embassyNote": "Nota sobre embajadas",
+    "embassyDesc": "La mayoría de las embajadas están en Zamalek y Garden City, El Cairo. Guarda una foto de tu pasaporte sin conexión."
+  },
+  "contact": {
+    "title": "Contacto y contribuciones open source",
+    "subtitle": "Escríbenos por correo o aporta rutas, templos y traducciones en GitHub.",
+    "emailLabel": "Correo electrónico",
+    "messageLabel": "Mensaje",
+    "sendEmail": "Enviar consulta",
+    "emailError": "Introduce un correo válido como tu@ejemplo.com.",
+    "messageError": "Por favor escribe un breve mensaje con los detalles.",
+    "submitted": "Abriendo tu cliente de correo con el mensaje listo."
+  },
+  "footer": {
+    "openSource": "Código abierto bajo licencia MIT.",
+    "contribute": "Contribuir en GitHub",
+    "offlineReady": "PWA lista sin conexión"
+  }
+}
+

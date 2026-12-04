@@ -1,0 +1,30 @@
+{
+  "id": "thebes-wheel-luxor",
+  "name": "Thebes Heritage Drivers",
+  "city": {
+    "en": "Luxor",
+    "ar": "الأقصر",
+    "fr": "Louxor",
+    "de": "Luxor",
+    "es": "Lúxor",
+    "it": "Luxor",
+    "ru": "Луксор",
+    "zh": "卢克索",
+    "ja": "ルクソール",
+    "pt": "Luxor"
+  },
+  "whatsapp": "+201000000002",
+  "phone": "+201000000002",
+  "telegram": "maatjourneys_luxor",
+  "languages": ["en", "ar", "es", "it"],
+  "verified": true,
+  "rating": 4.9,
+  "vehicles": ["sedan", "minivan", "minibus"],
+  "bio": {
+    "en": "Family-run Luxor drivers specializing in East & West Bank temple circuits, Aswan transfers, and Red Sea connections.",
+    "ar": "فريق سائقين محلي في الأقصر متخصص في جولات البر الشرقي والغربي والانتقالات إلى أسوان والبحر الأحمر.",
+    "fr": "Chauffeurs locaux à Louxor spécialisés dans les temples de la rive est/ouest et les trajets vers Assouan.",
+    "de": "Familiengeführte Fahrer in Luxor für Tempel-Touren, Assuan-Transfers und Rotes Meer."
+  }
+}
+

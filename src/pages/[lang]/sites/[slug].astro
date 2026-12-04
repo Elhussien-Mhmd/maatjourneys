@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Map from '../../../components/Map.astro';
+import SaveToPlanButton from '../../../components/SaveToPlanButton.astro';
+import {
+  LOCALES,
+  getLocale,
+  getLocalizedText,
+  getTranslations,
+  localizePath,
+  type Locale,
+} from '../../../lib/i18n';
+
+export async function getStaticPaths() {
+  const sites = await getCollection('sites');
+  return LOCALES.flatMap((lang) =>
+    sites.map((entry) => ({
+      params: { lang, slug: entry.data.slug },
+      props: { site: entry.data },
+    })),
+  );
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const t = getTranslations(lang);
+const { site } = Astro.props;
+const siteName = getLocalizedText(site.name, lang);
+---
+
+<BaseLayout lang={lang} title={siteName} description={getLocalizedText(site.summary, lang)}>
+  <!-- Full-Bleed Temple Banner -->
+  <section class="relative isolate overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-primary-deep)] text-white">
+    <img
+      src={site.image}
+      alt={siteName}
+      fetchpriority="high"
+      class="absolute inset-0 -z-20 h-full w-full object-cover"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10"
+      style="background: linear-gradient(180deg, rgba(11,29,46,0.35) 0%, rgba(11,29,46,0.88) 100%);"
+    ></div>
+
+    <div class="mx-auto max-w-5xl px-4 pt-28 pb-12 sm:px-6 sm:pt-36">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="cartouche-badge text-[var(--color-accent-soft)]">
+            {getLocalizedText(site.governorate, lang)} · {getLocalizedText(site.era, lang)}
+          </p>
+          <h1 class="mt-4 font-display text-4xl font-bold text-white sm:text-5xl">
+            {siteName}
+          </h1>
+          <p class="mt-3 max-w-2xl text-base text-[#e6dfd1]">
+            {getLocalizedText(site.summary, lang)}
+          </p>
+        </div>
+
+        <SaveToPlanButton
+          itemType="site"
+          slug={site.slug}
+          label={siteName}
+          saveText={t.sites.saveFavorite}
+          savedText={t.sites.savedFavorite}
+        />
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <div class="grid gap-6 md:grid-cols-2">
+      <dl class="temple-card space-y-4 p-6 text-sm">
+        <div>
+          <dt class="font-semibold text-[var(--color-primary)]">{t.sites.hours}</dt>
+          <dd class="mt-1 text-[var(--color-ink-muted)]">{getLocalizedText(site.hours, lang)}</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-[var(--color-primary)]">{t.sites.tickets}</dt>
+          <dd class="mt-1 text-[var(--color-ink-muted)]">{getLocalizedText(site.ticketPrice, lang)}</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-[var(--color-primary)]">{t.sites.dressCode}</dt>
+          <dd class="mt-1 text-[var(--color-ink-muted)]">{getLocalizedText(site.dressCode, lang)}</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-[var(--color-primary)]">{t.sites.bestTime}</dt>
+          <dd class="mt-1 text-[var(--color-ink-muted)]">{getLocalizedText(site.bestTime, lang)}</dd>
+        </div>
+      </dl>
+
+      <div class="space-y-3">
+        <h2 class="font-display text-2xl font-bold text-[var(--color-primary)]">{t.sites.locationMap}</h2>
+        <Map lat={site.lat} lng={site.lng} label={siteName} zoom={14} />
+      </div>
+    </div>
+
+    <article class="temple-card mt-8 p-6 sm:p-8">
+      <p class="text-base leading-relaxed text-[var(--color-ink)]">
+        {getLocalizedText(site.history, lang)}
+      </p>
+      <div class="mt-6">
+        <a
+          href={localizePath('/routes', lang)}
+          class="inline-flex min-h-12 items-center rounded-full bg-[var(--color-primary)] px-6 py-2.5 text-sm font-semibold text-[var(--color-on-primary)] transition hover:opacity-90"
+        >
+          {t.hero.ctaRoutes} →
+        </a>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

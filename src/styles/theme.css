@@ -1,0 +1,210 @@
+/* ==========================================================================
+   MAAT JOURNEYS — CENTRALIZED THEME & TYPOGRAPHY SYSTEM
+   Edit this single file to rebrand colors, fonts, radii, and temple motifs.
+   ========================================================================== */
+
+:root,
+:root[data-theme="karnak-gold"] {
+  /* Palette: Sunlit Limestone, Nile Lapis & Burnished Temple Gold */
+  --color-canvas: #f6efe2;
+  --color-sand: #ebe0cb;
+  --color-surface: #fffdf8;
+  --color-surface-elevated: #ffffff;
+  --color-border: #d9c8aa;
+  --color-ink: #1a2126;
+  --color-ink-muted: #525b61;
+
+  --color-primary: #132e47;
+  --color-primary-deep: #0b1d2e;
+  --color-on-primary: #f7f2e8;
+
+  --color-accent: #c59332;
+  --color-accent-soft: #ebd5a1;
+  --color-terracotta: #a84a2e;
+
+  --color-whatsapp: #15803d;
+  --color-whatsapp-hover: #166534;
+  --color-input-border: #8c7d64;
+  --color-hero-scrim-start: rgba(11, 29, 46, 0.86);
+  --color-hero-scrim-mid: rgba(11, 29, 46, 0.58);
+  --color-hero-scrim-end: rgba(11, 29, 46, 0.34);
+
+  /* Signature Typography */
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-arabic-display: 'Amiri', Georgia, serif;
+  --font-arabic-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+
+  --tracking-monumental: 0.04em;
+  --tracking-eyebrow: 0.16em;
+
+  /* Radii & Depth */
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --shadow-card: 0 10px 30px -16px rgba(19, 46, 71, 0.18);
+  --shadow-elevated: 0 24px 50px -18px rgba(11, 29, 46, 0.32);
+
+  /* Backward-compatible aliases */
+  --bg-papyrus: var(--color-canvas);
+  --bg-sand: var(--color-sand);
+  --surface: var(--color-surface);
+  --border-sand: var(--color-border);
+  --ink: var(--color-ink);
+  --ink-muted: var(--color-ink-muted);
+  --lapis: var(--color-primary);
+  --lapis-deep: var(--color-primary-deep);
+  --gold: var(--color-accent);
+  --gold-soft: var(--color-accent-soft);
+  --terracotta: var(--color-terracotta);
+  --whatsapp: var(--color-whatsapp);
+  --whatsapp-hover: var(--color-whatsapp-hover);
+}
+
+/* Preset 2: Nile Obsidian (Dark Luxury Temple Mode) */
+:root[data-theme="nile-night"] {
+  --color-canvas: #0c1a2a;
+  --color-sand: #13263b;
+  --color-surface: #162b42;
+  --color-surface-elevated: #1c3552;
+  --color-border: #2a4563;
+  --color-ink: #f4ede0;
+  --color-ink-muted: #b6c2cf;
+
+  --color-primary: #e0b454;
+  --color-primary-deep: #08121e;
+  --color-on-primary: #0c1a2a;
+
+  --color-accent: #e0b454;
+  --color-accent-soft: #f3dba0;
+  --color-terracotta: #e07a5f;
+
+  --color-input-border: #436182;
+  --color-hero-scrim-start: rgba(8, 18, 30, 0.92);
+  --color-hero-scrim-mid: rgba(8, 18, 30, 0.68);
+  --color-hero-scrim-end: rgba(8, 18, 30, 0.42);
+  --shadow-card: 0 12px 32px -14px rgba(0, 0, 0, 0.55);
+}
+
+/* Preset 3: Aswan Sandstone (Warm Desert & Nubian Terracotta) */
+:root[data-theme="aswan-sandstone"] {
+  --color-canvas: #f8efe8;
+  --color-sand: #eddccf;
+  --color-surface: #fffbf7;
+  --color-surface-elevated: #ffffff;
+  --color-border: #d9bfa9;
+  --color-ink: #241916;
+  --color-ink-muted: #655148;
+
+  --color-primary: #7d3322;
+  --color-primary-deep: #4c1d13;
+  --color-on-primary: #fff8f2;
+
+  --color-accent: #b97828;
+  --color-accent-soft: #eccfa0;
+  --color-terracotta: #9c3d22;
+
+  --color-input-border: #9a7d69;
+  --color-hero-scrim-start: rgba(58, 22, 14, 0.88);
+  --color-hero-scrim-mid: rgba(58, 22, 14, 0.58);
+  --color-hero-scrim-end: rgba(58, 22, 14, 0.32);
+}
+
+/* ==========================================================================
+   TEMPLE ORNAMENTS & ARCHITECTURAL MOTIFS
+   ========================================================================== */
+
+/* Geometric temple frieze divider with centered solar diamond */
+.temple-frieze {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+
+.temple-frieze::before,
+.temple-frieze::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent) 50%,
+    transparent
+  );
+  opacity: 0.65;
+}
+
+.temple-frieze-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+}
+
+/* Cartouche-inspired pill badge */
+.cartouche-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.9rem;
+  padding-block: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+html[dir="rtl"] .cartouche-badge {
+  font-family: var(--font-arabic-body);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.78rem;
+}
+
+/* Carved gold hairline accent frame for editorial cards */
+.temple-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 280ms ease;
+}
+
+.temple-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-elevated);
+}
+
+.temple-card img.card-photo {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.temple-card:hover img.card-photo {
+  transform: scale(1.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .temple-card,
+  .temple-card img.card-photo {
+    transition: none;
+  }
+  .temple-card:hover,
+  .temple-card:hover img.card-photo {
+    transform: none;
+  }
+}
+

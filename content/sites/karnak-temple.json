@@ -1,0 +1,69 @@
+{
+  "slug": "karnak-temple",
+  "name": {
+    "en": "Karnak Temple Complex",
+    "ar": "معبد الكرنك",
+    "fr": "Complexe des temples de Karnak",
+    "de": "Karnak-Tempelanlage",
+    "es": "Complejo de Templos de Karnak",
+    "it": "Tempio di Karnak",
+    "ru": "Карнакский храмовый комплекс",
+    "zh": "卡尔纳克神庙群",
+    "ja": "カルナック神殿複合体",
+    "pt": "Complexo de Templos de Karnak"
+  },
+  "governorate": {
+    "en": "Luxor",
+    "ar": "الأقصر",
+    "fr": "Louxor",
+    "de": "Luxor",
+    "es": "Lúxor",
+    "it": "Luxor",
+    "ru": "Луксор",
+    "zh": "卢克索",
+    "ja": "ルクソール",
+    "pt": "Luxor"
+  },
+  "era": {
+    "en": "Middle & New Kingdom (c. 2055–100 BCE)",
+    "ar": "الدولة الوسطى والحديثة (٢٠٥٥–١٠٠ ق.م)",
+    "fr": "Moyen et Nouvel Empire (v. 2055–100 av. J.-C.)",
+    "de": "Mittleres & Neues Reich (ca. 2055–100 v. Chr.)"
+  },
+  "summary": {
+    "en": "The largest ancient religious complex ever built, famed for its Great Hypostyle Hall of 134 monumental sandstone columns.",
+    "ar": "أكبر مجمع ديني أثري في العالم، ويشتهر بصالة الأعمدة الكبرى التي تضم ١٣٤ عموداً ضخماً من الحجر الرملي.",
+    "fr": "Le plus vaste complexe religieux antique jamais bâti, célèbre pour sa grande salle hypostyle aux 134 colonnes.",
+    "de": "Die größte antike Tempelanlage der Welt, berühmt für die Große Säulenhalle mit 134 monumentalen Säulen."
+  },
+  "history": {
+    "en": "Expanded over two millennia by more than thirty pharaohs — including Hatshepsut, Thutmose III, Seti I, and Ramesses II — Karnak was dedicated primarily to the Theban triad of Amun, Mut, and Khonsu. Walk the Avenue of Ram-Headed Sphinxes, pause beside the Sacred Lake, and look up at the surviving pigments on the hypostyle capitals.",
+    "ar": "توسع معبد الكرنك على مدى ألفي عام على يد أكثر من ثلاثين فرعوناً من بينهم حتشبسوت وتحتمس الثالث وسيتي الأول ورمسيس الثاني، وكُرّس لثالوث طيبة: آمون وموت وخونسو. تمشَّ في طريق الكباش وتأمل البحيرة المقدسة والألوان الأصلية الباقية على تيجان الأعمدة.",
+    "fr": "Agrandi pendant deux millénaires par plus de trente pharaons, Karnak était dédié à la triade thébaine d'Amon, Mout et Khonsou. Parcourez l'allée des sphinx à tête de bélier et admirez le lac sacré."
+  },
+  "hours": {
+    "en": "Daily 06:00 – 17:30",
+    "ar": "يومياً ٠٦:٠٠ – ١٧:٣٠",
+    "fr": "Tous les jours 06h00 – 17h30"
+  },
+  "ticketPrice": {
+    "en": "Foreign adult: ~600 EGP · Student: ~300 EGP (card only at gate)",
+    "ar": "الأجانب: ~٦٠٠ ج.م · المصريون والعرب: ٤٠ ج.م (الدفع بالبطاقة عند البوابة)",
+    "fr": "Adulte étranger : ~600 EGP · Étudiant : ~300 EGP (carte bancaire)"
+  },
+  "dressCode": {
+    "en": "Breathable cotton, sun hat, and sturdy walking shoes; modest shoulders/knees appreciated.",
+    "ar": "ملابس قطنية خفيفة وقبعة شمس وحذاء مريح للمشي.",
+    "fr": "Vêtements légers en coton, chapeau et chaussures confortables."
+  },
+  "bestTime": {
+    "en": "06:30–08:30 AM for golden light and quiet colonnades",
+    "ar": "٠٦:٣٠–٠٨:٣٠ صباحاً للضوء الذهبي والهدوء",
+    "fr": "06h30–08h30 pour la lumière dorée et le calme"
+  },
+  "lat": 25.7188,
+  "lng": 32.6573,
+  "image": "/images/sites/karnak-temple.jpg",
+  "accentColor": "#B8862D"
+}
+

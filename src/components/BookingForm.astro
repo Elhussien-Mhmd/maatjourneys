@@ -1,0 +1,352 @@
+---
+import { getTranslations, localizePath, LOCALE_META, type Locale } from '../lib/i18n';
+import type { VehiclePricing } from '../lib/pricing';
+
+interface Props {
+  lang: Locale;
+  itemLabel: string;
+  pricing: VehiclePricing;
+  providerName: string;
+  providerWhatsapp: string;
+  providerPhone: string;
+  providerTelegram?: string;
+  verified?: boolean;
+  allowRoundTrip?: boolean;
+}
+
+const {
+  lang,
+  itemLabel,
+  pricing,
+  providerName,
+  providerWhatsapp,
+  providerPhone,
+  providerTelegram,
+  verified = true,
+  allowRoundTrip = true,
+} = Astro.props;
+
+const t = getTranslations(lang);
+const defaultCurrency = LOCALE_META[lang].defaultCurrency;
+const formId = `booking-${Math.random().toString(36).slice(2, 8)}`;
+const headingId = `${formId}-heading`;
+const minDate = new Date().toISOString().split('T')[0];
+---
+
+<section
+  class="rounded-2xl border border-[var(--border-sand)] bg-[var(--surface)] p-6 shadow-sm sm:p-7"
+  aria-labelledby={headingId}
+>
+  <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+    <div>
+      <h2 id={headingId} class="font-display text-2xl font-bold text-[var(--lapis)]">
+        {t.booking.title}
+      </h2>
+      <p class="mt-1 text-sm text-[var(--ink-muted)]">{t.booking.subtitle}</p>
+    </div>
+    {
+      verified && (
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--lapis)]/10 px-3 py-1 text-xs font-semibold text-[var(--lapis)]">
+          <span aria-hidden="true">✓</span>
+          <span>{providerName} · {t.booking.verifiedProvider}</span>
+        </span>
+      )
+    }
+  </div>
+
+  <form
+    id={formId}
+    class="booking-form space-y-5"
+    aria-labelledby={headingId}
+    data-lang={lang}
+    data-item-label={itemLabel}
+    data-whatsapp={providerWhatsapp}
+    data-sedan={pricing.sedan}
+    data-minivan={pricing.minivan}
+    data-minibus={pricing.minibus}
+  >
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for={`${formId}-date`} class="mb-1.5 block text-sm font-semibold text-[var(--ink)]">
+          {t.booking.travelDate} <span aria-hidden="true" class="text-[var(--terracotta)]">*</span>
+        </label>
+        <input
+          id={`${formId}-date`}
+          name="date"
+          type="date"
+          min={minDate}
+          required
+          aria-invalid="false"
+          data-error={`${formId}-date-err`}
+          class="maat-input"
+        />
+        <div id={`${formId}-date-err`} class="field-error">
+          <span role="img" aria-label="Error">⚠</span> {t.booking.dateError}
+        </div>
+      </div>
+
+      <div>
+        <label for={`${formId}-pax`} class="mb-1.5 block text-sm font-semibold text-[var(--ink)]">
+          {t.booking.passengers}
+        </label>
+        <select id={`${formId}-pax`} name="passengers" class="maat-select">
+          {Array.from({ length: 14 }, (_, i) => i + 1).map((n) => (
+            <option value={n} selected={n === 2}>{n}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <fieldset class="space-y-2.5">
+      <legend class="mb-2 text-sm font-semibold text-[var(--ink)]">{t.booking.vehicle}</legend>
+      <div class="grid gap-2.5 sm:grid-cols-3">
+        <label class="flex min-h-14 cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--border-sand)] bg-[var(--bg-papyrus)]/60 p-3 transition has-[:checked]:border-[var(--lapis)] has-[:checked]:bg-[var(--lapis)]/8">
+          <input type="radio" name="vehicle" value="sedan" checked class="h-4 w-4 shrink-0" />
+          <span class="flex flex-col text-sm">
+            <span class="font-semibold text-[var(--ink)]">{t.booking.sedan}</span>
+            <span class="text-xs text-[var(--ink-muted)]">${pricing.sedan}</span>
+          </span>
+        </label>
+
+        <label class="flex min-h-14 cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--border-sand)] bg-[var(--bg-papyrus)]/60 p-3 transition has-[:checked]:border-[var(--lapis)] has-[:checked]:bg-[var(--lapis)]/8">
+          <input type="radio" name="vehicle" value="minivan" class="h-4 w-4 shrink-0" />
+          <span class="flex flex-col text-sm">
+            <span class="font-semibold text-[var(--ink)]">{t.booking.minivan}</span>
+            <span class="text-xs text-[var(--ink-muted)]">${pricing.minivan}</span>
+          </span>
+        </label>
+
+        <label class="flex min-h-14 cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--border-sand)] bg-[var(--bg-papyrus)]/60 p-3 transition has-[:checked]:border-[var(--lapis)] has-[:checked]:bg-[var(--lapis)]/8">
+          <input type="radio" name="vehicle" value="minibus" class="h-4 w-4 shrink-0" />
+          <span class="flex flex-col text-sm">
+            <span class="font-semibold text-[var(--ink)]">{t.booking.minibus}</span>
+            <span class="text-xs text-[var(--ink-muted)]">${pricing.minibus}</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="grid gap-3 sm:grid-cols-2">
+      {
+        allowRoundTrip && (
+          <label class="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--border-sand)] px-3.5 py-2.5 text-sm">
+            <input type="checkbox" name="roundTrip" value="true" class="h-4 w-4 shrink-0" />
+            <span>{t.booking.roundTrip}</span>
+          </label>
+        )
+      }
+      <label class="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--border-sand)] px-3.5 py-2.5 text-sm">
+        <input type="checkbox" name="withGuide" value="true" class="h-4 w-4 shrink-0" />
+        <span>{t.booking.withGuide}</span>
+      </label>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for={`${formId}-name`} class="mb-1.5 block text-sm font-semibold text-[var(--ink)]">
+          {t.booking.travelerName} <span aria-hidden="true" class="text-[var(--terracotta)]">*</span>
+        </label>
+        <input
+          id={`${formId}-name`}
+          name="travelerName"
+          type="text"
+          autocomplete="name"
+          enterkeyhint="next"
+          required
+          minlength="2"
+          aria-invalid="false"
+          data-error={`${formId}-name-err`}
+          class="maat-input"
+        />
+        <div id={`${formId}-name-err`} class="field-error">
+          <span role="img" aria-label="Error">⚠</span> {t.booking.nameError}
+        </div>
+      </div>
+
+      <div>
+        <label for={`${formId}-currency`} class="mb-1.5 block text-sm font-semibold text-[var(--ink)]">
+          {t.booking.currency}
+        </label>
+        <select id={`${formId}-currency`} name="currency" class="maat-select">
+          <option value="USD" selected={defaultCurrency === 'USD'}>USD ($)</option>
+          <option value="EUR" selected={defaultCurrency === 'EUR'}>EUR (€)</option>
+          <option value="EGP" selected={defaultCurrency === 'EGP'}>EGP (E£)</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for={`${formId}-notes`} class="mb-1.5 block text-sm font-semibold text-[var(--ink)]">
+        {t.booking.notes}
+      </label>
+      <textarea
+        id={`${formId}-notes`}
+        name="notes"
+        rows="2"
+        enterkeyhint="done"
+        class="maat-textarea"
+      ></textarea>
+    </div>
+
+    <!-- Live estimate box -->
+    <div class="rounded-xl border border-[var(--gold)]/50 bg-[var(--bg-sand)]/70 p-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <span class="text-sm font-semibold text-[var(--lapis)]">{t.booking.estimatedTotal}</span>
+        <output
+          class="estimate-output font-display text-3xl font-bold text-[var(--lapis)]"
+          aria-live="polite"
+        >
+          ${pricing.sedan}
+        </output>
+      </div>
+      <p class="mt-1 text-xs text-[var(--ink-muted)]">{t.booking.estimateDisclaimer}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <button
+        type="submit"
+        class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--whatsapp)] px-5 py-3 text-base font-semibold text-white shadow-xs transition hover:bg-[var(--whatsapp-hover)]"
+      >
+        <span aria-hidden="true">💬</span>
+        <span>{t.booking.bookWhatsApp}</span>
+      </button>
+
+      <a
+        href={`tel:${providerPhone}`}
+        class="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--border-sand)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold text-[var(--lapis)] hover:bg-[var(--bg-sand)]"
+      >
+        📞 {t.booking.callProvider}
+      </a>
+
+      {
+        providerTelegram && (
+          <a
+            href={`https://t.me/${providerTelegram}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--border-sand)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold text-[var(--lapis)] hover:bg-[var(--bg-sand)]"
+          >
+            ✈ {t.booking.telegram}
+          </a>
+        )
+      }
+    </div>
+
+    <p class="text-xs text-[var(--ink-muted)]">
+      <a href={localizePath('/contact', lang)} class="underline underline-offset-4 hover:text-[var(--lapis)]">
+        {t.booking.fallbackEmail} →
+      </a>
+    </p>
+  </form>
+</section>
+
+<script>
+  import { buildWhatsAppUrl } from '../lib/whatsapp';
+  import {
+    calculateEstimateUsd,
+    formatMoney,
+    recommendedVehicleForPassengers,
+    type CurrencyCode,
+    type VehicleType,
+  } from '../lib/pricing';
+  import type { Locale } from '../lib/i18n';
+
+  function linkError(el: HTMLElement, shown: boolean) {
+    const errorId = el.dataset.error;
+    if (!errorId) return;
+    const ids = (el.getAttribute('aria-describedby') || '')
+      .split(/\s+/)
+      .filter((id) => id && id !== errorId);
+    if (shown) ids.push(errorId);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
+  }
+
+  function syncAria(el: EventTarget | null) {
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement)) {
+      return;
+    }
+    const invalid = el.matches(':user-invalid');
+    el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    linkError(el, invalid);
+  }
+
+  document.querySelectorAll<HTMLFormElement>('.booking-form').forEach((form) => {
+    const lang = (form.dataset.lang || 'en') as Locale;
+    const itemLabel = form.dataset.itemLabel || '';
+    const phone = form.dataset.whatsapp || '';
+    const prices: Record<VehicleType, number> = {
+      sedan: Number(form.dataset.sedan || 60),
+      minivan: Number(form.dataset.minivan || 85),
+      minibus: Number(form.dataset.minibus || 120),
+    };
+    const output = form.querySelector<HTMLOutputElement>('.estimate-output');
+    const paxSelect = form.querySelector<HTMLSelectElement>('select[name="passengers"]');
+
+    function compute() {
+      const fd = new FormData(form);
+      const vehicle = (fd.get('vehicle') as VehicleType) || 'sedan';
+      const roundTrip = fd.get('roundTrip') === 'true';
+      const withGuide = fd.get('withGuide') === 'true';
+      const currency = ((fd.get('currency') as CurrencyCode) || 'USD') as CurrencyCode;
+
+      const usd = calculateEstimateUsd({
+        baseUsd: prices[vehicle],
+        roundTrip,
+        withGuide,
+      });
+      const formatted = formatMoney(usd, lang, currency);
+      if (output) output.textContent = formatted;
+      return { formatted, vehicle, roundTrip, withGuide };
+    }
+
+    paxSelect?.addEventListener('change', () => {
+      const count = Number(paxSelect.value || 2);
+      const rec = recommendedVehicleForPassengers(count);
+      const radio = form.querySelector<HTMLInputElement>(`input[name="vehicle"][value="${rec}"]`);
+      if (radio) radio.checked = true;
+      compute();
+    });
+
+    form.addEventListener('input', (e) => {
+      syncAria(e.target);
+      compute();
+    });
+    form.addEventListener('change', (e) => {
+      syncAria(e.target);
+      compute();
+    });
+    form.addEventListener('blur', (e) => syncAria(e.target), true);
+    form.addEventListener('invalid', (e) => syncAria(e.target), true);
+
+    compute();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) {
+        const firstInvalid = form.querySelector<HTMLElement>(':invalid');
+        firstInvalid?.focus();
+        return;
+      }
+
+      const fd = new FormData(form);
+      const { formatted, vehicle, roundTrip, withGuide } = compute();
+      const url = buildWhatsAppUrl({
+        phone,
+        lang,
+        itemLabel,
+        date: String(fd.get('date') || ''),
+        passengers: Number(fd.get('passengers') || 2),
+        vehicle,
+        roundTrip,
+        withGuide,
+        estimatedPrice: formatted,
+        travelerName: String(fd.get('travelerName') || '').trim(),
+        notes: String(fd.get('notes') || '').trim(),
+      });
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  });
+</script>
+

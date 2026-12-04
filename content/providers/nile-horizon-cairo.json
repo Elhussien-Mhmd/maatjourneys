@@ -1,0 +1,30 @@
+{
+  "id": "nile-horizon-cairo",
+  "name": "Nile Horizon Transfers",
+  "city": {
+    "en": "Cairo & Giza",
+    "ar": "القاهرة والجيزة",
+    "fr": "Le Caire & Gizeh",
+    "de": "Kairo & Gizeh",
+    "es": "El Cairo y Guiza",
+    "it": "Il Cairo e Giza",
+    "ru": "Каир и Гиза",
+    "zh": "开罗与吉萨",
+    "ja": "カイロ・ギザ",
+    "pt": "Cairo e Gizé"
+  },
+  "whatsapp": "+201000000001",
+  "phone": "+201000000001",
+  "telegram": "maatjourneys_demo",
+  "languages": ["en", "ar", "fr", "de"],
+  "verified": true,
+  "rating": 4.9,
+  "vehicles": ["sedan", "minivan", "minibus"],
+  "bio": {
+    "en": "Licensed Cairo inter-governorate drivers with air-conditioned modern vehicles and airport meet-and-greet.",
+    "ar": "سائقون مرخّصون في القاهرة للتنقل بين المحافظات بسيارات حديثة مكيفة وخدمة استقبال المطار.",
+    "fr": "Chauffeurs agréés au Caire avec véhicules climatisés récents et accueil aéroport.",
+    "de": "Lizenzierte Fahrer in Kairo mit modernen klimatisierten Fahrzeugen und Flughafenabholung."
+  }
+}
+

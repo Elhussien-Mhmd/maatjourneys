@@ -1,0 +1,67 @@
+{
+  "slug": "philae-temple",
+  "name": {
+    "en": "Philae Temple of Isis",
+    "ar": "معبد فيلة (إيزيس)",
+    "fr": "Temple de Philae (Isis)",
+    "de": "Philae-Tempel der Isis",
+    "es": "Templo de Filae (Isis)",
+    "it": "Tempio di Philae (Iside)",
+    "ru": "Храм Исиды на острове Филы",
+    "zh": "菲莱伊西斯神庙",
+    "ja": "フィラエ神殿（イシス神殿）",
+    "pt": "Templo de Filas (Ísis)"
+  },
+  "governorate": {
+    "en": "Aswan",
+    "ar": "أسوان",
+    "fr": "Assouan",
+    "de": "Assuan",
+    "es": "Asuán",
+    "it": "Assuan",
+    "ru": "Асуан",
+    "zh": "阿斯旺",
+    "ja": "アスワン",
+    "pt": "Assuã"
+  },
+  "era": {
+    "en": "Ptolemaic & Roman Period (c. 380 BCE–535 CE)",
+    "ar": "العصر البطلمي والروماني (٣٨٠ ق.م – ٥٣٥ م)",
+    "fr": "Époque ptolémaïque et romaine"
+  },
+  "summary": {
+    "en": "An island sanctuary dedicated to Goddess Isis, rescued block by block by UNESCO and reassembled on Agilkia Island in the Nile.",
+    "ar": "معبد جزيرة ساحر مكرس للإلهة إيزيس، أنقذته اليونسكو حجراً بحجر وأعيد تركيبه على جزيرة أجيليكا في قلب النيل.",
+    "fr": "Sanctuaire insulaire dédié à Isis, sauvé pierre par pierre par l'UNESCO et reconstruit sur l'île d'Agilkia."
+  },
+  "history": {
+    "en": "Reached by a short motorboat ride across granite-bouldered Nile waters, Philae was the last temple in Egypt where ancient hieroglyphs were carved (394 CE). Don't miss the Kiosk of Trajan framing the river.",
+    "ar": "يُوصل إليه بقارب نهري قصير بين صخور الجرانيت النوبية، وكان معبد فيلة آخر معبد في مصر نُقشت عليه الهيروغليفية (٣٩٤م). لا تفوّت كشك تراجان المطل على النيل.",
+    "fr": "Accessible en bateau, Philae fut le dernier temple où furent gravés des hiéroglyphes en 394 ap. J.-C."
+  },
+  "hours": {
+    "en": "Daily 07:00 – 16:00",
+    "ar": "يومياً ٠٧:٠٠ – ١٦:٠٠",
+    "fr": "Tous les jours 07h00 – 16h00"
+  },
+  "ticketPrice": {
+    "en": "Foreign adult: ~550 EGP + shared/private boat transfer at marina",
+    "ar": "الأجانب: ~٥٥٠ ج.م + قارب نهري من المرسى",
+    "fr": "Adulte étranger : ~550 EGP + bateau depuis l'embarcadère"
+  },
+  "dressCode": {
+    "en": "Light breathable clothing and non-slip sandals/shoes for boat boarding.",
+    "ar": "ملابس خفيفة وحذاء غير منزلق لركوب القارب.",
+    "fr": "Tenue légère et chaussures antidérapantes pour le bateau."
+  },
+  "bestTime": {
+    "en": "07:00–08:30 AM or 14:30–16:00 PM for cool river breeze",
+    "ar": "٠٧:٠٠–٠٨:٣٠ صباحاً أو بعد الثانية والنصف عصراً",
+    "fr": "07h00–08h30 ou 14h30–16h00"
+  },
+  "lat": 24.0256,
+  "lng": 32.8842,
+  "image": "/images/sites/philae-temple.jpg",
+  "accentColor": "#173753"
+}
+

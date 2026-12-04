@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BookingForm from '../../../components/BookingForm.astro';
+import Map from '../../../components/Map.astro';
+import SaveToPlanButton from '../../../components/SaveToPlanButton.astro';
+import {
+  LOCALES,
+  getLocale,
+  getLocalizedText,
+  getTranslations,
+  type Locale,
+} from '../../../lib/i18n';
+
+export async function getStaticPaths() {
+  const routes = await getCollection('routes');
+  return LOCALES.flatMap((lang) =>
+    routes.map((entry) => ({
+      params: { lang, slug: entry.data.slug },
+      props: { route: entry.data },
+    })),
+  );
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const t = getTranslations(lang);
+const { route } = Astro.props;
+
+const allProviders = await getCollection('providers');
+const routeProviders = allProviders
+  .map((p) => p.data)
+  .filter((p) => route.providerIds.includes(p.id));
+const primaryProvider = routeProviders[0] ?? allProviders[0].data;
+
+const routeTitle = `${getLocalizedText(route.from, lang)} → ${getLocalizedText(route.to, lang)}`;
+---
+
+<BaseLayout lang={lang} title={routeTitle} description={getLocalizedText(route.summary, lang)}>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold tracking-wider text-[var(--gold)] uppercase">
+          {t.nav.routes} · {route.distanceKm} km · {route.durationHours}
+        </p>
+        <h1 class="mt-2 font-display text-4xl font-bold text-[var(--lapis)] sm:text-5xl">
+          {routeTitle}
+        </h1>
+        <p class="mt-3 max-w-2xl text-base text-[var(--ink-muted)]">
+          {getLocalizedText(route.summary, lang)}
+        </p>
+      </div>
+      <SaveToPlanButton
+        itemType="route"
+        slug={route.slug}
+        label={routeTitle}
+        saveText={t.sites.saveFavorite}
+        savedText={t.sites.savedFavorite}
+      />
+    </div>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-5">
+        <Map
+          lat={route.coordinates.from[0]}
+          lng={route.coordinates.from[1]}
+          label={getLocalizedText(route.from, lang)}
+          toLat={route.coordinates.to[0]}
+          toLng={route.coordinates.to[1]}
+          toLabel={getLocalizedText(route.to, lang)}
+        />
+
+        <div class="rounded-2xl border border-[var(--border-sand)] bg-[var(--surface)] p-6">
+          <h2 class="font-display text-2xl font-bold text-[var(--lapis)]">{t.routes.highlights}</h2>
+          <ul class="mt-3 space-y-2.5 text-sm text-[var(--ink)]">
+            {
+              route.highlights.map((h) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-0.5 text-[var(--gold)]" aria-hidden="true">✦</span>
+                  <span>{getLocalizedText(h, lang)}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-[var(--border-sand)] bg-[var(--surface)] p-6">
+          <h2 class="font-display text-2xl font-bold text-[var(--lapis)]">
+            {t.routes.providersTitle}
+          </h2>
+          <ul class="mt-4 space-y-4">
+            {
+              routeProviders.map((prov) => (
+                <li class="rounded-xl border border-[var(--border-sand)]/80 bg-[var(--bg-papyrus)]/70 p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-[var(--lapis)]">{prov.name}</span>
+                    <span class="text-xs font-bold text-[var(--gold)]">★ {prov.rating.toFixed(1)}</span>
+                  </div>
+                  <p class="mt-1 text-xs text-[var(--ink-muted)]">
+                    {getLocalizedText(prov.bio, lang)}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <BookingForm
+          lang={lang}
+          itemLabel={routeTitle}
+          pricing={route.pricing}
+          providerName={primaryProvider.name}
+          providerWhatsapp={primaryProvider.whatsapp}
+          providerPhone={primaryProvider.phone}
+          providerTelegram={primaryProvider.telegram}
+          verified={primaryProvider.verified}
+        />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+

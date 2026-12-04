@@ -1,0 +1,46 @@
+{
+  "slug": "cairo-giza-saqqara",
+  "title": {
+    "en": "Pyramids Timeline: Giza, Saqqara & Ancient Memphis",
+    "ar": "رحلة تطور الأهرامات: الجيزة وسقارة وممفيس",
+    "fr": "L'histoire des pyramides : Gizeh, Saqqarah & Memphis",
+    "de": "Pyramiden-Zeitreise: Gizeh, Sakkara & Memphis",
+    "es": "Historia de las Pirámides: Guiza, Saqqara y Menfis",
+    "it": "Storia delle Piramidi: Giza, Saqqara e Menfi",
+    "ru": "Эпоха пирамид: Гиза, Саккара и Мемфис",
+    "zh": "金字塔编年史：吉萨、萨卡拉与古孟菲斯",
+    "ja": "ピラミッド歴史巡り：ギザ・サッカラ・メンフィス",
+    "pt": "Linha do Tempo das Pirâmides: Gizé, Saqqara e Mênfis"
+  },
+  "summary": {
+    "en": "Trace the birth of stone architecture from Djoser's Step Pyramid in Saqqara to the Great Pyramid of Khufu in Giza.",
+    "ar": "تتبّع ميلاد العمارة الحجرية من هرم زوسر المدرج في سقارة حتى الهرم الأكبر بالجيزة.",
+    "fr": "Suivez la naissance de l'architecture de pierre de la pyramide à degrés de Djéser jusqu'à Khéops."
+  },
+  "duration": {
+    "en": "Full day (8–9 hours)",
+    "ar": "يوم كامل (٨–٩ ساعات)",
+    "fr": "Journée complète (8–9h)"
+  },
+  "startCity": {
+    "en": "Cairo / Giza",
+    "ar": "القاهرة / الجيزة",
+    "fr": "Le Caire / Gizeh"
+  },
+  "basePriceUsd": 65,
+  "highlights": [
+    { "en": "Giza Plateau, Panoramic Viewpoint & Great Sphinx", "ar": "هضبة الجيزة، البانوراما، وأبو الهول" },
+    { "en": "Step Pyramid of Djoser & Imhotep Complex at Saqqara", "ar": "هرم زوسر المدرج ومجموعة إيمحتب بسقارة" },
+    { "en": "Open-air museum of Memphis & colossus of Ramesses II", "ar": "متحف ميت رهينة وتمثال رمسيس الثاني" }
+  ],
+  "includes": [
+    { "en": "Private A/C vehicle from Cairo or Giza hotel", "ar": "سيارة خاصة مكيفة من فندق القاهرة أو الجيزة" },
+    { "en": "Zero forced shopping stops (honest itinerary)", "ar": "بدون توقفات تسوق إجبارية (برنامج صادق)" },
+    { "en": "Optional licensed Egyptologist guide", "ar": "مرشد سياحي مرخّص اختياري" }
+  ],
+  "providerId": "nile-horizon-cairo",
+  "lat": 29.8713,
+  "lng": 31.2165,
+  "image": "/images/tours/cairo-giza-saqqara.jpg"
+}
+

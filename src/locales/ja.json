@@ -1,0 +1,119 @@
+{
+  "brand": {
+    "name": "Maat Journeys",
+    "tagline": "誠実なルート、永遠の神殿。",
+    "description": "エジプト都市間プライベート送迎、古代神殿ガイド、認証済み現地ドライバーへの直接WhatsApp予約ができるオープンソース旅行ガイド。"
+  },
+  "nav": {
+    "home": "ホーム",
+    "routes": "ルート",
+    "sites": "神殿・遺跡",
+    "tours": "ツアー",
+    "plan": "旅程表",
+    "emergency": "緊急連絡先",
+    "contact": "お問い合わせ",
+    "menu": "メニュー",
+    "language": "言語"
+  },
+  "hero": {
+    "eyebrow": "オープンソース・エジプト旅行 · 10言語対応",
+    "title": "調和とともに、エジプトを旅する。",
+    "subtitle": "明朗な都市間プライベート送迎、古代神殿ガイド、認証済みエジプト人ドライバーへの直接WhatsApp予約。仲介手数料はゼロです。",
+    "ctaRoutes": "ルートを見る",
+    "ctaSites": "神殿を探す",
+    "ctaPlan": "旅程を作成"
+  },
+  "home": {
+    "featuredRoutesTitle": "人気の都市間ルート",
+    "featuredRoutesSubtitle": "セダン、ミニバン、マイクロバスによるドア・ツー・ドア送迎の目安料金。",
+    "featuredSitesTitle": "代表的な神殿・聖地",
+    "featuredSitesSubtitle": "営業時間、入場料、服装マナー、地図、オフライン対応の歴史解説。",
+    "featuredToursTitle": "厳選デイ＆マルチデイツアー",
+    "featuredToursSubtitle": "現地ガイドや旅行会社と直接確認できる柔軟なプラン。",
+    "howItWorksTitle": "WhatsApp直接予約の流れ",
+    "step1Title": "1. ルートと車種を選択",
+    "step1Desc": "都市、日程、人数、車種を選ぶとブラウザで即座に目安料金を計算します。",
+    "step2Title": "2. WhatsAppで予約をタップ",
+    "step2Desc": "日本語で入力済みのメッセージが開き、認証済み現地ドライバーに直接送信できます。",
+    "step3Title": "3. 確認して現地払い",
+    "step3Desc": "ピックアップ詳細を直接相談し、到着時の現金または決済リンクでお支払い。",
+    "viewAll": "すべて見る",
+    "fromPrice": "目安"
+  },
+  "booking": {
+    "title": "料金見積り＆WhatsApp予約",
+    "subtitle": "ブラウザで即時見積り。アカウント登録・カード不要。",
+    "travelDate": "ご旅行日",
+    "passengers": "人数",
+    "vehicle": "車種",
+    "sedan": "専用セダン (1–3名)",
+    "minivan": "専用ミニバン (4–7名)",
+    "minibus": "ハイエース (8–14名)",
+    "roundTrip": "往復利用（復路15%割引）",
+    "withGuide": "公認現地ガイドを追加 (+$35)",
+    "currency": "表示通貨",
+    "travelerName": "お名前",
+    "notes": "ホテル名・便名・ご要望（任意）",
+    "estimatedTotal": "目安料金",
+    "estimateDisclaimer": "目安金額です。最終料金はWhatsAppでドライバーと直接確定します。",
+    "bookWhatsApp": "WhatsAppで予約する",
+    "fallbackEmail": "WhatsAppがない場合：メールで依頼",
+    "callProvider": "電話する",
+    "telegram": "Telegram",
+    "verifiedProvider": "認証済み現地パートナー",
+    "dateError": "有効な日程を選択してください。",
+    "nameError": "お名前を入力してください。"
+  },
+  "sites": {
+    "hours": "営業時間",
+    "tickets": "入場料",
+    "dressCode": "服装・マナー",
+    "bestTime": "おすすめ時間帯",
+    "governorate": "県（ガバノレート）",
+    "saveFavorite": "旅程に保存",
+    "savedFavorite": "旅程に保存済み",
+    "locationMap": "周辺地図"
+  },
+  "routes": {
+    "distance": "距離",
+    "duration": "所要時間",
+    "highlights": "道中の見どころ",
+    "providersTitle": "このルートの認証ドライバー"
+  },
+  "plan": {
+    "title": "あなたのエジプト旅程表",
+    "subtitle": "ブラウザに保存されオフラインでも閲覧可能。リンク共有やWhatsApp送信ができます。",
+    "empty": "まだ神殿やルートが保存されていません。各ページで「旅程に保存」を押してください。",
+    "copyShareLink": "共有リンクをコピー",
+    "copied": "コピーしました！",
+    "clearAll": "旅程をクリア",
+    "sendPlanWhatsApp": "WhatsAppで旅程を送信"
+  },
+  "emergency": {
+    "title": "エジプト緊急連絡先・観光サポート",
+    "subtitle": "一度開けばオフラインでも確認できます。",
+    "touristPolice": "観光・遺跡警察",
+    "ambulance": "救急車",
+    "police": "警察",
+    "fire": "消防",
+    "roadRescue": "ロードサービス",
+    "embassyNote": "大使館について",
+    "embassyDesc": "多くの大使館はカイロのザマレク地区・ガーデンシティ地区にあります。パスポートとビザの写真をオフライン保存しておきましょう。"
+  },
+  "contact": {
+    "title": "お問い合わせ＆オープンソース貢献",
+    "subtitle": "メールでのお問い合わせ、またはGitHubでのルート・翻訳追加をお待ちしています。",
+    "emailLabel": "メールアドレス",
+    "messageLabel": "メッセージ",
+    "sendEmail": "問い合わせを送る",
+    "emailError": "有効なメールアドレスを入力してください。",
+    "messageError": "ご旅行の詳細をご入力ください。",
+    "submitted": "入力済みのメールアプリを開きます。"
+  },
+  "footer": {
+    "openSource": "MITライセンスのオープンソースプロジェクト。",
+    "contribute": "GitHubで貢献する",
+    "offlineReady": "オフライン対応PWA"
+  }
+}
+

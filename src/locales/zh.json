@@ -1,0 +1,119 @@
+{
+  "brand": {
+    "name": "Maat Journeys",
+    "tagline": "透明路线，永恒神庙。",
+    "description": "开源埃及旅行指南：跨省私家包车、古埃及神庙攻略，以及与认证本地司机直接 WhatsApp 预订。"
+  },
+  "nav": {
+    "home": "首页",
+    "routes": "跨城路线",
+    "sites": "神庙与古迹",
+    "tours": "精选行程",
+    "plan": "我的行程单",
+    "emergency": "紧急电话",
+    "contact": "联系我们",
+    "menu": "菜单",
+    "language": "语言"
+  },
+  "hero": {
+    "eyebrow": "开源埃及旅行 · 支持 10 种语言",
+    "title": "以平衡之道，探索埃及。",
+    "subtitle": "透明的跨省私家包车、详尽的古神庙指南，以及与认证埃及司机直接 WhatsApp 沟通预订——零中间商加价。",
+    "ctaRoutes": "浏览跨城路线",
+    "ctaSites": "探索古神庙",
+    "ctaPlan": "制定行程单"
+  },
+  "home": {
+    "featuredRoutesTitle": "热门跨省包车路线",
+    "featuredRoutesSubtitle": "门到门私家轿车、商务车与中巴，出发前即享清晰估价。",
+    "featuredSitesTitle": "标志性神庙与圣地",
+    "featuredSitesSubtitle": "开放时间、门票价格、着装礼仪、地图与离线历史指南。",
+    "featuredToursTitle": "精选一日与多日游",
+    "featuredToursSubtitle": "直接与当地认证向导和旅行社确认的灵活行程。",
+    "howItWorksTitle": "WhatsApp 直接预订流程",
+    "step1Title": "1. 选择路线与车型",
+    "step1Desc": "选择城市、日期、人数和车型，浏览器即时估算价格。",
+    "step2Title": "2. 点击 WhatsApp 预订",
+    "step2Desc": "自动生成中文预订消息，直接发送给认证本地司机。",
+    "step3Title": "3. 确认并到付",
+    "step3Desc": "直接敲定接送细节，抵达后现金支付或通过付款链接支付。",
+    "viewAll": "查看全部",
+    "fromPrice": "起价"
+  },
+  "booking": {
+    "title": "价格估算与 WhatsApp 预订",
+    "subtitle": "浏览器即时估价，无需注册账号或信用卡。",
+    "travelDate": "出行日期",
+    "passengers": "乘客人数",
+    "vehicle": "车型选择",
+    "sedan": "私家轿车 (1–3人)",
+    "minivan": "私家商务车 (4–7人)",
+    "minibus": "海狮中巴 (8–14人)",
+    "roundTrip": "往返行程（返程省 15%）",
+    "withGuide": "加配持证当地向导 (+$35)",
+    "currency": "显示货币",
+    "travelerName": "您的姓名",
+    "notes": "酒店 / 航班号 / 备注（选填）",
+    "estimatedTotal": "预估价格",
+    "estimateDisclaimer": "仅供参考，最终价格由司机在 WhatsApp 上直接确认。",
+    "bookWhatsApp": "通过 WhatsApp 预订",
+    "fallbackEmail": "没有 WhatsApp？通过邮件咨询",
+    "callProvider": "拨打电话",
+    "telegram": "Telegram",
+    "verifiedProvider": "认证本地服务商",
+    "dateError": "请选择有效的出行日期。",
+    "nameError": "请输入您的姓名以便司机称呼您。"
+  },
+  "sites": {
+    "hours": "开放时间",
+    "tickets": "门票价格",
+    "dressCode": "着装与礼仪",
+    "bestTime": "最佳游览时间",
+    "governorate": "所在省份",
+    "saveFavorite": "加入行程单",
+    "savedFavorite": "已加入行程单",
+    "locationMap": "位置地图"
+  },
+  "routes": {
+    "distance": "距离",
+    "duration": "车程",
+    "highlights": "沿途亮点与停靠",
+    "providersTitle": "该路线认证服务商"
+  },
+  "plan": {
+    "title": "我的埃及行程单",
+    "subtitle": "保存在本地浏览器中，支持离线查看。可复制链接分享或直接发给 WhatsApp 司机。",
+    "empty": "您尚未保存任何神庙或路线。在任意页面点击“加入行程单”即可开始。",
+    "copyShareLink": "复制分享链接",
+    "copied": "链接已复制！",
+    "clearAll": "清空行程单",
+    "sendPlanWhatsApp": "通过 WhatsApp 发送行程"
+  },
+  "emergency": {
+    "title": "埃及紧急电话与游客援助",
+    "subtitle": "请保存这些号码——访问一次后即可离线查看。",
+    "touristPolice": "旅游与古迹警察",
+    "ambulance": "急救中心",
+    "police": "报警电话",
+    "fire": "火警电话",
+    "roadRescue": "公路救援",
+    "embassyNote": "使馆提示",
+    "embassyDesc": "多数大使馆位于开罗扎马雷克（Zamalek）和花园城（Garden City）。请在手机离线保存护照与签证照片。"
+  },
+  "contact": {
+    "title": "联系我们与开源贡献",
+    "subtitle": "如不使用 WhatsApp 可通过邮件联系，也欢迎在 GitHub 提交新路线、神庙指南或翻译。",
+    "emailLabel": "电子邮箱",
+    "messageLabel": "留言内容",
+    "sendEmail": "发送咨询",
+    "emailError": "请输入有效的电子邮箱地址。",
+    "messageError": "请简要填写您的出行需求。",
+    "submitted": "正在打开您的邮件客户端并填充内容。"
+  },
+  "footer": {
+    "openSource": "基于 MIT 许可证开源。",
+    "contribute": "在 GitHub 参与贡献",
+    "offlineReady": "支持离线 PWA"
+  }
+}
+

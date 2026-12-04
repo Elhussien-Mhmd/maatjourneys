@@ -1,0 +1,291 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  LOCALES,
+  getLocale,
+  getLocalizedText,
+  getTranslations,
+  localizePath,
+  type Locale,
+} from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const t = getTranslations(lang);
+
+const routes = await getCollection('routes');
+const sites = await getCollection('sites');
+const tours = await getCollection('tours');
+---
+
+<BaseLayout lang={lang}>
+  <!-- Cinematic Full-Bleed Egyptian Editorial Hero -->
+  <section class="relative isolate overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-primary-deep)] text-white">
+    <img
+      src="/images/hero-egypt.jpg"
+      alt="Traditional feluccas sailing the Nile past sunlit ancient Egyptian temple colonnades at golden hour"
+      width="1600"
+      height="900"
+      fetchpriority="high"
+      class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10"
+      style="background: linear-gradient(105deg, var(--color-hero-scrim-start) 0%, var(--color-hero-scrim-mid) 52%, var(--color-hero-scrim-end) 100%);"
+    ></div>
+
+    <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:py-32">
+      <div class="max-w-3xl">
+        <p class="reveal cartouche-badge text-[var(--color-accent-soft)]">
+          <span aria-hidden="true">𓆄</span>
+          <span>{t.hero.eyebrow}</span>
+        </p>
+
+        <h1 class="reveal reveal-delay-1 mt-6 font-display text-4xl font-bold leading-[1.1] text-white sm:text-6xl">
+          {t.hero.title}
+        </h1>
+
+        <p class="reveal reveal-delay-1 mt-3 font-editorial text-2xl italic text-[var(--color-accent-soft)] sm:text-3xl">
+          {t.brand.tagline}
+        </p>
+
+        <p class="reveal reveal-delay-2 mt-5 max-w-2xl text-base leading-relaxed text-[#ece5d7] sm:text-lg">
+          {t.hero.subtitle}
+        </p>
+
+        <div class="reveal reveal-delay-2 mt-9 flex flex-wrap gap-3">
+          <a
+            href={localizePath('/routes', lang)}
+            class="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--color-accent)] px-7 py-3 text-sm font-bold text-[#14191d] shadow-md transition hover:bg-[var(--color-accent-soft)]"
+          >
+            {t.hero.ctaRoutes}
+          </a>
+          <a
+            href={localizePath('/sites', lang)}
+            class="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 bg-white/10 px-7 py-3 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white/20"
+          >
+            {t.hero.ctaSites}
+          </a>
+          <a
+            href={localizePath('/plan', lang)}
+            class="inline-flex min-h-12 items-center justify-center rounded-full border border-[var(--color-accent-soft)]/50 bg-black/20 px-6 py-3 text-sm font-semibold text-[var(--color-accent-soft)] backdrop-blur-xs transition hover:bg-white/10"
+          >
+            ★ {t.hero.ctaPlan}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Tours (Image-Led Editorial Showcase) -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="cartouche-badge text-[var(--color-primary)]">{t.nav.tours}</span>
+        <h2 class="mt-3 font-display text-3xl font-bold text-[var(--color-primary)] sm:text-4xl">
+          {t.home.featuredToursTitle}
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm text-[var(--color-ink-muted)] sm:text-base">
+          {t.home.featuredToursSubtitle}
+        </p>
+      </div>
+      <a
+        href={localizePath('/tours', lang)}
+        class="text-sm font-semibold text-[var(--color-primary)] underline decoration-[var(--color-accent)] decoration-2 underline-offset-4"
+      >
+        {t.home.viewAll} →
+      </a>
+    </div>
+
+    <div class="mt-9 grid gap-6 md:grid-cols-3">
+      {
+        tours.map(({ data: tour }) => (
+          <a href={localizePath(`/tours/${tour.slug}`, lang)} class="temple-card group flex flex-col">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-sand)]">
+              <img
+                src={tour.image}
+                alt={getLocalizedText(tour.title, lang)}
+                loading="lazy"
+                decoding="async"
+                class="card-photo h-full w-full object-cover"
+              />
+              <span class="absolute top-3 start-3 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold text-[var(--color-accent-soft)] backdrop-blur-xs">
+                {getLocalizedText(tour.startCity, lang)} · {getLocalizedText(tour.duration, lang)}
+              </span>
+              <span class="absolute bottom-3 end-3 rounded-full bg-[var(--color-surface)]/95 px-3 py-1 text-xs font-bold text-[var(--color-terracotta)] shadow-xs">
+                {t.home.fromPrice} ${tour.basePriceUsd}
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <h3 class="font-editorial text-2xl font-bold leading-snug text-[var(--color-primary)] group-hover:text-[var(--color-accent)]">
+                  {getLocalizedText(tour.title, lang)}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                  {getLocalizedText(tour.summary, lang)}
+                </p>
+              </div>
+              <div class="mt-5 flex items-center justify-between border-t border-[var(--color-border)]/70 pt-3 text-xs font-semibold text-[var(--color-primary)]">
+                <span>💬 {t.booking.bookWhatsApp}</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="temple-frieze mx-auto max-w-6xl px-4 sm:px-6" aria-hidden="true">
+    <span class="temple-frieze-mark">✦ 𓆄 ✦</span>
+  </div>
+
+  <!-- Iconic Temples & Sacred Sites -->
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="cartouche-badge text-[var(--color-primary)]">{t.nav.sites}</span>
+        <h2 class="mt-3 font-display text-3xl font-bold text-[var(--color-primary)] sm:text-4xl">
+          {t.home.featuredSitesTitle}
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm text-[var(--color-ink-muted)] sm:text-base">
+          {t.home.featuredSitesSubtitle}
+        </p>
+      </div>
+      <a
+        href={localizePath('/sites', lang)}
+        class="text-sm font-semibold text-[var(--color-primary)] underline decoration-[var(--color-accent)] decoration-2 underline-offset-4"
+      >
+        {t.home.viewAll} →
+      </a>
+    </div>
+
+    <div class="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        sites.map(({ data: site }) => (
+          <a href={localizePath(`/sites/${site.slug}`, lang)} class="temple-card group flex flex-col">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-sand)]">
+              <img
+                src={site.image}
+                alt={getLocalizedText(site.name, lang)}
+                loading="lazy"
+                decoding="async"
+                class="card-photo h-full w-full object-cover"
+              />
+              <span class="absolute bottom-2.5 start-2.5 rounded-full bg-black/65 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[var(--color-accent-soft)] uppercase backdrop-blur-xs">
+                {getLocalizedText(site.governorate, lang)}
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <h3 class="font-editorial text-2xl font-bold leading-snug text-[var(--color-primary)] group-hover:text-[var(--color-terracotta)]">
+                  {getLocalizedText(site.name, lang)}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                  {getLocalizedText(site.summary, lang)}
+                </p>
+              </div>
+              <p class="mt-4 text-xs font-medium text-[var(--color-primary)]">
+                🕒 {getLocalizedText(site.hours, lang)}
+              </p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Governorate Routes -->
+  <section class="border-y border-[var(--color-border)] bg-[var(--color-sand)]/65">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="cartouche-badge text-[var(--color-primary)]">{t.nav.routes}</span>
+          <h2 class="mt-3 font-display text-3xl font-bold text-[var(--color-primary)] sm:text-4xl">
+            {t.home.featuredRoutesTitle}
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-[var(--color-ink-muted)] sm:text-base">
+            {t.home.featuredRoutesSubtitle}
+          </p>
+        </div>
+        <a
+          href={localizePath('/routes', lang)}
+          class="text-sm font-semibold text-[var(--color-primary)] underline decoration-[var(--color-accent)] decoration-2 underline-offset-4"
+        >
+          {t.home.viewAll} →
+        </a>
+      </div>
+
+      <div class="mt-9 grid gap-6 md:grid-cols-2">
+        {
+          routes.map(({ data: route }) => (
+            <a href={localizePath(`/routes/${route.slug}`, lang)} class="temple-card group grid sm:grid-cols-12">
+              {route.image && (
+                <div class="relative aspect-[16/10] overflow-hidden bg-[var(--color-sand)] sm:col-span-5 sm:aspect-auto">
+                  <img
+                    src={route.image}
+                    alt={`${getLocalizedText(route.from, lang)} to ${getLocalizedText(route.to, lang)}`}
+                    loading="lazy"
+                    decoding="async"
+                    class="card-photo h-full w-full object-cover"
+                  />
+                </div>
+              )}
+              <div class="flex flex-col justify-between p-5 sm:col-span-7">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="rounded-full bg-[var(--color-sand)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-primary)]">
+                      {route.distanceKm} km · {route.durationHours}
+                    </span>
+                    <span class="text-sm font-bold text-[var(--color-terracotta)]">
+                      {t.home.fromPrice} ${route.pricing.sedan}
+                    </span>
+                  </div>
+                  <h3 class="mt-3 font-editorial text-2xl font-bold text-[var(--color-primary)] group-hover:text-[var(--color-accent)]">
+                    {getLocalizedText(route.from, lang)} → {getLocalizedText(route.to, lang)}
+                  </h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                    {getLocalizedText(route.summary, lang)}
+                  </p>
+                </div>
+                <div class="mt-4 flex items-center justify-between border-t border-[var(--color-border)]/70 pt-3 text-xs font-semibold text-[var(--color-primary)]">
+                  <span>💬 {t.booking.bookWhatsApp}</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- How WhatsApp Booking Works -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h2 class="font-display text-3xl font-bold text-[var(--color-primary)] sm:text-4xl">
+      {t.home.howItWorksTitle}
+    </h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <div class="temple-card p-6">
+        <p class="font-display text-xs font-bold tracking-widest text-[var(--color-accent)] uppercase">01</p>
+        <h3 class="mt-2 font-editorial text-2xl font-bold text-[var(--color-primary)]">{t.home.step1Title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">{t.home.step1Desc}</p>
+      </div>
+      <div class="temple-card p-6">
+        <p class="font-display text-xs font-bold tracking-widest text-[var(--color-accent)] uppercase">02</p>
+        <h3 class="mt-2 font-editorial text-2xl font-bold text-[var(--color-primary)]">{t.home.step2Title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">{t.home.step2Desc}</p>
+      </div>
+      <div class="temple-card p-6">
+        <p class="font-display text-xs font-bold tracking-widest text-[var(--color-accent)] uppercase">03</p>
+        <h3 class="mt-2 font-editorial text-2xl font-bold text-[var(--color-primary)]">{t.home.step3Title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">{t.home.step3Desc}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

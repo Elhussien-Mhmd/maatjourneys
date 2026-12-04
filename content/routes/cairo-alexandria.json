@@ -1,0 +1,52 @@
+{
+  "slug": "cairo-alexandria",
+  "from": {
+    "en": "Cairo",
+    "ar": "القاهرة",
+    "fr": "Le Caire",
+    "de": "Kairo",
+    "es": "El Cairo",
+    "it": "Il Cairo",
+    "ru": "Каир",
+    "zh": "开罗",
+    "ja": "カイロ",
+    "pt": "Cairo"
+  },
+  "to": {
+    "en": "Alexandria",
+    "ar": "الإسكندرية",
+    "fr": "Alexandrie",
+    "de": "Alexandria",
+    "es": "Alejandría",
+    "it": "Alessandria",
+    "ru": "Александрия",
+    "zh": "亚历山大",
+    "ja": "アレクサンドリア",
+    "pt": "Alexandria"
+  },
+  "summary": {
+    "en": "Fast, comfortable desert-highway transfer from Cairo or Giza to the Mediterranean coast of Alexandria.",
+    "ar": "انتقال سريع ومريح عبر طريق القاهرة الإسكندرية الصحراوي إلى عروس البحر المتوسط.",
+    "fr": "Transfert rapide et confortable vers la côte méditerranéenne d'Alexandrie.",
+    "de": "Schneller, komfortabler Transfer über die Wüstenautobahn ans Mittelmeer nach Alexandria.",
+    "es": "Traslado rápido y cómodo por la autopista del desierto hasta la costa mediterránea de Alejandría."
+  },
+  "distanceKm": 220,
+  "durationHours": "2.5–3h",
+  "pricing": {
+    "sedan": 55,
+    "minivan": 80,
+    "minibus": 115
+  },
+  "coordinates": {
+    "from": [30.0444, 31.2357],
+    "to": [31.2001, 29.9187]
+  },
+  "highlights": [
+    { "en": "Direct drop-off at Bibliotheca Alexandrina or Corniche hotels", "ar": "توصيل مباشر إلى مكتبة الإسكندرية أو فنادق الكورنيش", "fr": "Dépose directe à la Bibliotheca Alexandrina" },
+    { "en": "Optional round-trip same-day coastal visit", "ar": "إمكانية الذهاب والعودة في نفس اليوم", "fr": "Aller-retour possible dans la journée" }
+  ],
+  "providerIds": ["nile-horizon-cairo"],
+  "image": "/images/sites/giza-pyramids.jpg"
+}
+

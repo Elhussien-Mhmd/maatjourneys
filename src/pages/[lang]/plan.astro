@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCALES, getLocale, getTranslations, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const t = getTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t.nav.plan}>
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <h1 class="font-display text-4xl font-bold text-[var(--lapis)] sm:text-5xl">
+      {t.plan.title}
+    </h1>
+    <p class="mt-3 max-w-2xl text-base text-[var(--ink-muted)]">
+      {t.plan.subtitle}
+    </p>
+
+    <div
+      id="plan-root"
+      class="mt-8 space-y-5"
+      data-lang={lang}
+      data-empty={t.plan.empty}
+      data-copied={t.plan.copied}
+      data-copy-label={t.plan.copyShareLink}
+    >
+      <ul id="plan-list" class="space-y-3"></ul>
+
+      <p
+        id="plan-empty"
+        class="rounded-2xl border border-dashed border-[var(--border-sand)] bg-[var(--surface)] p-8 text-center text-sm text-[var(--ink-muted)]"
+      >
+        {t.plan.empty}
+      </p>
+
+      <div id="plan-actions" class="hidden flex-wrap gap-3">
+        <button
+          id="copy-plan-btn"
+          type="button"
+          class="inline-flex min-h-12 items-center rounded-xl bg-[var(--lapis)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--lapis-deep)]"
+        >
+          🔗 {t.plan.copyShareLink}
+        </button>
+
+        <a
+          id="wa-plan-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-12 items-center rounded-xl bg-[var(--whatsapp)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--whatsapp-hover)]"
+        >
+          💬 {t.plan.sendPlanWhatsApp}
+        </a>
+
+        <button
+          id="clear-plan-btn"
+          type="button"
+          class="inline-flex min-h-12 items-center rounded-xl border border-[var(--border-sand)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--terracotta)] hover:bg-[var(--bg-sand)]"
+        >
+          {t.plan.clearAll}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'maat_itinerary_v1';
+    const root = document.getElementById('plan-root');
+    const listEl = document.getElementById('plan-list');
+    const emptyEl = document.getElementById('plan-empty');
+    const actionsEl = document.getElementById('plan-actions');
+    const copyBtn = document.getElementById('copy-plan-btn');
+    const clearBtn = document.getElementById('clear-plan-btn');
+    const waLink = document.getElementById('wa-plan-link') as HTMLAnchorElement | null;
+    const lang = root?.dataset.lang || 'en';
+
+    interface PlanItem {
+      type: 'site' | 'route' | 'tour';
+      slug: string;
+      label: string;
+    }
+
+    function loadItems(): PlanItem[] {
+      const params = new URLSearchParams(window.location.search);
+      const shared = params.get('items');
+      if (shared) {
+        try {
+          const parsed = JSON.parse(decodeURIComponent(shared));
+          if (Array.isArray(parsed)) return parsed;
+        } catch {}
+      }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveItems(items: PlanItem[]) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch {}
+    }
+
+    function render() {
+      const items = loadItems();
+      if (!listEl || !emptyEl || !actionsEl) return;
+
+      listEl.innerHTML = '';
+      if (items.length === 0) {
+        emptyEl.classList.remove('hidden');
+        actionsEl.classList.add('hidden');
+        actionsEl.classList.remove('flex');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      actionsEl.classList.remove('hidden');
+      actionsEl.classList.add('flex');
+
+      items.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className =
+          'flex items-center justify-between gap-3 rounded-xl border border-[var(--border-sand)] bg-[var(--surface)] px-5 py-4';
+        const section = item.type === 'site' ? 'sites' : item.type === 'route' ? 'routes' : 'tours';
+
+        const link = document.createElement('a');
+        link.href = `/${lang}/${section}/${item.slug}/`;
+        link.className = 'font-semibold text-[var(--lapis)] hover:underline';
+        link.textContent = `${item.label}`;
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'min-h-10 rounded-lg px-3 text-xs font-semibold text-[var(--terracotta)] hover:bg-[var(--bg-sand)]';
+        removeBtn.textContent = '✕';
+        removeBtn.setAttribute('aria-label', `Remove ${item.label}`);
+        removeBtn.addEventListener('click', () => {
+          items.splice(idx, 1);
+          saveItems(items);
+          render();
+        });
+
+        li.append(link, removeBtn);
+        listEl.append(li);
+      });
+
+      if (waLink) {
+        const summary = items.map((i, idx) => `${idx + 1}. ${i.label}`).join('\n');
+        const msg = `Hello Maat Journeys! Here is my Egypt itinerary:\n${summary}`;
+        waLink.href = `https://wa.me/201000000001?text=${encodeURIComponent(msg)}`;
+      }
+    }
+
+    copyBtn?.addEventListener('click', async () => {
+      const items = loadItems();
+      const url = new URL(window.location.href);
+      url.searchParams.set('items', encodeURIComponent(JSON.stringify(items)));
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        copyBtn.textContent = `✓ ${root?.dataset.copied || 'Copied!'}`;
+        setTimeout(() => {
+          copyBtn.textContent = `🔗 ${root?.dataset.copyLabel || 'Copy link'}`;
+        }, 2500);
+      } catch {}
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      saveItems([]);
+      window.history.replaceState({}, '', window.location.pathname);
+      render();
+    });
+
+    render();
+  </script>
+</BaseLayout>
+

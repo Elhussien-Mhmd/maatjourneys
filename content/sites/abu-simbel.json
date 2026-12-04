@@ -1,0 +1,61 @@
+{
+  "slug": "abu-simbel",
+  "name": {
+    "en": "Abu Simbel Temples",
+    "ar": "معبدا أبو سمبل",
+    "fr": "Temples d'Abou Simbel",
+    "de": "Tempel von Abu Simbel",
+    "es": "Templos de Abu Simbel",
+    "it": "Templi di Abu Simbel",
+    "ru": "Храмы Абу-Симбела",
+    "zh": "阿布辛贝神庙",
+    "ja": "アブ・シンベル神殿",
+    "pt": "Templos de Abu Simbel"
+  },
+  "governorate": {
+    "en": "Aswan (Nubia)",
+    "ar": "أسوان (النوبة)",
+    "fr": "Assouan (Nubie)",
+    "de": "Assuan (Nubien)"
+  },
+  "era": {
+    "en": "New Kingdom, 19th Dynasty (c. 1264 BCE)",
+    "ar": "الدولة الحديثة، الأسرة ١٩ (حوالي ١٢٦٤ ق.م)",
+    "fr": "Nouvel Empire, XIXe dynastie (v. 1264 av. J.-C.)"
+  },
+  "summary": {
+    "en": "Rock-cut colossi of Ramesses II and Queen Nefertari overlooking Lake Nasser, aligned with the sun twice a year.",
+    "ar": "تماثيل رمسيس الثاني والملكة نفرتاري المنحوتة في الصخر والمطلة على بحيرة ناصر، حيث تتعامد الشمس مرتين كل عام.",
+    "fr": "Colosses rupestres de Ramsès II et Néfertari dominant le lac Nasser, alignés sur le soleil deux fois par an."
+  },
+  "history": {
+    "en": "Carved straight into a Nubian sandstone cliff by Ramesses II, the twin temples were sawed into 1,036 blocks in the 1960s and lifted 65 meters above Lake Nasser. On February 22 and October 22, sunrise illuminates the inner sanctuary.",
+    "ar": "نحتهما رمسيس الثاني في جبل من الحجر الرملي النوبي، ونُقلا في الستينيات إلى ارتفاع ٦٥ متراً فوق بحيرة ناصر. في ٢٢ فبراير و٢٢ أكتوبر تتعامد الشمس على قدس الأقداس.",
+    "fr": "Taillés dans la falaise nubienne par Ramsès II, les deux temples ont été déplacés de 65 m dans les années 1960."
+  },
+  "hours": {
+    "en": "Daily 05:00 – 18:00",
+    "ar": "يومياً ٠٥:٠٠ – ١٨:٠٠",
+    "fr": "Tous les jours 05h00 – 18h00"
+  },
+  "ticketPrice": {
+    "en": "Foreign adult: ~750 EGP (Sun Festival dates differ)",
+    "ar": "الأجانب: ~٧٥٠ ج.م (تختلف الأسعار يوم تعامد الشمس)",
+    "fr": "Adulte étranger : ~750 EGP"
+  },
+  "dressCode": {
+    "en": "Desert layers (cool pre-dawn drive from Aswan, hot midday sun).",
+    "ar": "ملابس متعددة الطبقات (الصباح الباكر بارد والظهيرة حارة).",
+    "fr": "Couches adaptées au désert (frais à l'aube, chaud à midi)."
+  },
+  "bestTime": {
+    "en": "Depart Aswan at 04:30 AM or stay overnight in Abu Simbel for sunset & sunrise",
+    "ar": "الانطلاق من أسوان ٤:٣٠ فجراً أو المبيت في أبو سمبل لمشاهدة الشروق",
+    "fr": "Départ d'Assouan à 04h30 ou nuit sur place"
+  },
+  "lat": 22.3372,
+  "lng": 31.6258,
+  "image": "/images/sites/abu-simbel.jpg",
+  "accentColor": "#8C5A2B"
+}
+

@@ -1,0 +1,119 @@
+{
+  "brand": {
+    "name": "Maat Journeys",
+    "tagline": "Rotas honestas, templos eternos.",
+    "description": "Guia open source para viajar pelo Egito: traslados privados entre províncias, templos antigos e reserva direta pelo WhatsApp."
+  },
+  "nav": {
+    "home": "Início",
+    "routes": "Rotas",
+    "sites": "Templos e Sítios",
+    "tours": "Passeios",
+    "plan": "Roteiro",
+    "emergency": "Emergência",
+    "contact": "Contato",
+    "menu": "Menu",
+    "language": "Idioma"
+  },
+  "hero": {
+    "eyebrow": "Viagem ao Egito Open Source · 10 Idiomas",
+    "title": "Viaje pelo Egito em equilíbrio.",
+    "subtitle": "Traslados privados transparentes entre cidades, guias de templos antigos e reserva direta no WhatsApp com motoristas egípcios verificados.",
+    "ctaRoutes": "Explorar rotas",
+    "ctaSites": "Descobrir templos",
+    "ctaPlan": "Montar roteiro"
+  },
+  "home": {
+    "featuredRoutesTitle": "Rotas populares entre províncias",
+    "featuredRoutesSubtitle": "Carros privados, minivans e micro-ônibus porta a porta com estimativas transparentes.",
+    "featuredSitesTitle": "Templos icônicos e sítios sagrados",
+    "featuredSitesSubtitle": "Horários, ingressos, vestimenta, mapas e notas históricas disponíveis offline.",
+    "featuredToursTitle": "Passeios de um e vários dias",
+    "featuredToursSubtitle": "Roteiros flexíveis confirmados diretamente com guias e agências locais.",
+    "howItWorksTitle": "Como funciona a reserva via WhatsApp",
+    "step1Title": "1. Escolha rota e veículo",
+    "step1Desc": "Selecione cidades, data, passageiros e veículo para ver a estimativa na hora.",
+    "step2Title": "2. Toque em Reservar no WhatsApp",
+    "step2Desc": "Uma mensagem pronta no seu idioma abre direto com um motorista verificado.",
+    "step3Title": "3. Confirme e pague na chegada",
+    "step3Desc": "Combine o embarque diretamente e pague na chegada ou via link de pagamento.",
+    "viewAll": "Ver tudo",
+    "fromPrice": "A partir de"
+  },
+  "booking": {
+    "title": "Calcular e Reservar no WhatsApp",
+    "subtitle": "Estimativa instantânea no navegador. Sem conta nem cartão.",
+    "travelDate": "Data da viagem",
+    "passengers": "Passageiros",
+    "vehicle": "Categoria do veículo",
+    "sedan": "Sedã privado (1–3)",
+    "minivan": "Minivan privada (4–7)",
+    "minibus": "Micro-ônibus HiAce (8–14)",
+    "roundTrip": "Ida e volta (15% desconto na volta)",
+    "withGuide": "Adicionar guia local credenciado (+$35)",
+    "currency": "Moeda",
+    "travelerName": "Seu nome",
+    "notes": "Hotel / voo / observações (opcional)",
+    "estimatedTotal": "Preço estimado",
+    "estimateDisclaimer": "Valor indicativo. O preço final é confirmado diretamente no WhatsApp.",
+    "bookWhatsApp": "Reservar via WhatsApp",
+    "fallbackEmail": "Sem WhatsApp? Solicitar por e-mail",
+    "callProvider": "Ligar",
+    "telegram": "Telegram",
+    "verifiedProvider": "Parceiro local verificado",
+    "dateError": "Escolha uma data de viagem válida.",
+    "nameError": "Digite seu nome."
+  },
+  "sites": {
+    "hours": "Horário de funcionamento",
+    "tickets": "Ingressos",
+    "dressCode": "Vestimenta e etiqueta",
+    "bestTime": "Melhor horário",
+    "governorate": "Província",
+    "saveFavorite": "Salvar no roteiro",
+    "savedFavorite": "Salvo no roteiro",
+    "locationMap": "Mapa de localização"
+  },
+  "routes": {
+    "distance": "Distância",
+    "duration": "Tempo de viagem",
+    "highlights": "Paradas e destaques no caminho",
+    "providersTitle": "Parceiros verificados nesta rota"
+  },
+  "plan": {
+    "title": "Seu roteiro pelo Egito",
+    "subtitle": "Salvo no navegador para acesso offline. Compartilhe o link ou envie no WhatsApp.",
+    "empty": "Você ainda não salvou templos ou rotas. Toque em «Salvar no roteiro» em qualquer página.",
+    "copyShareLink": "Copiar link",
+    "copied": "Link copiado!",
+    "clearAll": "Limpar roteiro",
+    "sendPlanWhatsApp": "Enviar roteiro no WhatsApp"
+  },
+  "emergency": {
+    "title": "Emergências e apoio ao turista no Egito",
+    "subtitle": "Guarde estes números — esta página funciona offline.",
+    "touristPolice": "Polícia Turística e de Antiguidades",
+    "ambulance": "Ambulância",
+    "police": "Polícia",
+    "fire": "Bombeiros",
+    "roadRescue": "Socorro rodoviário",
+    "embassyNote": "Sobre embaixadas",
+    "embassyDesc": "A maioria das embaixadas fica em Zamalek e Garden City, no Cairo. Guarde uma foto do passaporte offline."
+  },
+  "contact": {
+    "title": "Contato e contribuições open source",
+    "subtitle": "Fale conosco por e-mail ou contribua com rotas, templos e traduções no GitHub.",
+    "emailLabel": "E-mail",
+    "messageLabel": "Mensagem",
+    "sendEmail": "Enviar solicitação",
+    "emailError": "Digite um endereço de e-mail válido.",
+    "messageError": "Escreva uma breve mensagem com os detalhes da viagem.",
+    "submitted": "Abrindo seu aplicativo de e-mail com a mensagem preenchida."
+  },
+  "footer": {
+    "openSource": "Código aberto sob licença MIT.",
+    "contribute": "Contribuir no GitHub",
+    "offlineReady": "PWA pronto para uso offline"
+  }
+}
+

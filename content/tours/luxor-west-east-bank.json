@@ -1,0 +1,46 @@
+{
+  "slug": "luxor-west-east-bank",
+  "title": {
+    "en": "Luxor Complete: Valley of the Kings, Hatshepsut & Karnak",
+    "ar": "الأقصر الشاملة: وادي الملوك، حتشبسوت والكرنك",
+    "fr": "Louxor complet : Vallée des Rois, Hatchepsout & Karnak",
+    "de": "Luxor Komplett: Tal der Könige, Hatschepsut & Karnak",
+    "es": "Lúxor completo: Valle de los Reyes, Hatshepsut y Karnak",
+    "it": "Luxor completa: Valle dei Re, Hatshepsut e Karnak",
+    "ru": "Полный Луксор: Долина Царей, Хатшепсут и Карнак",
+    "zh": "卢克索精华一日游：帝王谷、哈特谢普苏特与卡尔纳克",
+    "ja": "ルクソール満喫：王家の谷・ハトシェプスト・カルナック",
+    "pt": "Luxor Completo: Vale dos Reis, Hatshepsut e Karnak"
+  },
+  "summary": {
+    "en": "A balanced full-day private journey across both banks of ancient Thebes with a dedicated driver and optional Egyptologist guide.",
+    "ar": "رحلة خاصة متوازنة ليوم كامل عبر البر الغربي والشرقي لطيبة القديمة مع سائق خاص ومرشد اختياري.",
+    "fr": "Journée privée équilibrée sur les deux rives de Thèbes avec chauffeur dédié et égyptologue en option."
+  },
+  "duration": {
+    "en": "Full day (8 hours)",
+    "ar": "يوم كامل (٨ ساعات)",
+    "fr": "Journée complète (8h)"
+  },
+  "startCity": {
+    "en": "Luxor",
+    "ar": "الأقصر",
+    "fr": "Louxor"
+  },
+  "basePriceUsd": 75,
+  "highlights": [
+    { "en": "Valley of the Kings (3 royal tombs)", "ar": "وادي الملوك (٣ مقابر ملكية)" },
+    { "en": "Mortuary Temple of Queen Hatshepsut at Deir el-Bahari", "ar": "معبد الملكة حتشبسوت بالدير البحري" },
+    { "en": "Colossi of Memnon & Great Hypostyle Hall at Karnak", "ar": "تمثالا ممنون وصالة الأعمدة الكبرى بالكرنك" }
+  ],
+  "includes": [
+    { "en": "Private air-conditioned vehicle & local driver", "ar": "سيارة خاصة مكيفة وسائق محلي" },
+    { "en": "Hotel or Nile cruise pickup & drop-off", "ar": "استقبال وتوصيل من الفندق أو الباخرة النيلية" },
+    { "en": "Cold bottled water & flexible pace", "ar": "مياه باردة ومرونة كاملة في التوقيت" }
+  ],
+  "providerId": "thebes-wheel-luxor",
+  "lat": 25.7402,
+  "lng": 32.6014,
+  "image": "/images/tours/luxor-west-east-bank.jpg"
+}
+
