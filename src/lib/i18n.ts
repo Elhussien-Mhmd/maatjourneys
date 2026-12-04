@@ -79,19 +79,30 @@ export function getDir(lang: Locale): 'ltr' | 'rtl' {
   return LOCALE_META[lang].dir;
 }
 
+export const BASE_URL = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+
+export function withBase(path: string): string {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  return `${BASE_URL}${clean}`;
+}
+
 export function localizePath(path: string, lang: Locale): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
-  if (clean === '/') return `/${lang}/`;
-  return `/${lang}${clean.endsWith('/') ? clean : `${clean}/`}`;
+  if (clean === '/') return withBase(`/${lang}/`);
+  return withBase(`/${lang}${clean.endsWith('/') ? clean : `${clean}/`}`);
 }
 
 export function switchLocalePath(pathname: string, targetLang: Locale): string {
-  const segments = pathname.split('/').filter(Boolean);
+  const withoutBase =
+    BASE_URL && pathname.startsWith(BASE_URL)
+      ? pathname.slice(BASE_URL.length) || '/'
+      : pathname;
+  const segments = withoutBase.split('/').filter(Boolean);
   if (segments.length > 0 && isLocale(segments[0])) {
     segments[0] = targetLang;
-    return `/${segments.join('/')}/`;
+    return withBase(`/${segments.join('/')}/`);
   }
-  return localizePath(pathname, targetLang);
+  return localizePath(withoutBase, targetLang);
 }
 
 export function getLocalizedText(

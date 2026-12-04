@@ -7,6 +7,7 @@ import {
   getLocalizedText,
   getTranslations,
   localizePath,
+  withBase,
   type Locale,
 } from '../../../lib/i18n';
 
@@ -36,7 +37,7 @@ const routes = await getCollection('routes');
             {route.image && (
               <div class="relative aspect-[16/10] overflow-hidden bg-[var(--color-sand)] sm:col-span-5 sm:aspect-auto">
                 <img
-                  src={route.image}
+                  src={withBase(route.image)}
                   alt={`${getLocalizedText(route.from, lang)} to ${getLocalizedText(route.to, lang)}`}
                   loading="lazy"
                   decoding="async"

@@ -1,8 +1,12 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
+const site = process.env.SITE_URL || 'https://elhussien-mhmd.github.io';
+const base = process.env.BASE_PATH ?? '/maatjourneys';
+
 export default defineConfig({
-  site: 'https://maatjourneys.com',
+  site,
+  base,
   output: 'static',
   trailingSlash: 'always',
   i18n: {
@@ -17,4 +21,3 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 });
-

@@ -5,6 +5,7 @@ import {
   getTranslations,
   localizePath,
   switchLocalePath,
+  withBase,
   type Locale,
 } from '../lib/i18n';
 import { THEME_PRESETS } from '../lib/theme';
@@ -41,7 +42,7 @@ function isCurrent(href: string): boolean {
       href={localizePath('/', lang)}
       class="flex shrink-0 items-center gap-2.5 text-[var(--color-primary)] no-underline"
     >
-      <img src="/favicon.svg" alt="" width="36" height="36" class="rounded-lg shadow-xs ring-1 ring-[var(--color-accent)]/40" />
+      <img src={withBase('/favicon.svg')} alt="" width="36" height="36" class="rounded-lg shadow-xs ring-1 ring-[var(--color-accent)]/40" />
       <span class="flex flex-col leading-tight">
         <span class="font-display text-lg font-bold tracking-wider sm:text-xl">{t.brand.name}</span>
         <span class="hidden text-[10px] font-medium tracking-[0.2em] text-[var(--color-ink-muted)] uppercase sm:block">

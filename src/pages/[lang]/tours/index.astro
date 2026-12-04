@@ -7,6 +7,7 @@ import {
   getLocalizedText,
   getTranslations,
   localizePath,
+  withBase,
   type Locale,
 } from '../../../lib/i18n';
 
@@ -35,7 +36,7 @@ const tours = await getCollection('tours');
           <a href={localizePath(`/tours/${tour.slug}`, lang)} class="temple-card group flex flex-col">
             <div class="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-sand)]">
               <img
-                src={tour.image}
+                src={withBase(tour.image)}
                 alt={getLocalizedText(tour.title, lang)}
                 loading="lazy"
                 decoding="async"

@@ -9,6 +9,7 @@ import {
   getLocalizedText,
   getTranslations,
   localizePath,
+  withBase,
   type Locale,
 } from '../../../lib/i18n';
 
@@ -32,7 +33,7 @@ const siteName = getLocalizedText(site.name, lang);
   <!-- Full-Bleed Temple Banner -->
   <section class="relative isolate overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-primary-deep)] text-white">
     <img
-      src={site.image}
+      src={withBase(site.image)}
       alt={siteName}
       fetchpriority="high"
       class="absolute inset-0 -z-20 h-full w-full object-cover"

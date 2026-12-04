@@ -1,5 +1,5 @@
 ---
-import { LOCALES, LOCALE_META } from '../lib/i18n';
+import { BASE_URL, LOCALES, LOCALE_META, withBase } from '../lib/i18n';
 ---
 
 <!doctype html>
@@ -8,34 +8,34 @@ import { LOCALES, LOCALE_META } from '../lib/i18n';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Maat Journeys — Honest Routes, Timeless Temples</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta http-equiv="refresh" content="2;url=/en/" />
-    <script is:inline define:vars={{ supported: LOCALES }}>
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <meta http-equiv="refresh" content={`2;url=${withBase('/en/')}`} />
+    <script is:inline define:vars={{ supported: LOCALES, base: BASE_URL }}>
       (function () {
         var langs = navigator.languages || [navigator.language || 'en'];
         for (var i = 0; i < langs.length; i++) {
           var code = String(langs[i]).toLowerCase().split('-')[0];
           if (supported.indexOf(code) !== -1) {
-            window.location.replace('/' + code + '/');
+            window.location.replace(base + '/' + code + '/');
             return;
           }
         }
-        window.location.replace('/en/');
+        window.location.replace(base + '/en/');
       })();
     </script>
   </head>
-  <body style="font-family: system-ui, sans-serif; background:#F7F2E8; color:#1A2226; padding:2rem; max-width:36rem; margin:4rem auto; text-align:center;">
-    <img src="/favicon.svg" alt="Maat Journeys" width="56" height="56" style="margin:0 auto 1rem;" />
+  <body style="font-family: system-ui, sans-serif; background:#F6EFE2; color:#1A2126; padding:2rem; max-width:36rem; margin:4rem auto; text-align:center;">
+    <img src={withBase('/favicon.svg')} alt="Maat Journeys" width="56" height="56" style="margin:0 auto 1rem;" />
     <h1 style="font-size:1.75rem; margin-bottom:0.5rem;">Maat Journeys</h1>
-    <p style="color:#505B61; margin-bottom:1.5rem;">Choose your language / اختر لغتك</p>
+    <p style="color:#525B61; margin-bottom:1.5rem;">Choose your language / اختر لغتك</p>
     <div style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center;">
       {
         LOCALES.map((code) => (
           <a
-            href={`/${code}/`}
+            href={withBase(`/${code}/`)}
             lang={code}
             dir={LOCALE_META[code].dir}
-            style="padding:0.5rem 0.9rem; border-radius:999px; border:1px solid #DED2BC; background:#FFFDF9; color:#173753; text-decoration:none; font-weight:600;"
+            style="padding:0.5rem 0.9rem; border-radius:999px; border:1px solid #D9C8AA; background:#FFFDF8; color:#132E47; text-decoration:none; font-weight:600;"
           >
             {LOCALE_META[code].nativeName}
           </a>
@@ -44,4 +44,3 @@ import { LOCALES, LOCALE_META } from '../lib/i18n';
     </div>
   </body>
 </html>
-

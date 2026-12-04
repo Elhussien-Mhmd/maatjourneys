@@ -1,23 +1,20 @@
-const CACHE_NAME = 'maat-journeys-v1';
-const CORE_ASSETS = [
-  '/',
-  '/en/',
-  '/ar/',
-  '/manifest.json',
-  '/favicon.svg',
-];
+const CACHE_NAME = 'maat-journeys-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()),
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(['./', './manifest.json', './favicon.svg']))
+      .then(() => self.skipWaiting()),
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))),
-    ).then(() => self.clients.claim()),
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -28,7 +25,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML navigations so itineraries and emergency info stay fresh yet work offline
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -37,12 +33,11 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match('/en/'))),
+        .catch(() => caches.match(request).then((cached) => cached || caches.match('./'))),
     );
     return;
   }
 
-  // Cache-first for static assets
   event.respondWith(
     caches.match(request).then(
       (cached) =>
@@ -55,4 +50,3 @@ self.addEventListener('fetch', (event) => {
     ),
   );
 });
-

@@ -7,6 +7,7 @@ import {
   getLocalizedText,
   getTranslations,
   localizePath,
+  withBase,
   type Locale,
 } from '../../lib/i18n';
 
@@ -26,7 +27,7 @@ const tours = await getCollection('tours');
   <!-- Cinematic Full-Bleed Egyptian Editorial Hero -->
   <section class="relative isolate overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-primary-deep)] text-white">
     <img
-      src="/images/hero-egypt.jpg"
+      src={withBase('/images/hero-egypt.jpg')}
       alt="Traditional feluccas sailing the Nile past sunlit ancient Egyptian temple colonnades at golden hour"
       width="1600"
       height="900"
@@ -108,7 +109,7 @@ const tours = await getCollection('tours');
           <a href={localizePath(`/tours/${tour.slug}`, lang)} class="temple-card group flex flex-col">
             <div class="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-sand)]">
               <img
-                src={tour.image}
+                src={withBase(tour.image)}
                 alt={getLocalizedText(tour.title, lang)}
                 loading="lazy"
                 decoding="async"
@@ -171,7 +172,7 @@ const tours = await getCollection('tours');
           <a href={localizePath(`/sites/${site.slug}`, lang)} class="temple-card group flex flex-col">
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-sand)]">
               <img
-                src={site.image}
+                src={withBase(site.image)}
                 alt={getLocalizedText(site.name, lang)}
                 loading="lazy"
                 decoding="async"
@@ -228,7 +229,7 @@ const tours = await getCollection('tours');
               {route.image && (
                 <div class="relative aspect-[16/10] overflow-hidden bg-[var(--color-sand)] sm:col-span-5 sm:aspect-auto">
                   <img
-                    src={route.image}
+                    src={withBase(route.image)}
                     alt={`${getLocalizedText(route.from, lang)} to ${getLocalizedText(route.to, lang)}`}
                     loading="lazy"
                     decoding="async"

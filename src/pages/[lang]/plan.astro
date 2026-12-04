@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { LOCALES, getLocale, getTranslations, type Locale } from '../../lib/i18n';
+import { BASE_URL, LOCALES, getLocale, getTranslations, type Locale } from '../../lib/i18n';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -23,6 +23,7 @@ const t = getTranslations(lang);
       id="plan-root"
       class="mt-8 space-y-5"
       data-lang={lang}
+      data-base={BASE_URL}
       data-empty={t.plan.empty}
       data-copied={t.plan.copied}
       data-copy-label={t.plan.copyShareLink}
@@ -76,6 +77,7 @@ const t = getTranslations(lang);
     const clearBtn = document.getElementById('clear-plan-btn');
     const waLink = document.getElementById('wa-plan-link') as HTMLAnchorElement | null;
     const lang = root?.dataset.lang || 'en';
+    const base = root?.dataset.base || '';
 
     interface PlanItem {
       type: 'site' | 'route' | 'tour';
@@ -129,7 +131,7 @@ const t = getTranslations(lang);
         const section = item.type === 'site' ? 'sites' : item.type === 'route' ? 'routes' : 'tours';
 
         const link = document.createElement('a');
-        link.href = `/${lang}/${section}/${item.slug}/`;
+        link.href = `${base}/${lang}/${section}/${item.slug}/`;
         link.className = 'font-semibold text-[var(--lapis)] hover:underline';
         link.textContent = `${item.label}`;
 
