@@ -222,6 +222,21 @@
   display: none;
 }
 
+/* Keep single-row hover bars cleanly inside mobile viewports (no left/right clipping) */
+@media (max-width: 767px) {
+  .hover-dropdown-panel {
+    position: fixed;
+    inset-block-start: 4.25rem;
+    inset-inline: 0.75rem;
+    max-inline-size: calc(100dvw - 1.5rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hover-dropdown-panel::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hover-dropdown-panel {
     transition: none;
