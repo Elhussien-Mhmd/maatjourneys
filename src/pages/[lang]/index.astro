@@ -83,6 +83,28 @@ const tours = await getCollection('tours');
     </div>
   </section>
 
+  <!-- Trust & Value Strip -->
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)]/90">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-5 text-xs font-medium text-[var(--color-ink-muted)] sm:px-6 lg:grid-cols-4">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-sand)] text-[var(--color-primary)]" aria-hidden="true">🌐</span>
+        <span>{LOCALES.length} Languages · RTL</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-sand)] text-[var(--color-whatsapp)]" aria-hidden="true">💬</span>
+        <span>{t.booking.bookWhatsApp}</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-sand)] text-[var(--color-accent)]" aria-hidden="true">✓</span>
+        <span>{t.booking.verifiedProvider}</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-sand)] text-[var(--color-primary)]" aria-hidden="true">✈</span>
+        <span>{t.footer.offlineReady}</span>
+      </div>
+    </div>
+  </section>
+
   <!-- Curated Tours (Image-Led Editorial Showcase) -->
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
     <div class="flex flex-wrap items-end justify-between gap-4">
@@ -127,7 +149,7 @@ const tours = await getCollection('tours');
                 <h3 class="font-editorial text-2xl font-bold leading-snug text-[var(--color-primary)] group-hover:text-[var(--color-accent)]">
                   {getLocalizedText(tour.title, lang)}
                 </h3>
-                <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
                   {getLocalizedText(tour.summary, lang)}
                 </p>
               </div>
@@ -187,7 +209,7 @@ const tours = await getCollection('tours');
                 <h3 class="font-editorial text-2xl font-bold leading-snug text-[var(--color-primary)] group-hover:text-[var(--color-terracotta)]">
                   {getLocalizedText(site.name, lang)}
                 </h3>
-                <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
                   {getLocalizedText(site.summary, lang)}
                 </p>
               </div>
@@ -250,7 +272,7 @@ const tours = await getCollection('tours');
                   <h3 class="mt-3 font-editorial text-2xl font-bold text-[var(--color-primary)] group-hover:text-[var(--color-accent)]">
                     {getLocalizedText(route.from, lang)} → {getLocalizedText(route.to, lang)}
                   </h3>
-                  <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                  <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
                     {getLocalizedText(route.summary, lang)}
                   </p>
                 </div>

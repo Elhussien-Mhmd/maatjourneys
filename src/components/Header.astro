@@ -30,19 +30,25 @@ const navItems = [
 
 function isCurrent(href: string): boolean {
   if (href === localizePath('/', lang)) {
-    return currentPath === href || currentPath === `/${lang}`;
+    return currentPath === href || currentPath === href.replace(/\/$/, '');
   }
   return currentPath.startsWith(href);
 }
 ---
 
-<header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-canvas)]/92 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
+<header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-canvas)]/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
     <a
       href={localizePath('/', lang)}
       class="flex shrink-0 items-center gap-2.5 text-[var(--color-primary)] no-underline"
     >
-      <img src={withBase('/favicon.svg')} alt="" width="36" height="36" class="rounded-lg shadow-xs ring-1 ring-[var(--color-accent)]/40" />
+      <img
+        src={withBase('/favicon.svg')}
+        alt=""
+        width="36"
+        height="36"
+        class="rounded-lg shadow-xs ring-1 ring-[var(--color-accent)]/40"
+      />
       <span class="flex flex-col leading-tight">
         <span class="font-display text-lg font-bold tracking-wider sm:text-xl">{t.brand.name}</span>
         <span class="hidden text-[10px] font-medium tracking-[0.2em] text-[var(--color-ink-muted)] uppercase sm:block">
@@ -68,33 +74,29 @@ function isCurrent(href: string): boolean {
         }
       </ul>
 
-      <!-- Temple Theme Switcher -->
-      <div class="relative">
+      <!-- Single-row hover Temple Theme switcher -->
+      <div class="hover-dropdown" data-hover-dropdown>
         <button
           type="button"
-          popovertarget="theme-popover"
-          popovertargetaction="toggle"
-          aria-controls="theme-popover"
-          aria-label="Theme"
-          class="inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-primary)] shadow-2xs transition hover:border-[var(--color-accent)]"
+          aria-expanded="false"
+          aria-controls="theme-row-panel"
+          aria-label="Temple Theme"
+          class="dropdown-toggle inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-primary)] shadow-2xs transition hover:border-[var(--color-accent)]"
         >
           <span aria-hidden="true">☀</span>
         </button>
 
-        <div id="theme-popover" popover="auto" class="nav-popover" style="inline-size: min(84dvw, 15rem);">
-          <p class="mb-2 px-2 text-xs font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase">
-            Temple Theme
-          </p>
-          <div class="space-y-1">
+        <div id="theme-row-panel" class="hover-dropdown-panel" role="group" aria-label="Temple Theme">
+          <div class="flex flex-nowrap items-center gap-1">
             {
               THEME_PRESETS.map((preset) => (
                 <button
                   type="button"
                   data-theme-choice={preset.id}
-                  class="theme-choice-btn flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-sm font-medium text-[var(--color-ink)] transition hover:bg-[var(--color-sand)]"
+                  class="theme-choice-btn inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-[var(--color-ink)] transition hover:bg-[var(--color-sand)]"
                 >
                   <span
-                    class="h-4 w-4 shrink-0 rounded-full border border-black/20"
+                    class="h-3.5 w-3.5 shrink-0 rounded-full border border-black/20"
                     style={`background: linear-gradient(135deg, ${preset.swatch} 50%, ${preset.accent} 50%);`}
                     aria-hidden="true"
                   />
@@ -106,31 +108,30 @@ function isCurrent(href: string): boolean {
         </div>
       </div>
 
-      <!-- 10-Language switcher popover -->
-      <div class="relative">
+      <!-- Single-row hover 10-Language switcher -->
+      <div class="hover-dropdown" data-hover-dropdown>
         <button
           type="button"
-          popovertarget="lang-popover"
-          popovertargetaction="toggle"
-          aria-controls="lang-popover"
-          class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm font-medium text-[var(--color-primary)] shadow-2xs transition hover:border-[var(--color-accent)]"
+          aria-expanded="false"
+          aria-controls="lang-row-panel"
+          class="dropdown-toggle inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2 text-sm font-medium text-[var(--color-primary)] shadow-2xs transition hover:border-[var(--color-accent)]"
         >
           <span aria-hidden="true">🌐</span>
           <span class="hidden sm:inline">{LOCALE_META[lang].nativeName}</span>
           <span class="sm:hidden uppercase">{lang}</span>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="currentColor" class="opacity-70">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
         </button>
 
-        <div id="lang-popover" popover="auto" class="nav-popover">
-          <p class="mb-2 px-2 text-xs font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase">
-            {t.nav.language} ({LOCALES.length})
-          </p>
-          <ul class="grid grid-cols-2 gap-1">
+        <div id="lang-row-panel" class="hover-dropdown-panel lang-row-panel" role="group" aria-label={t.nav.language}>
+          <ul class="flex flex-nowrap items-center gap-1">
             {
               LOCALES.map((code) => {
                 const meta = LOCALE_META[code];
                 const active = code === lang;
                 return (
-                  <li>
+                  <li class="shrink-0">
                     <a
                       href={switchLocalePath(currentPath, code)}
                       hreflang={code}
@@ -138,14 +139,13 @@ function isCurrent(href: string): boolean {
                       dir={meta.dir}
                       aria-current={active ? 'true' : undefined}
                       class:list={[
-                        'flex min-h-11 items-center justify-between rounded-lg px-3 py-2 text-sm transition',
+                        'inline-flex min-h-10 items-center rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition',
                         active
-                          ? 'bg-[var(--color-primary)] font-semibold text-[var(--color-on-primary)]'
+                          ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)]'
                           : 'text-[var(--color-ink)] hover:bg-[var(--color-sand)]',
                       ]}
                     >
-                      <span>{meta.nativeName}</span>
-                      <span class="text-[11px] uppercase opacity-75">{code}</span>
+                      {meta.nativeName}
                     </a>
                   </li>
                 );
@@ -189,6 +189,56 @@ function isCurrent(href: string): boolean {
 </header>
 
 <script>
+  // Hover + click + keyboard accessible dropdown behavior
+  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-hover-dropdown]'));
+
+  function setOpen(dd: HTMLElement, open: boolean) {
+    dd.classList.toggle('is-open', open);
+    const btn = dd.querySelector<HTMLButtonElement>('.dropdown-toggle');
+    btn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  dropdowns.forEach((dd) => {
+    const btn = dd.querySelector<HTMLButtonElement>('.dropdown-toggle');
+
+    dd.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'touch' && window.matchMedia('(hover: hover)').matches) {
+        dropdowns.forEach((other) => {
+          if (other !== dd) setOpen(other, false);
+        });
+        setOpen(dd, true);
+      }
+    });
+
+    dd.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'touch') {
+        setOpen(dd, false);
+      }
+    });
+
+    btn?.addEventListener('click', () => {
+      const next = !dd.classList.contains('is-open');
+      dropdowns.forEach((other) => {
+        if (other !== dd) setOpen(other, false);
+      });
+      setOpen(dd, next);
+    });
+
+    dd.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setOpen(dd, false);
+        btn?.focus();
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node | null;
+    dropdowns.forEach((dd) => {
+      if (target && !dd.contains(target)) setOpen(dd, false);
+    });
+  });
+
   document.querySelectorAll<HTMLButtonElement>('.theme-choice-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const theme = btn.dataset.themeChoice;
@@ -197,8 +247,8 @@ function isCurrent(href: string): boolean {
       try {
         localStorage.setItem('maat_theme_v1', theme);
       } catch {}
-      const pop = document.getElementById('theme-popover') as HTMLElement & { hidePopover?: () => void };
-      pop?.hidePopover?.();
+      const parent = btn.closest<HTMLElement>('[data-hover-dropdown]');
+      if (parent) setOpen(parent, false);
     });
   });
 </script>

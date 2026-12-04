@@ -9,6 +9,7 @@ import {
   getLocale,
   getLocalizedText,
   getTranslations,
+  localizePath,
   withBase,
   type Locale,
 } from '../../../lib/i18n';
@@ -48,7 +49,16 @@ const tourTitle = getLocalizedText(tour.title, lang);
       style="background: linear-gradient(180deg, rgba(11,29,46,0.35) 0%, rgba(11,29,46,0.88) 100%);"
     ></div>
 
-    <div class="mx-auto max-w-6xl px-4 pt-28 pb-12 sm:px-6 sm:pt-36">
+    <div class="mx-auto max-w-6xl px-4 pt-20 pb-12 sm:px-6 sm:pt-28">
+      <nav aria-label="Breadcrumb" class="mb-6 text-xs font-medium text-[#d8cfc0]">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href={localizePath('/', lang)} class="hover:text-white hover:underline">{t.nav.home}</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href={localizePath('/tours', lang)} class="hover:text-white hover:underline">{t.nav.tours}</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="font-semibold text-[var(--color-accent-soft)]">{tourTitle}</li>
+        </ol>
+      </nav>
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p class="cartouche-badge text-[var(--color-accent-soft)]">
