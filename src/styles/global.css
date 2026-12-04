@@ -70,6 +70,25 @@
   inset-block-start: 1rem;
 }
 
+/* Direction-aware hero scrim so text always sits over the darker side (LTR & RTL) */
+.hero-scrim {
+  background: linear-gradient(
+    105deg,
+    var(--color-hero-scrim-start) 0%,
+    var(--color-hero-scrim-mid) 52%,
+    var(--color-hero-scrim-end) 100%
+  );
+}
+
+html[dir="rtl"] .hero-scrim {
+  background: linear-gradient(
+    255deg,
+    var(--color-hero-scrim-start) 0%,
+    var(--color-hero-scrim-mid) 52%,
+    var(--color-hero-scrim-end) 100%
+  );
+}
+
 .frieze-rule {
   height: 1px;
   background: linear-gradient(

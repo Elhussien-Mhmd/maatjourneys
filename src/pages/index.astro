@@ -9,7 +9,9 @@ import { BASE_URL, LOCALES, LOCALE_META, withBase } from '../lib/i18n';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Maat Journeys — Honest Routes, Timeless Temples</title>
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-    <meta http-equiv="refresh" content={`2;url=${withBase('/en/')}`} />
+    <noscript>
+      <meta http-equiv="refresh" content={`0;url=${withBase('/en/')}`} />
+    </noscript>
     <script is:inline define:vars={{ supported: LOCALES, base: BASE_URL }}>
       (function () {
         var langs = navigator.languages || [navigator.language || 'en'];
