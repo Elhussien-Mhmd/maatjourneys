@@ -10,6 +10,8 @@ import {
   type Locale,
 } from '../../lib/i18n';
 
+import { sanitizePhone } from '../../lib/whatsapp';
+
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
@@ -17,11 +19,19 @@ export function getStaticPaths() {
 const lang: Locale = getLocale(Astro.params.lang);
 const t = getTranslations(lang);
 
-const [sitesEntries, routesEntries, toursEntries] = await Promise.all([
+const [sitesEntries, routesEntries, toursEntries, providersEntries] = await Promise.all([
   getCollection('sites'),
   getCollection('routes'),
   getCollection('tours'),
+  getCollection('providers'),
 ]);
+
+const drivers = providersEntries.map(({ data }) => ({
+  name: data.name,
+  city: getLocalizedText(data.city, lang),
+  wa: sanitizePhone(data.whatsapp),
+  phone: data.phone,
+}));
 
 interface CatalogItem {
   type: 'site' | 'route' | 'tour';
@@ -110,6 +120,7 @@ const uiLabels = {
       data-empty={t.plan.empty}
       data-copied={t.plan.copied}
       data-copy-label={t.plan.copyShareLink}
+      data-default-wa={drivers[0]?.wa || '201123088785'}
       data-ui={JSON.stringify(uiLabels)}
     >
       <!-- Trip Details Bar -->
@@ -160,7 +171,17 @@ const uiLabels = {
         <div class="min-w-0 space-y-4 lg:col-span-7">
           <div id="days-container" class="space-y-4"></div>
 
-          <div id="plan-actions" class="hidden flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
+          <div id="plan-actions" class="hidden flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <select
+              id="program-driver"
+              aria-label={t.booking.verifiedProvider}
+              class="maat-select min-h-12 w-full sm:w-auto"
+            >
+              {drivers.map((d) => (
+                <option value={d.wa}>{d.name} ({d.city})</option>
+              ))}
+            </select>
+
             <a
               id="wa-plan-link"
               href="#"
@@ -303,9 +324,11 @@ const uiLabels = {
     const dateInput = document.getElementById('program-date') as HTMLInputElement | null;
     const paxSelect = document.getElementById('program-pax') as HTMLSelectElement | null;
     const vehicleSelect = document.getElementById('program-vehicle') as HTMLSelectElement | null;
+    const driverSelect = document.getElementById('program-driver') as HTMLSelectElement | null;
 
     const lang = root?.dataset.lang || 'en';
     const base = root?.dataset.base || '';
+    const defaultWa = root?.dataset.defaultWa || '201123088785';
     const ui = JSON.parse(root?.dataset.ui || '{}');
 
     function dayTitle(dayNum: number): string {
@@ -400,7 +423,8 @@ const uiLabels = {
           dayStops.forEach((st, idx) => lines.push(`  ${idx + 1}. ${st.label}`));
         }
       }
-      waLink.href = `https://wa.me/201000000001?text=${encodeURIComponent(lines.join('\n'))}`;
+      const driverWa = driverSelect?.value || defaultWa;
+      waLink.href = `https://wa.me/${driverWa}?text=${encodeURIComponent(lines.join('\n'))}`;
     }
 
     function render() {
@@ -597,6 +621,7 @@ const uiLabels = {
     dateInput?.addEventListener('change', syncMetaInputs);
     paxSelect?.addEventListener('change', syncMetaInputs);
     vehicleSelect?.addEventListener('change', syncMetaInputs);
+    driverSelect?.addEventListener('change', updateWhatsAppLink);
 
     addDayBtn?.addEventListener('click', () => {
       meta.totalDays += 1;

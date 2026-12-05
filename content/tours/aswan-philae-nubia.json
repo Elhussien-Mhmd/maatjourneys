@@ -37,7 +37,7 @@
     { "en": "Private Nubian driver & A/C vehicle", "ar": "سائق نوبي خاص وسيارة مكيفة" },
     { "en": "Marina drop-off & pickup coordination", "ar": "تنظيم التوصيل إلى مرسى القوارب والعودة" }
   ],
-  "providerId": "nubia-routes-aswan",
+  "providerId": "thebes-wheel-luxor",
   "lat": 24.0889,
   "lng": 32.8998,
   "image": "/images/tours/aswan-philae-nubia.jpg"

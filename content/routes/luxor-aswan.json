@@ -47,7 +47,7 @@
     { "en": "Double Temple of Kom Ombo overlooking the Nile", "ar": "معبد كوم أمبو المزدوج المطل على النيل", "fr": "Double temple de Kom Ombo" },
     { "en": "Flexible waiting time at each archaeological stop", "ar": "وقت انتظار مرن عند كل معبد", "fr": "Temps d'attente flexible à chaque site" }
   ],
-  "providerIds": ["thebes-wheel-luxor", "nubia-routes-aswan"],
+  "providerIds": ["thebes-wheel-luxor", "nile-horizon-cairo"],
   "image": "/images/sites/philae-temple.jpg"
 }
 
