@@ -74,27 +74,31 @@ function isCurrent(href: string): boolean {
         }
       </ul>
 
-      <!-- Single-row hover Temple Theme switcher -->
+      <!-- Temple Theme switcher -->
       <div class="hover-dropdown" data-hover-dropdown>
         <button
           type="button"
           aria-expanded="false"
           aria-controls="theme-row-panel"
           aria-label="Temple Theme"
-          class="dropdown-toggle inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-2 text-sm text-[var(--color-primary)] shadow-2xs transition hover:border-[var(--color-accent)] sm:px-3"
+          class="dropdown-toggle inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sand)] hover:text-[var(--color-primary)]"
         >
-          <span aria-hidden="true">☀</span>
+          <span aria-hidden="true" class="text-[var(--color-accent)]">☀</span>
+          <span class="hidden sm:inline">Theme</span>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="dropdown-chevron h-3.5 w-3.5 opacity-65 transition-transform duration-150">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
         </button>
 
         <div id="theme-row-panel" class="hover-dropdown-panel" role="group" aria-label="Temple Theme">
-          <div class="flex w-max min-w-full flex-nowrap items-center justify-center gap-1">
+          <div class="flex min-w-[11.5rem] flex-col gap-0.5">
             {
               THEME_PRESETS.map((preset) => (
                 <button
                   type="button"
                   data-theme-choice={preset.id}
                   aria-pressed="false"
-                  class="theme-choice-btn inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-[var(--color-ink)] transition hover:bg-[var(--color-sand)] md:min-h-10 md:px-3 md:py-1.5"
+                  class="theme-choice-btn flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sand)] md:min-h-10"
                 >
                   <span
                     class="h-3.5 w-3.5 shrink-0 rounded-full border border-black/20"
@@ -109,31 +113,30 @@ function isCurrent(href: string): boolean {
         </div>
       </div>
 
-      <!-- Single-row hover 10-Language switcher -->
+      <!-- 10-Language switcher -->
       <div class="hover-dropdown" data-hover-dropdown>
         <button
           type="button"
           aria-expanded="false"
           aria-controls="lang-row-panel"
           aria-label={t.nav.language}
-          class="dropdown-toggle inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm font-medium text-[var(--color-primary)] shadow-2xs transition hover:border-[var(--color-accent)] sm:px-3.5"
+          class="dropdown-toggle inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sand)] hover:text-[var(--color-primary)]"
         >
-          <span aria-hidden="true">🌐</span>
           <span class="hidden sm:inline">{LOCALE_META[lang].nativeName}</span>
           <span class="uppercase sm:hidden">{lang}</span>
-          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="currentColor" class="opacity-70">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="dropdown-chevron h-3.5 w-3.5 opacity-65 transition-transform duration-150">
             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
           </svg>
         </button>
 
         <div id="lang-row-panel" class="hover-dropdown-panel lang-row-panel" role="group" aria-label={t.nav.language}>
-          <ul class="flex w-max flex-nowrap items-center gap-1">
+          <ul class="grid grid-cols-2 gap-1 sm:min-w-[17.5rem]">
             {
               LOCALES.map((code) => {
                 const meta = LOCALE_META[code];
                 const active = code === lang;
                 return (
-                  <li class="shrink-0 snap-start">
+                  <li>
                     <a
                       href={switchLocalePath(currentPath, code)}
                       hreflang={code}
@@ -141,13 +144,14 @@ function isCurrent(href: string): boolean {
                       dir={meta.dir}
                       aria-current={active ? 'true' : undefined}
                       class:list={[
-                        'inline-flex min-h-11 items-center rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition md:min-h-10 md:px-3 md:py-1.5',
+                        'flex min-h-11 items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors md:min-h-10',
                         active
                           ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)]'
                           : 'text-[var(--color-ink)] hover:bg-[var(--color-sand)]',
                       ]}
                     >
-                      {meta.nativeName}
+                      <span>{meta.nativeName}</span>
+                      <span class="text-[11px] uppercase opacity-60">{code}</span>
                     </a>
                   </li>
                 );

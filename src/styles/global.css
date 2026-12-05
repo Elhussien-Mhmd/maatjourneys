@@ -252,7 +252,7 @@ html[dir="rtl"] .hero-scrim {
   border-inline-start: 3px solid var(--color-accent);
 }
 
-/* Single-row hover dropdown bar for languages & theme */
+/* Hover dropdown column menu for languages & theme */
 .hover-dropdown {
   position: relative;
 }
@@ -264,8 +264,8 @@ html[dir="rtl"] .hero-scrim {
   z-index: 50;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
-  padding: 0.375rem;
+  border-radius: 1rem;
+  padding: 0.5rem;
   box-shadow: var(--shadow-elevated);
   color: var(--color-ink);
   opacity: 0;
@@ -292,12 +292,21 @@ html[dir="rtl"] .hero-scrim {
   pointer-events: auto;
 }
 
+.hover-dropdown.is-open .dropdown-chevron,
+.hover-dropdown:focus-within .dropdown-chevron {
+  transform: rotate(180deg);
+}
+
 @media (hover: hover) {
   .hover-dropdown:hover .hover-dropdown-panel {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
     pointer-events: auto;
+  }
+
+  .hover-dropdown:hover .dropdown-chevron {
+    transform: rotate(180deg);
   }
 }
 
@@ -308,16 +317,6 @@ html[dir="rtl"] .hero-scrim {
 
 .lang-row-panel {
   max-inline-size: calc(100dvw - 1.5rem);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: 0.5rem;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-.lang-row-panel::-webkit-scrollbar {
-  display: none;
 }
 
 /* Horizontal scroll-snap strip utility (used in header mobile bars & footer language strip) */
@@ -340,26 +339,16 @@ html[dir="rtl"] .hero-scrim {
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
 }
 
-/* Keep single-row hover bars cleanly inside mobile viewports (no left/right clipping) */
+/* Keep dropdown column menus cleanly inside mobile viewports */
 @media (max-width: 767px) {
   .hover-dropdown-panel {
     position: fixed;
     inset-block-start: calc(env(safe-area-inset-top, 0px) + 4.25rem);
     inset-inline: 0.75rem;
     max-inline-size: calc(100dvw - 1.5rem);
-    padding-inline: 0.75rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 0.75rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
-  }
-
-  .hover-dropdown-panel::-webkit-scrollbar {
-    display: none;
+    max-block-size: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 7rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .hover-dropdown-panel::before {
