@@ -129,7 +129,8 @@ html[dir="rtl"] .hero-scrim {
 
 /* Architectural editorial eyebrow with 24px gold hairline rule */
 .editorial-eyebrow {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   gap: 0.625rem;
   font-size: 0.72rem;

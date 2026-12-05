@@ -93,7 +93,7 @@ const steps = [
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
     <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
       <div class="min-w-0">
-        <span class="editorial-eyebrow">{t.nav.tours}</span>
+        <p class="editorial-eyebrow">{t.nav.tours}</p>
         <h2 class="mt-2.5 font-display text-3xl font-bold text-[var(--color-primary)] sm:text-4xl">
           {t.home.featuredToursTitle}
         </h2>
@@ -145,7 +145,7 @@ const steps = [
                 </p>
               </div>
               <div class="mt-5 flex items-center justify-between gap-2 border-t border-[var(--color-border)]/70 pt-3.5 text-xs font-semibold text-[var(--color-primary)]">
-                <span class="min-w-0 truncate">{t.home.viewAll}</span>
+                <span class="min-w-0 truncate">{t.booking.bookWhatsApp}</span>
                 <Icon name="arrow-right" size={15} class="shrink-0 transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
               </div>
             </div>
@@ -185,7 +185,7 @@ const steps = [
                       </p>
                     </div>
                     <div class="mt-3.5 flex items-center justify-between gap-2 border-t border-[var(--color-border)]/70 pt-2.5 text-xs font-semibold text-[var(--color-primary)]">
-                      <span class="min-w-0 truncate">{t.home.viewAll}</span>
+                      <span class="min-w-0 truncate">{t.booking.bookWhatsApp}</span>
                       <Icon name="arrow-right" size={15} class="shrink-0 transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                     </div>
                   </div>
@@ -206,7 +206,7 @@ const steps = [
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
     <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
       <div class="min-w-0">
-        <span class="editorial-eyebrow">{t.nav.sites}</span>
+        <p class="editorial-eyebrow">{t.nav.sites}</p>
         <h2 class="mt-2.5 font-display text-3xl font-bold text-[var(--color-primary)] sm:text-4xl">
           {t.home.featuredSitesTitle}
         </h2>
@@ -250,7 +250,7 @@ const steps = [
               </div>
               <p class="mt-3.5 flex items-center gap-1.5 text-xs font-medium text-[var(--color-primary)] sm:mt-4">
                 <Icon name="clock" size={14} class="shrink-0 text-[var(--color-accent)]" />
-                <span class="min-w-0">{getLocalizedText(site.hours, lang)}</span>
+                <span class="min-w-0 truncate">{getLocalizedText(site.hours, lang)}</span>
               </p>
             </div>
           </a>
@@ -264,7 +264,7 @@ const steps = [
     <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
       <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
         <div class="min-w-0">
-          <span class="editorial-eyebrow">{t.nav.routes}</span>
+          <p class="editorial-eyebrow">{t.nav.routes}</p>
           <h2 class="mt-2.5 font-display text-3xl font-bold text-[var(--color-primary)] sm:text-4xl">
             {t.home.featuredRoutesTitle}
           </h2>
