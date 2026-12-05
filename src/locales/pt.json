@@ -82,8 +82,8 @@
   },
   "plan": {
     "title": "Seu roteiro pelo Egito",
-    "subtitle": "Salvo no navegador para acesso offline. Compartilhe o link ou envie no WhatsApp.",
-    "empty": "Você ainda não salvou templos ou rotas. Toque em «Salvar no roteiro» em qualquer página.",
+    "subtitle": "Toque no mapa do Egito (ou pesquise acima) para selecionar o Ponto 1, Ponto 2 e montar seu roteiro.",
+    "empty": "Toque em qualquer ponto ou templo no mapa do Egito acima para definir o Ponto 1.",
     "copyShareLink": "Copiar link",
     "copied": "Link copiado!",
     "clearAll": "Limpar roteiro",

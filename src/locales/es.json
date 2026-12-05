@@ -82,8 +82,8 @@
   },
   "plan": {
     "title": "Tu itinerario por Egipto",
-    "subtitle": "Guardado en tu navegador para usarlo sin conexión. Compártelo por enlace o envíalo por WhatsApp.",
-    "empty": "Aún no has guardado sitios ni rutas. Pulsa «Guardar en itinerario» en cualquier página.",
+    "subtitle": "Toca cualquier punto del mapa de Egipto (o busca arriba) para elegir el Punto 1, Punto 2 y crear tu ruta.",
+    "empty": "Toca cualquier lugar o templo en el mapa de Egipto para marcar el Punto 1.",
     "copyShareLink": "Copiar enlace",
     "copied": "¡Enlace copiado!",
     "clearAll": "Limpiar itinerario",

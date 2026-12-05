@@ -82,8 +82,8 @@
   },
   "plan": {
     "title": "Ihr Ägypten-Reiseplan",
-    "subtitle": "Lokal im Browser gespeichert und offline verfügbar. Als Link teilen oder per WhatsApp senden.",
-    "empty": "Noch keine Orte oder Routen gespeichert. Tippen Sie auf „Im Reiseplan speichern“.",
+    "subtitle": "Tippen Sie auf die Ägypten-Karte (oder suchen Sie einen Ort), um Punkt 1, Punkt 2 und Ihre Route festzulegen.",
+    "empty": "Tippen Sie oben auf einen Ort auf der Ägypten-Karte, um Punkt 1 zu setzen.",
     "copyShareLink": "Teilen-Link kopieren",
     "copied": "Link kopiert!",
     "clearAll": "Reiseplan leeren",

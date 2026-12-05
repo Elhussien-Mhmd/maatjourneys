@@ -82,8 +82,8 @@
   },
   "plan": {
     "title": "Your Egypt Itinerary",
-    "subtitle": "Saved locally in your browser for offline use. Share your plan as a link or send it to a driver on WhatsApp.",
-    "empty": "You haven't saved any temples, routes, or tours yet. Tap 'Save to Itinerary' on any page to build your trip.",
+    "subtitle": "Tap anywhere on the Egypt map (or search above) to select Point 1, Point 2, and build your route.",
+    "empty": "Tap any spot or landmark on the Egypt map above to set Point 1.",
     "copyShareLink": "Copy shareable link",
     "copied": "Link copied!",
     "clearAll": "Clear itinerary",

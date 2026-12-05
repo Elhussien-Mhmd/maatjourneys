@@ -82,8 +82,8 @@
   },
   "plan": {
     "title": "Il tuo itinerario in Egitto",
-    "subtitle": "Salvato nel browser per l'uso offline. Condividilo via link o invialo su WhatsApp.",
-    "empty": "Nessun tempio o tratta salvata. Tocca «Salva nell'itinerario» su qualsiasi pagina.",
+    "subtitle": "Tocca la mappa dell'Egitto (o cerca un luogo) per selezionare Punto 1, Punto 2 e creare il tuo percorso.",
+    "empty": "Tocca un luogo o sito sulla mappa dell'Egitto qui sopra per impostare il Punto 1.",
     "copyShareLink": "Copia link condivisibile",
     "copied": "Link copiato!",
     "clearAll": "Cancella itinerario",

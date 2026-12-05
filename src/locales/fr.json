@@ -82,8 +82,8 @@
   },
   "plan": {
     "title": "Votre itinéraire en Égypte",
-    "subtitle": "Enregistré localement pour une consultation hors ligne. Partagez le lien ou envoyez-le sur WhatsApp.",
-    "empty": "Aucun site ni trajet enregistré. Cliquez sur « Ajouter à l'itinéraire » pour commencer.",
+    "subtitle": "Touchez la carte de l'Égypte (ou recherchez un lieu) pour choisir le Point 1, Point 2 et tracer votre itinéraire.",
+    "empty": "Touchez un lieu ou monument sur la carte de l'Égypte ci-dessus pour définir le Point 1.",
     "copyShareLink": "Copier le lien de partage",
     "copied": "Lien copié !",
     "clearAll": "Effacer l'itinéraire",

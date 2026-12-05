@@ -21,6 +21,7 @@ interface Props {
   zoom?: number;
   markers?: MapPinItem[];
   interactive?: boolean;
+  routeMode?: boolean;
   heightClass?: string;
 }
 
@@ -35,6 +36,7 @@ const {
   zoom = 12,
   markers = [],
   interactive = true,
+  routeMode = false,
   heightClass = 'h-60 sm:h-80',
 } = Astro.props;
 
@@ -45,9 +47,14 @@ const ui = {
     ? 'ابحث عن فندق أو مطار أو معلم في مصر...'
     : 'Search hotel, airport, or temple in Egypt...',
   searchLabel: isAr ? 'بحث في الخريطة' : 'Search map',
-  hint: isAr
-    ? 'اضغط على الخريطة لاختيار نقطة الالتقاء أو ابحث أعلاه'
-    : 'Tap anywhere on the map to pin a location, or search above',
+  hint: routeMode
+    ? isAr
+      ? 'اضغط على أي مكان في الخريطة أو المعالم أو ابحث أعلاه لإضافة النقطة ١ ثم النقطة ٢...'
+      : 'Tap anywhere on Egypt, click a landmark pin, or search above to add Point 1, Point 2...'
+    : isAr
+      ? 'اضغط على الخريطة لاختيار نقطة الالتقاء أو ابحث أعلاه'
+      : 'Tap anywhere on the map to pin a location, or search above',
+  pointWord: isAr ? 'النقطة' : 'Point',
   myLocation: isAr ? 'موقعي' : 'My location',
   resetView: isAr ? 'إعادة ضبط' : 'Reset',
   usePickup: isAr ? 'اعتماد كنقطة استقبال في الحجز' : 'Set as Pickup in Booking',
@@ -120,6 +127,7 @@ const ui = {
       data-to-label={toLabel}
       data-zoom={zoom}
       data-interactive={interactive ? 'true' : 'false'}
+      data-route-mode={routeMode ? 'true' : 'false'}
       data-markers={JSON.stringify(markers)}
       role="region"
       aria-label={label}
@@ -166,6 +174,21 @@ const ui = {
   .maat-map :global(.leaflet-tile-pane) {
     filter: sepia(0.14) saturate(0.92) contrast(0.98);
   }
+  .maat-map :global(.maat-route-pin) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border: 2.5px solid var(--color-accent);
+    box-shadow: 0 3px 10px rgba(11, 29, 46, 0.35);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+  }
 </style>
 
 <script>
@@ -190,6 +213,7 @@ const ui = {
     const label = el.dataset.label || 'Egypt';
     const zoom = Number(el.dataset.zoom || 12);
     const interactive = el.dataset.interactive !== 'false';
+    const routeMode = el.dataset.routeMode === 'true';
     const hasTo = el.dataset.toLat !== undefined && el.dataset.toLng !== undefined;
     const customMarkers = JSON.parse(el.dataset.markers || '[]') as Array<{
       label: string;
@@ -249,7 +273,7 @@ const ui = {
           .bindPopup(m.sublabel ? `<strong>${m.label}</strong><br/><small>${m.sublabel}</small>` : m.label);
 
         marker.on('click', () => {
-          selectPoint(m.label, m.lat, m.lng, m.type, m.slug, false);
+          selectPoint(m.label, m.lat, m.lng, m.type, m.slug, false, ++selectionSeq, false);
         });
       });
       group.addTo(map);
@@ -266,7 +290,7 @@ const ui = {
         .addTo(map)
         .bindPopup(label);
 
-      startMarker.on('click', () => selectPoint(label, lat, lng, undefined, undefined, false));
+      startMarker.on('click', () => selectPoint(label, lat, lng, undefined, undefined, false, ++selectionSeq, false));
 
       if (hasTo) {
         const toLat = Number(el.dataset.toLat);
@@ -283,7 +307,7 @@ const ui = {
           .addTo(map)
           .bindPopup(toLabel);
 
-        endMarker.on('click', () => selectPoint(toLabel, toLat, toLng, undefined, undefined, false));
+        endMarker.on('click', () => selectPoint(toLabel, toLat, toLng, undefined, undefined, false, ++selectionSeq, false));
 
         const line = L.polyline(
           [
@@ -318,6 +342,8 @@ const ui = {
     const extLink = widget.querySelector<HTMLAnchorElement>('.maat-map-ext');
 
     let userPin: L.CircleMarker | null = null;
+    let selectionSeq = 0;
+    const routeOverlayLayer = L.layerGroup().addTo(map);
     let currentSelection: {
       label: string;
       lat: number;
@@ -333,8 +359,10 @@ const ui = {
       type?: string,
       slug?: string,
       dropPin = true,
+      selectionId = ++selectionSeq,
+      isUpdate = false,
     ) {
-      if (dropPin) {
+      if (dropPin && !routeMode) {
         if (!userPin) {
           userPin = L.circleMarker([pLat, pLng], {
             radius: 10,
@@ -351,32 +379,34 @@ const ui = {
 
       currentSelection = { label: name, lat: pLat, lng: pLng, type, slug };
 
-      const dist = haversineKm(lat, lng, pLat, pLng);
-      const distText =
-        dist >= 0.2 ? ` · ~${dist.toFixed(1)} ${ui.away || 'km'}` : '';
+      if (!routeMode) {
+        const dist = haversineKm(lat, lng, pLat, pLng);
+        const distText =
+          dist >= 0.2 ? ` · ~${dist.toFixed(1)} ${ui.away || 'km'}` : '';
 
-      if (hintEl) hintEl.classList.add('hidden');
-      if (selectedBox) {
-        selectedBox.classList.remove('hidden');
-        selectedBox.classList.add('flex');
-      }
-      if (selLabelEl) selLabelEl.textContent = name;
-      if (selMetaEl) {
-        selMetaEl.textContent = `${pLat.toFixed(4)}, ${pLng.toFixed(4)}${distText}`;
-      }
-      if (extLink) {
-        extLink.href = `https://www.google.com/maps/search/?api=1&query=${pLat},${pLng}`;
-      }
+        if (hintEl) hintEl.classList.add('hidden');
+        if (selectedBox) {
+          selectedBox.classList.remove('hidden');
+          selectedBox.classList.add('flex');
+        }
+        if (selLabelEl) selLabelEl.textContent = name;
+        if (selMetaEl) {
+          selMetaEl.textContent = `${pLat.toFixed(4)}, ${pLng.toFixed(4)}${distText}`;
+        }
+        if (extLink) {
+          extLink.href = `https://www.google.com/maps/search/?api=1&query=${pLat},${pLng}`;
+        }
 
-      const bookingNotes = document.querySelector<HTMLTextAreaElement>('.booking-form textarea[name="notes"]');
-      if (pickupBtn) {
-        if (bookingNotes) {
-          pickupBtn.classList.remove('hidden');
-          pickupBtn.classList.add('inline-flex');
-          if (pickupText) pickupText.textContent = ui.usePickup || 'Set as Pickup in Booking';
-          pickupCheck?.classList.add('hidden');
-        } else {
-          pickupBtn.classList.add('hidden');
+        const bookingNotes = document.querySelector<HTMLTextAreaElement>('.booking-form textarea[name="notes"]');
+        if (pickupBtn) {
+          if (bookingNotes) {
+            pickupBtn.classList.remove('hidden');
+            pickupBtn.classList.add('inline-flex');
+            if (pickupText) pickupText.textContent = ui.usePickup || 'Set as Pickup in Booking';
+            pickupCheck?.classList.add('hidden');
+          } else {
+            pickupBtn.classList.add('hidden');
+          }
         }
       }
 
@@ -390,6 +420,8 @@ const ui = {
             lng: pLng,
             type,
             slug,
+            selectionId,
+            isUpdate,
           },
         }),
       );
@@ -399,16 +431,56 @@ const ui = {
     map.on('click', async (ev: L.LeafletMouseEvent) => {
       const { lat: cLat, lng: cLng } = ev.latlng;
       const coordLabel = `${cLat.toFixed(4)}, ${cLng.toFixed(4)}`;
-      selectPoint(coordLabel, cLat, cLng, 'custom', '', true);
+      const selId = ++selectionSeq;
+      selectPoint(coordLabel, cLat, cLng, 'custom', '', true, selId, false);
       const resolved = await reverseGeocodeEgypt(cLat, cLng, lang);
-      if (
-        currentSelection &&
-        Math.abs(currentSelection.lat - cLat) < 0.0001 &&
-        Math.abs(currentSelection.lng - cLng) < 0.0001
-      ) {
-        selectPoint(resolved, cLat, cLng, 'custom', '', true);
-      }
+      selectPoint(resolved, cLat, cLng, 'custom', '', true, selId, true);
     });
+
+    // External multi-point route overlay & camera focus listeners
+    document.addEventListener('maat:set-route-points', (ev: Event) => {
+      const detail = (ev as CustomEvent<{
+        mapId: string;
+        points: Array<{ label: string; lat: number; lng: number }>;
+      }>).detail;
+      if (!detail || detail.mapId !== el.id) return;
+      routeOverlayLayer.clearLayers();
+      const pts = (detail.points || []).filter(
+        (p) => Number.isFinite(p.lat) && Number.isFinite(p.lng),
+      );
+      if (pts.length >= 2) {
+        L.polyline(
+          pts.map((p) => [p.lat, p.lng] as [number, number]),
+          {
+            color: '#173753',
+            weight: 3.5,
+            opacity: 0.9,
+            dashArray: '8 6',
+          },
+        ).addTo(routeOverlayLayer);
+      }
+      pts.forEach((p, idx) => {
+        const icon = L.divIcon({
+          className: 'maat-route-pin',
+          html: `<span>${idx + 1}</span>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+        });
+        L.marker([p.lat, p.lng], { icon, zIndexOffset: 600 + idx })
+          .bindPopup(`<strong>${ui.pointWord || 'Point'} ${idx + 1}</strong><br/>${p.label}`)
+          .addTo(routeOverlayLayer);
+      });
+    });
+
+    document.addEventListener('maat:focus-point', (ev: Event) => {
+      const detail = (ev as CustomEvent<{ mapId: string; lat: number; lng: number }>).detail;
+      if (!detail || detail.mapId !== el.id) return;
+      map.setView([detail.lat, detail.lng], Math.max(map.getZoom(), 11), { animate: true });
+    });
+
+    document.dispatchEvent(
+      new CustomEvent('maat:map-ready', { detail: { mapId: el.id } }),
+    );
 
     // Debounced Egypt place search
     let searchTimer: ReturnType<typeof setTimeout> | undefined;
@@ -448,7 +520,7 @@ const ui = {
             closeResults();
             if (searchInput) searchInput.value = place.name;
             map.setView([place.lat, place.lng], Math.max(zoom, 13), { animate: true });
-            selectPoint(place.name, place.lat, place.lng, place.type, place.slug, true);
+            selectPoint(place.name, place.lat, place.lng, place.type, place.slug, true, ++selectionSeq, false);
           });
           li.append(btn);
           resultsList.append(li);
@@ -491,7 +563,7 @@ const ui = {
           const uLng = pos.coords.longitude;
           map.setView([uLat, uLng], 14, { animate: true });
           const resolved = await reverseGeocodeEgypt(uLat, uLng, lang);
-          selectPoint(resolved, uLat, uLng, 'custom', '', true);
+          selectPoint(resolved, uLat, uLng, 'custom', '', true, ++selectionSeq, false);
         },
         () => {
           locateBtn.disabled = false;
