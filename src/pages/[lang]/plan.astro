@@ -252,6 +252,10 @@ const uiLabels = {
       ? 'أو اكتب اسم فندق أو مطار أو ملاحظة...'
       : 'Or type a custom hotel, airport, or stop...',
   addStop: lang === 'ar' ? 'إضافة' : 'Add',
+  topEmptyPrompt:
+    lang === 'ar'
+      ? 'اضغط على أي صورة في خريطة مصر لتحديد مسارك (النقطة ١ ← النقطة ٢...)'
+      : 'Tap any photo pin on the Egypt map below to connect Point 1 → Point 2...',
   emptyPrompt: t.plan.empty,
   moveUp: lang === 'ar' ? 'تحريك لأعلى' : 'Move up',
   moveDown: lang === 'ar' ? 'تحريك لأسفل' : 'Move down',
@@ -285,60 +289,27 @@ const uiLabels = {
       data-default-wa={drivers[0]?.wa || '201009292479'}
       data-ui={JSON.stringify(uiLabels)}
     >
-      <!-- 1. Category Filter Strip + Full-Width Interactive Egypt Map -->
+      <!-- 1. Top Live Selected-Route Trail (Name -> Next Name) + Full Interactive Egypt Map -->
       <section id="plan-map-section" class="space-y-3" aria-label="Egypt Map">
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex min-h-11 flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 shadow-2xs">
           <div
-            id="map-category-filters"
-            class="flex flex-wrap items-center gap-1.5"
-            role="group"
-            aria-label="Filter Egypt places"
+            id="top-route-chain"
+            class="scroll-strip flex min-w-0 flex-1 items-center gap-1.5 py-0.5"
+            aria-live="polite"
           >
-            {
-              (['all', 'temples', 'museums', 'activities'] as const).map((cat) => {
-                const info = categoryMeta[cat];
-                const isDefault = cat === 'all';
-                return (
-                  <button
-                    type="button"
-                    data-cat-filter={cat}
-                    aria-pressed={isDefault ? 'true' : 'false'}
-                    class:list={[
-                      'plan-cat-btn inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition tabular-nums',
-                      isDefault
-                        ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)]'
-                        : 'border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-sand)]',
-                    ]}
-                  >
-                    {cat !== 'all' && (
-                      <span
-                        class="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-black/15"
-                        style={`background-color: ${info.dotColor};`}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span>{info.label}</span>
-                    <span class="opacity-75">({formatStaticNum(info.count)})</span>
-                  </button>
-                );
-              })
-            }
-          </div>
-
-          <div class="flex items-center gap-2">
-            <div class="inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/60 bg-[var(--color-surface)] px-3.5 py-1.5 text-xs font-bold text-[var(--color-primary)] tabular-nums">
+            <span class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-ink-muted)] whitespace-nowrap">
               <Icon name="map-pin" size={14} class="shrink-0 text-[var(--color-accent)]" />
-              <span id="points-count-badge">{formatStaticNum(0)} {uiLabels.pointsSelected}</span>
-            </div>
-
-            <button
-              id="top-clear-btn"
-              type="button"
-              class="hidden min-h-9 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs font-semibold text-[var(--color-terracotta)] transition hover:bg-[var(--color-sand)]"
-            >
-              {t.plan.clearAll}
-            </button>
+              <span>{uiLabels.topEmptyPrompt}</span>
+            </span>
           </div>
+
+          <button
+            id="top-clear-btn"
+            type="button"
+            class="hidden min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-canvas)]/70 px-3 py-1 text-xs font-semibold text-[var(--color-terracotta)] transition hover:bg-[var(--color-sand)]"
+          >
+            {t.plan.clearAll}
+          </button>
         </div>
 
         <Map
@@ -351,6 +322,53 @@ const uiLabels = {
           routeMode={true}
           heightClass="h-[23rem] sm:h-[30rem]"
         />
+
+        <!-- Compact Category Filter & Map Legend Bar directly below the Map -->
+        <div
+          id="map-category-filters"
+          class="scroll-strip flex items-center gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-2 sm:flex-wrap"
+          role="group"
+          aria-label="Filter Egypt places by category"
+        >
+          {
+            (['all', 'temples', 'museums', 'activities'] as const).map((cat) => {
+              const info = categoryMeta[cat];
+              const isDefault = cat === 'all';
+              return (
+                <button
+                  type="button"
+                  data-cat-filter={cat}
+                  aria-pressed={isDefault ? 'true' : 'false'}
+                  class:list={[
+                    'plan-cat-btn inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition tabular-nums',
+                    isDefault
+                      ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)]'
+                      : 'bg-[var(--color-canvas)]/65 text-[var(--color-ink)] hover:bg-[var(--color-sand)]',
+                  ]}
+                >
+                  {cat !== 'all' && (
+                    <span
+                      class="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-black/15"
+                      style={`background-color: ${info.dotColor};`}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{info.label}</span>
+                  <span
+                    class:list={[
+                      'cat-count-badge rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none',
+                      isDefault
+                        ? 'bg-white/20 text-white'
+                        : 'bg-[var(--color-border)]/50 text-[var(--color-ink-muted)]',
+                    ]}
+                  >
+                    {formatStaticNum(info.count)}
+                  </span>
+                </button>
+              );
+            })
+          }
+        </div>
       </section>
 
       <!-- 2. Connected Route Builder & Categorized Visual Gallery -->
@@ -474,7 +492,7 @@ const uiLabels = {
               {uiLabels.browseHeading}
             </h2>
             <span id="discover-active-label" class="text-xs font-semibold text-[var(--color-ink-muted)]">
-              {categoryMeta.all.label} ({formatStaticNum(categoryMeta.all.count)})
+              {categoryMeta.all.label} {formatStaticNum(categoryMeta.all.count)}
             </span>
           </div>
 
@@ -572,7 +590,7 @@ const uiLabels = {
     }
 
     const root = document.getElementById('plan-root');
-    const pointsCountBadge = document.getElementById('points-count-badge');
+    const topRouteChain = document.getElementById('top-route-chain');
     const topClearBtn = document.getElementById('top-clear-btn');
     const pointsEmpty = document.getElementById('points-empty');
     const pointsList = document.getElementById('points-list');
@@ -731,10 +749,73 @@ const uiLabels = {
       );
     }
 
-    function render() {
-      if (pointsCountBadge) {
-        pointsCountBadge.textContent = `${formatNum(items.length)} ${ui.pointsSelected || 'Points selected'}`;
+    function renderTopRouteChain() {
+      if (!topRouteChain) return;
+      topRouteChain.innerHTML = '';
+
+      if (items.length === 0) {
+        const emptyWrap = document.createElement('span');
+        emptyWrap.className = 'inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-ink-muted)] whitespace-nowrap';
+        emptyWrap.textContent = ui.topEmptyPrompt || 'Tap any photo pin on the Egypt map below to connect Point 1 → Point 2...';
+        topRouteChain.append(emptyWrap);
+        return;
       }
+
+      const arrowChar = lang === 'ar' ? '←' : '→';
+      items.forEach((item, idx) => {
+        if (idx > 0) {
+          const arrow = document.createElement('span');
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.className = 'shrink-0 px-0.5 text-sm font-bold text-[var(--color-accent)]';
+          arrow.textContent = arrowChar;
+          topRouteChain.append(arrow);
+        }
+
+        const pill = document.createElement('span');
+        pill.className =
+          'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-accent)]/60 bg-[var(--color-canvas)]/70 ps-1.5 pe-2 py-1 text-xs font-semibold text-[var(--color-primary)] whitespace-nowrap';
+
+        const numDot = document.createElement('span');
+        numDot.className =
+          'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-[10px] font-bold text-[var(--color-on-primary)] tabular-nums';
+        numDot.textContent = formatNum(idx + 1);
+        pill.append(numDot);
+
+        const nameBtn = document.createElement('button');
+        nameBtn.type = 'button';
+        nameBtn.className = 'max-w-[11rem] truncate text-start hover:underline';
+        nameBtn.textContent = item.label;
+        nameBtn.addEventListener('click', () => {
+          if (typeof item.lat === 'number' && typeof item.lng === 'number') {
+            document.dispatchEvent(
+              new CustomEvent('maat:focus-point', {
+                detail: { mapId: 'plan-egypt-map', lat: item.lat, lng: item.lng },
+              }),
+            );
+          }
+        });
+        pill.append(nameBtn);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'ms-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[var(--color-terracotta)] hover:bg-[var(--color-sand)]';
+        delBtn.setAttribute('aria-label', `${ui.removePoint || 'Remove'} ${item.label}`);
+        delBtn.append(createSvgIcon(['M18 6 6 18', 'm6 6 12 12'], 11));
+        delBtn.addEventListener('click', () => {
+          items.splice(idx, 1);
+          saveItems(items);
+          render();
+        });
+        pill.append(delBtn);
+
+        topRouteChain.append(pill);
+      });
+
+      topRouteChain.scrollLeft = lang === 'ar' ? -topRouteChain.scrollWidth : topRouteChain.scrollWidth;
+    }
+
+    function render() {
+      renderTopRouteChain();
       topClearBtn?.classList.toggle('hidden', items.length === 0);
       topClearBtn?.classList.toggle('inline-flex', items.length > 0);
 
@@ -871,12 +952,20 @@ const uiLabels = {
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         btn.classList.toggle('bg-[var(--color-primary)]', active);
         btn.classList.toggle('text-[var(--color-on-primary)]', active);
-        btn.classList.toggle('border', !active);
-        btn.classList.toggle('border-[var(--color-border)]', !active);
-        btn.classList.toggle('bg-[var(--color-surface)]', !active);
+        btn.classList.toggle('bg-[var(--color-canvas)]/65', !active);
         btn.classList.toggle('text-[var(--color-ink)]', !active);
+        btn.classList.toggle('hover:bg-[var(--color-sand)]', !active);
+
+        const countBadge = btn.querySelector('.cat-count-badge');
+        if (countBadge) {
+          countBadge.classList.toggle('bg-white/20', active);
+          countBadge.classList.toggle('text-white', active);
+          countBadge.classList.toggle('bg-[var(--color-border)]/50', !active);
+          countBadge.classList.toggle('text-[var(--color-ink-muted)]', !active);
+        }
+
         if (active && discoverActiveLabel) {
-          discoverActiveLabel.textContent = btn.textContent?.trim() || '';
+          discoverActiveLabel.textContent = btn.textContent?.replace(/\s+/g, ' ').trim() || '';
         }
       });
 
