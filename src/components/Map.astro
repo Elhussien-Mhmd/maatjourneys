@@ -65,6 +65,7 @@ const ui = {
   openMaps: isAr ? 'خرائط جوجل' : 'Google Maps',
   away: isAr ? 'كم' : 'km',
   noResults: isAr ? 'لم يتم العثور على نتائج في مصر' : 'No matching places found in Egypt',
+  clickToAdd: isAr ? 'اضغط للإضافة للمسار' : 'Click pin to add Point',
 };
 ---
 
@@ -181,16 +182,68 @@ const ui = {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     border-radius: 9999px;
     background: var(--color-primary);
     color: var(--color-on-primary);
-    border: 2.5px solid var(--color-accent);
-    box-shadow: 0 3px 10px rgba(11, 29, 46, 0.35);
-    font-size: 12px;
-    font-weight: 700;
+    border: 2px solid var(--color-accent);
+    box-shadow: 0 3px 10px rgba(11, 29, 46, 0.4);
+    font-size: 11px;
+    font-weight: 800;
     line-height: 1;
+  }
+  .maat-map :global(.maat-photo-pin) {
+    background: transparent;
+    border: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .maat-map :global(.maat-photo-pin-inner) {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 2.5px solid #b8862d;
+    background: var(--color-surface);
+    box-shadow: 0 0 0 2px #fff, 0 4px 10px rgba(11, 29, 46, 0.32);
+    transition: width 160ms ease, height 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    cursor: pointer;
+  }
+  .maat-map[data-zoom-tier="md"] :global(.maat-photo-pin-inner) {
+    width: 34px;
+    height: 34px;
+  }
+  .maat-map[data-zoom-tier="lg"] :global(.maat-photo-pin-inner) {
+    width: 40px;
+    height: 40px;
+  }
+  .maat-map :global(.maat-photo-pin:hover .maat-photo-pin-inner) {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 2.5px #fff, 0 8px 20px rgba(11, 29, 46, 0.45);
+  }
+  .maat-map :global(.maat-photo-pin-inner img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .maat-map :global(.leaflet-tooltip.maat-hover-card) {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 1px solid var(--color-border);
+    border-radius: 0.875rem;
+    padding: 0.5rem;
+    box-shadow: 0 18px 38px -10px rgba(11, 29, 46, 0.3);
+    white-space: normal;
+  }
+  .maat-map :global(.leaflet-tooltip-top.maat-hover-card::before) {
+    border-top-color: var(--color-surface);
+  }
+  .maat-map :global(.leaflet-tooltip-bottom.maat-hover-card::before) {
+    border-bottom-color: var(--color-surface);
   }
 </style>
 
@@ -230,7 +283,7 @@ const ui = {
       slug?: string;
     }>;
 
-    const map = L.map(el, { scrollWheelZoom: false }).setView([lat, lng], zoom);
+    const map = L.map(el, { scrollWheelZoom: interactive }).setView([lat, lng], zoom);
 
     // Ensure Leaflet re-measures tiles cleanly if container becomes visible or resizes
     if ('ResizeObserver' in window) {
@@ -255,35 +308,40 @@ const ui = {
     let routeBounds: L.LatLngBounds | null = null;
     let selectionSeq = 0;
     const extraLocalPlaces: EgyptPlace[] = [];
-    const markerEntries: Array<{ category?: string; marker: L.CircleMarker }> = [];
+    const markerEntries: Array<{ category?: string; marker: L.Layer }> = [];
     const markersFeatureGroup = L.featureGroup().addTo(map);
 
     function createMarkerPopup(m: (typeof customMarkers)[number]): HTMLElement {
       const box = document.createElement('div');
-      box.className = 'w-48 space-y-1.5';
+      box.className = 'w-56 space-y-1.5';
       if (m.image) {
         const img = document.createElement('img');
         img.src = m.image;
         img.alt = m.label;
-        img.loading = 'lazy';
-        img.className = 'h-24 w-full rounded-lg object-cover';
+        img.className = 'h-28 w-full rounded-lg object-cover';
         box.append(img);
       }
       const title = document.createElement('p');
-      title.className = 'font-bold text-xs leading-snug text-[#173753] m-0';
+      title.className = 'font-bold text-xs leading-snug text-[var(--color-primary)] m-0';
       title.textContent = m.label;
       box.append(title);
       if (m.sublabel) {
         const sub = document.createElement('p');
-        sub.className = 'text-[11px] font-medium text-[#525b61] m-0';
+        sub.className = 'text-[11px] font-semibold text-[var(--color-accent)] m-0';
         sub.textContent = m.sublabel;
         box.append(sub);
       }
       if (m.description) {
         const desc = document.createElement('p');
-        desc.className = 'text-[11px] leading-snug text-[#3a4248] m-0';
+        desc.className = 'text-[11px] leading-snug text-[var(--color-ink-muted)] line-clamp-2 m-0';
         desc.textContent = m.description;
         box.append(desc);
+      }
+      if (routeMode && ui.clickToAdd) {
+        const hint = document.createElement('p');
+        hint.className = 'pt-1 border-t border-[var(--color-border)]/60 text-[10px] font-semibold text-[var(--color-primary)] m-0';
+        hint.textContent = `+ ${ui.clickToAdd}`;
+        box.append(hint);
       }
       return box;
     }
@@ -306,15 +364,55 @@ const ui = {
               : m.category === 'activities'
                 ? '#0E7490'
                 : '#173753';
-        const marker = L.circleMarker([m.lat, m.lng], {
-          radius: 8,
-          color: '#173753',
-          weight: 2.5,
-          fillColor: color,
-          fillOpacity: 0.92,
-        })
-          .addTo(markersFeatureGroup)
-          .bindPopup(createMarkerPopup(m));
+
+        const tipDir = m.lat > 28.0 ? 'bottom' : 'top';
+        let marker: L.Marker | L.CircleMarker;
+        if (m.image) {
+          const iconWrap = document.createElement('div');
+          iconWrap.className = 'maat-photo-pin-inner';
+          iconWrap.style.borderColor = color;
+          const img = document.createElement('img');
+          img.src = m.image;
+          img.alt = m.label;
+          img.loading = 'lazy';
+          iconWrap.append(img);
+
+          marker = L.marker([m.lat, m.lng], {
+            icon: L.divIcon({
+              className: 'maat-photo-pin',
+              html: iconWrap,
+              iconSize: [38, 38],
+              iconAnchor: [19, 19],
+            }),
+            zIndexOffset: 250,
+          }).addTo(markersFeatureGroup);
+
+          marker.bindTooltip(createMarkerPopup(m), {
+            direction: tipDir,
+            offset: tipDir === 'bottom' ? [0, 18] : [0, -18],
+            opacity: 1,
+            className: 'maat-hover-card',
+          });
+
+          const mRef = marker;
+          mRef.on('mouseover', () => mRef.setZIndexOffset(550));
+          mRef.on('mouseout', () => mRef.setZIndexOffset(250));
+        } else {
+          marker = L.circleMarker([m.lat, m.lng], {
+            radius: 8,
+            color: '#173753',
+            weight: 2.5,
+            fillColor: color,
+            fillOpacity: 0.92,
+          })
+            .addTo(markersFeatureGroup)
+            .bindTooltip(createMarkerPopup(m), {
+              direction: tipDir,
+              offset: tipDir === 'bottom' ? [0, 10] : [0, -10],
+              opacity: 1,
+              className: 'maat-hover-card',
+            });
+        }
 
         marker.on('click', () => {
           selectPoint(m.label, m.lat, m.lng, m.type, m.slug, false, ++selectionSeq, false);
@@ -323,6 +421,13 @@ const ui = {
       });
       routeBounds = markersFeatureGroup.getBounds().pad(0.18);
       map.fitBounds(routeBounds);
+
+      const syncZoomTier = () => {
+        const z = map.getZoom();
+        el.dataset.zoomTier = z >= 11 ? 'lg' : z >= 8 ? 'md' : 'sm';
+      };
+      syncZoomTier();
+      map.on('zoomend', syncZoomTier);
     } else {
       const startMarker = L.circleMarker([lat, lng], {
         radius: 9,
@@ -506,8 +611,8 @@ const ui = {
         const icon = L.divIcon({
           className: 'maat-route-pin',
           html: `<span>${idx + 1}</span>`,
-          iconSize: [28, 28],
-          iconAnchor: [14, 14],
+          iconSize: [24, 24],
+          iconAnchor: [2, 24],
         });
         L.marker([p.lat, p.lng], { icon, zIndexOffset: 600 + idx })
           .bindPopup(`<strong>${ui.pointWord || 'Point'} ${idx + 1}</strong><br/>${p.label}`)
