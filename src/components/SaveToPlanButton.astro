@@ -5,14 +5,18 @@ interface Props {
   label: string;
   saveText: string;
   savedText: string;
+  fullWidthMobile?: boolean;
 }
 
-const { itemType, slug, label, saveText, savedText } = Astro.props;
+const { itemType, slug, label, saveText, savedText, fullWidthMobile = false } = Astro.props;
 ---
 
 <button
   type="button"
-  class="save-plan-btn inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--gold)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--lapis)] transition hover:bg-[var(--gold-soft)]/35"
+  class:list={[
+    'save-plan-btn inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--color-accent)] bg-[var(--color-surface)] px-4 py-2 text-sm font-semibold text-[var(--color-primary)] shadow-2xs transition hover:bg-[var(--color-accent-soft)]/35 active:scale-[0.97]',
+    fullWidthMobile && 'w-full sm:w-auto',
+  ]}
   data-type={itemType}
   data-slug={slug}
   data-label={label}
@@ -20,7 +24,7 @@ const { itemType, slug, label, saveText, savedText } = Astro.props;
   data-saved-text={savedText}
   aria-pressed="false"
 >
-  <span class="save-icon" aria-hidden="true">☆</span>
+  <span class="save-icon text-base leading-none" aria-hidden="true">☆</span>
   <span class="save-text">{saveText}</span>
 </button>
 
@@ -58,10 +62,12 @@ const { itemType, slug, label, saveText, savedText } = Astro.props;
     const text = btn.querySelector('.save-text');
     if (icon) icon.textContent = exists ? '★' : '☆';
     if (text) text.textContent = exists ? (btn.dataset.savedText ?? '') : (btn.dataset.saveText ?? '');
-    btn.classList.toggle('bg-[var(--lapis)]', exists);
-    btn.classList.toggle('text-white', exists);
-    btn.classList.toggle('bg-[var(--surface)]', !exists);
-    btn.classList.toggle('text-[var(--lapis)]', !exists);
+    btn.classList.toggle('bg-[var(--color-primary)]', exists);
+    btn.classList.toggle('text-[var(--color-on-primary)]', exists);
+    btn.classList.toggle('border-[var(--color-primary)]', exists);
+    btn.classList.toggle('bg-[var(--color-surface)]', !exists);
+    btn.classList.toggle('text-[var(--color-primary)]', !exists);
+    btn.classList.toggle('border-[var(--color-accent)]', !exists);
   }
 
   document.querySelectorAll<HTMLButtonElement>('.save-plan-btn').forEach((btn) => {

@@ -6,6 +6,7 @@ import {
   LOCALES,
   getDir,
   getTranslations,
+  localizePath,
   switchLocalePath,
   withBase,
   type Locale,
@@ -23,14 +24,34 @@ const t = getTranslations(lang);
 const dir = getDir(lang);
 const pageTitle = title ? `${title} · ${t.brand.name}` : `${t.brand.name} — ${t.brand.tagline}`;
 const pageDescription = description ?? t.brand.description;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://maatjourneys.com');
+const currentPath = Astro.url.pathname;
+const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://maatjourneys.com');
+
+function shortTabLabel(label: string): string {
+  return label.includes(' ') ? label.split(' ')[0] : label;
+}
+
+function isCurrentTab(href: string): boolean {
+  if (href === localizePath('/', lang)) {
+    return currentPath === href || currentPath === href.replace(/\/$/, '');
+  }
+  return currentPath.startsWith(href);
+}
+
+const mobileTabs = [
+  { key: 'home', href: localizePath('/', lang), label: t.nav.home, shortLabel: shortTabLabel(t.nav.home) },
+  { key: 'routes', href: localizePath('/routes', lang), label: t.nav.routes, shortLabel: shortTabLabel(t.nav.routes) },
+  { key: 'sites', href: localizePath('/sites', lang), label: t.nav.sites, shortLabel: shortTabLabel(t.nav.sites) },
+  { key: 'tours', href: localizePath('/tours', lang), label: t.nav.tours, shortLabel: shortTabLabel(t.nav.tours) },
+  { key: 'plan', href: localizePath('/plan', lang), label: t.nav.plan, shortLabel: shortTabLabel(t.nav.plan) },
+] as const;
 ---
 
 <!doctype html>
 <html lang={lang} dir={dir} data-theme={DEFAULT_THEME}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="theme-color" content="#132E47" />
@@ -43,7 +64,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://maatjour
         <link
           rel="alternate"
           hreflang={code}
-          href={new URL(switchLocalePath(Astro.url.pathname, code), Astro.site ?? 'https://maatjourneys.com').href}
+          href={new URL(switchLocalePath(currentPath, code), Astro.site ?? 'https://maatjourneys.com').href}
         />
       ))
     }
@@ -51,9 +72,16 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://maatjour
     <script is:inline define:vars={{ defaultTheme: DEFAULT_THEME }}>
       (function () {
         try {
+          var themeColors = {
+            'karnak-gold': '#132E47',
+            'nile-night': '#0C1A2A',
+            'aswan-sandstone': '#7D3322',
+          };
           var saved = localStorage.getItem('maat_theme_v1');
-          if (saved) document.documentElement.setAttribute('data-theme', saved);
-          else document.documentElement.setAttribute('data-theme', defaultTheme);
+          var active = saved || defaultTheme;
+          document.documentElement.setAttribute('data-theme', active);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta && themeColors[active]) meta.setAttribute('content', themeColors[active]);
         } catch (e) {}
       })();
     </script>
@@ -65,10 +93,71 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://maatjour
   <body class="flex min-h-dvh flex-col antialiased">
     <a href="#main-content" class="skip-link">Skip to content</a>
     <Header lang={lang} />
-    <main id="main-content" class="flex-1">
+    <main id="main-content" class="min-w-0 flex-1">
       <slot />
     </main>
     <Footer lang={lang} />
+
+    <!-- Fixed Mobile Bottom Tab Bar (Thumb-Zone Navigation) -->
+    <nav aria-label={t.nav.menu} class="mobile-tab-bar lg:hidden">
+      <ul class="mx-auto grid max-w-lg grid-cols-5">
+        {
+          mobileTabs.map((tab) => {
+            const current = isCurrentTab(tab.href);
+            return (
+              <li class="min-w-0">
+                <a
+                  href={tab.href}
+                  aria-current={current ? 'page' : undefined}
+                  aria-label={tab.shortLabel !== tab.label ? tab.label : undefined}
+                  class="mobile-tab-link"
+                >
+                  <span class="mobile-tab-icon" aria-hidden="true">
+                    {tab.key === 'home' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 10.5L12 3l9 7.5" />
+                        <path d="M5 9.5V20h14V9.5" />
+                        <path d="M9.5 20v-6h5v6" />
+                      </svg>
+                    )}
+                    {tab.key === 'routes' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="6" cy="6" r="2.5" />
+                        <circle cx="18" cy="18" r="2.5" />
+                        <path d="M8.5 6H15a3 3 0 010 6H9a3 3 0 000 6h6.5" />
+                      </svg>
+                    )}
+                    {tab.key === 'sites' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 20h18" />
+                        <path d="M4 10h16l-2-5H6l-2 5z" />
+                        <path d="M6.5 10v10M10.5 10v10M13.5 10v10M17.5 10v10" />
+                      </svg>
+                    )}
+                    {tab.key === 'tours' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
+                      </svg>
+                    )}
+                    {tab.key === 'plan' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="5" width="16" height="16" rx="2" />
+                        <path d="M8 3v4M16 3v4M4 10h16" />
+                        <path d="M9 15l2 2 4-4" />
+                      </svg>
+                    )}
+                  </span>
+                  <span class="max-w-full truncate text-[11px] leading-tight">
+                    {tab.shortLabel}
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
 
     <script is:inline define:vars={{ swUrl: withBase('/sw.js') }}>
       if ('serviceWorker' in navigator) {

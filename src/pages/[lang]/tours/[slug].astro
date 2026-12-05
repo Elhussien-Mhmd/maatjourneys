@@ -49,46 +49,67 @@ const tourTitle = getLocalizedText(tour.title, lang);
       style="background: linear-gradient(180deg, rgba(11,29,46,0.35) 0%, rgba(11,29,46,0.88) 100%);"
     ></div>
 
-    <div class="mx-auto max-w-6xl px-4 pt-20 pb-12 sm:px-6 sm:pt-28">
-      <nav aria-label="Breadcrumb" class="mb-6 text-xs font-medium text-[#d8cfc0]">
-        <ol class="flex flex-wrap items-center gap-1.5">
-          <li><a href={localizePath('/', lang)} class="hover:text-white hover:underline">{t.nav.home}</a></li>
-          <li aria-hidden="true">/</li>
-          <li><a href={localizePath('/tours', lang)} class="hover:text-white hover:underline">{t.nav.tours}</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="font-semibold text-[var(--color-accent-soft)]">{tourTitle}</li>
+    <div class="mx-auto max-w-6xl px-4 pt-14 pb-8 sm:px-6 sm:pt-28 sm:pb-12">
+      <nav aria-label="Breadcrumb" class="mb-4 -mx-1 overflow-x-auto px-1 text-xs font-medium text-[#d8cfc0] sm:mb-6">
+        <ol class="flex flex-nowrap items-center gap-1.5 whitespace-nowrap">
+          <li class="shrink-0">
+            <a href={localizePath('/', lang)} class="inline-flex min-h-9 items-center hover:text-white hover:underline">
+              {t.nav.home}
+            </a>
+          </li>
+          <li class="shrink-0 opacity-60" aria-hidden="true">/</li>
+          <li class="shrink-0">
+            <a href={localizePath('/tours', lang)} class="inline-flex min-h-9 items-center hover:text-white hover:underline">
+              {t.nav.tours}
+            </a>
+          </li>
+          <li class="shrink-0 opacity-60" aria-hidden="true">/</li>
+          <li aria-current="page" class="shrink-0 font-semibold text-[var(--color-accent-soft)]">
+            {tourTitle}
+          </li>
         </ol>
       </nav>
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="min-w-0">
           <p class="cartouche-badge text-[var(--color-accent-soft)]">
             {getLocalizedText(tour.startCity, lang)} · {getLocalizedText(tour.duration, lang)}
           </p>
-          <h1 class="mt-4 font-display text-3xl font-bold text-white sm:text-5xl">
+          <h1 class="mt-3 font-display text-3xl font-bold leading-tight text-white sm:mt-4 sm:text-5xl">
             {tourTitle}
           </h1>
-          <p class="mt-3 max-w-2xl text-base text-[#e6dfd1]">
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#e6dfd1] sm:text-base">
             {getLocalizedText(tour.summary, lang)}
           </p>
         </div>
-        <SaveToPlanButton
-          itemType="tour"
-          slug={tour.slug}
-          label={tourTitle}
-          saveText={t.sites.saveFavorite}
-          savedText={t.sites.savedFavorite}
-        />
+
+        <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center">
+          <a
+            href="#booking-form"
+            class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--color-whatsapp)] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-[var(--color-whatsapp-hover)] active:scale-[0.98] sm:w-auto lg:hidden"
+          >
+            <span aria-hidden="true">💬</span>
+            <span>{t.booking.bookWhatsApp}</span>
+          </a>
+          <SaveToPlanButton
+            itemType="tour"
+            slug={tour.slug}
+            label={tourTitle}
+            saveText={t.sites.saveFavorite}
+            savedText={t.sites.savedFavorite}
+            fullWidthMobile={true}
+          />
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-    <div class="grid gap-8 lg:grid-cols-12">
-      <div class="space-y-6 lg:col-span-5">
+  <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+    <div class="grid gap-6 lg:grid-cols-12 lg:gap-8">
+      <div class="min-w-0 space-y-6 lg:col-span-5">
         <Map lat={tour.lat} lng={tour.lng} label={tourTitle} zoom={11} />
 
-        <div class="temple-card p-6">
-          <h2 class="font-display text-2xl font-bold text-[var(--color-primary)]">{t.routes.highlights}</h2>
+        <div class="temple-card p-5 sm:p-6">
+          <h2 class="font-display text-xl font-bold text-[var(--color-primary)] sm:text-2xl">{t.routes.highlights}</h2>
           <ul class="mt-3 space-y-2 text-sm text-[var(--color-ink)]">
             {
               tour.highlights.map((h) => (
@@ -117,7 +138,7 @@ const tourTitle = getLocalizedText(tour.title, lang);
         </div>
       </div>
 
-      <div class="lg:col-span-7">
+      <div class="min-w-0 lg:col-span-7">
         <BookingForm
           lang={lang}
           itemLabel={tourTitle}

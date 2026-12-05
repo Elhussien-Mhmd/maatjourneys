@@ -22,10 +22,10 @@ const {
 } = Astro.props;
 ---
 
-<div class="overflow-hidden rounded-2xl border border-[var(--border-sand)] bg-[var(--bg-sand)] shadow-xs">
+<div class="relative isolate z-0 min-w-0 max-w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-sand)] shadow-xs">
   <div
     id={id}
-    class="maat-map h-72 w-full sm:h-80"
+    class="maat-map z-0 h-56 w-full sm:h-80"
     data-lat={lat}
     data-lng={lng}
     data-label={label}

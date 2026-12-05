@@ -3,6 +3,7 @@ import { getTranslations, localizePath, LOCALE_META, type Locale } from '../lib/
 import type { VehiclePricing } from '../lib/pricing';
 
 interface Props {
+  id?: string;
   lang: Locale;
   itemLabel: string;
   pricing: VehiclePricing;
@@ -15,6 +16,7 @@ interface Props {
 }
 
 const {
+  id = 'booking-form',
   lang,
   itemLabel,
   pricing,
@@ -34,21 +36,22 @@ const minDate = new Date().toISOString().split('T')[0];
 ---
 
 <section
-  class="rounded-2xl border border-[var(--border-sand)] bg-[var(--surface)] p-6 shadow-sm sm:p-7"
+  id={id}
+  class="scroll-mt-24 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-sm sm:p-7"
   aria-labelledby={headingId}
 >
-  <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
-    <div>
-      <h2 id={headingId} class="font-display text-2xl font-bold text-[var(--lapis)]">
+  <div class="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row">
+    <div class="min-w-0">
+      <h2 id={headingId} class="font-display text-xl font-bold text-[var(--color-primary)] sm:text-2xl">
         {t.booking.title}
       </h2>
-      <p class="mt-1 text-sm text-[var(--ink-muted)]">{t.booking.subtitle}</p>
+      <p class="mt-1 text-sm text-[var(--color-ink-muted)]">{t.booking.subtitle}</p>
     </div>
     {
       verified && (
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--lapis)]/10 px-3 py-1 text-xs font-semibold text-[var(--lapis)]">
+        <span class="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[var(--color-primary)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--color-primary)]">
           <span aria-hidden="true">✓</span>
-          <span>{providerName} · {t.booking.verifiedProvider}</span>
+          <span class="truncate">{providerName} · {t.booking.verifiedProvider}</span>
         </span>
       )
     }
@@ -67,8 +70,8 @@ const minDate = new Date().toISOString().split('T')[0];
   >
     <div class="grid gap-4 sm:grid-cols-2">
       <div>
-        <label for={`${formId}-date`} class="mb-1.5 block text-sm font-semibold text-[var(--ink)]">
-          {t.booking.travelDate} <span aria-hidden="true" class="text-[var(--terracotta)]">*</span>
+        <label for={`${formId}-date`} class="mb-1.5 block text-sm font-semibold text-[var(--color-ink)]">
+          {t.booking.travelDate} <span aria-hidden="true" class="text-[var(--color-terracotta)]">*</span>
         </label>
         <input
           id={`${formId}-date`}
@@ -78,7 +81,7 @@ const minDate = new Date().toISOString().split('T')[0];
           required
           aria-invalid="false"
           data-error={`${formId}-date-err`}
-          class="maat-input"
+          class="maat-input min-h-12"
         />
         <div id={`${formId}-date-err`} class="field-error">
           <span role="img" aria-label="Error">⚠</span> {t.booking.dateError}
@@ -86,10 +89,10 @@ const minDate = new Date().toISOString().split('T')[0];
       </div>
 
       <div>
-        <label for={`${formId}-pax`} class="mb-1.5 block text-sm font-semibold text-[var(--ink)]">
+        <label for={`${formId}-pax`} class="mb-1.5 block text-sm font-semibold text-[var(--color-ink)]">
           {t.booking.passengers}
         </label>
-        <select id={`${formId}-pax`} name="passengers" class="maat-select">
+        <select id={`${formId}-pax`} name="passengers" class="maat-select min-h-12">
           {Array.from({ length: 14 }, (_, i) => i + 1).map((n) => (
             <option value={n} selected={n === 2}>{n}</option>
           ))}
@@ -98,29 +101,29 @@ const minDate = new Date().toISOString().split('T')[0];
     </div>
 
     <fieldset class="space-y-2.5">
-      <legend class="mb-2 text-sm font-semibold text-[var(--ink)]">{t.booking.vehicle}</legend>
+      <legend class="mb-2 text-sm font-semibold text-[var(--color-ink)]">{t.booking.vehicle}</legend>
       <div class="grid gap-2.5 sm:grid-cols-3">
-        <label class="flex min-h-14 cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--border-sand)] bg-[var(--bg-papyrus)]/60 p-3 transition has-[:checked]:border-[var(--lapis)] has-[:checked]:bg-[var(--lapis)]/8">
-          <input type="radio" name="vehicle" value="sedan" checked class="h-4 w-4 shrink-0" />
-          <span class="flex flex-col text-sm">
-            <span class="font-semibold text-[var(--ink)]">{t.booking.sedan}</span>
-            <span class="text-xs text-[var(--ink-muted)]">${pricing.sedan}</span>
+        <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)]/60 p-3.5 transition active:scale-[0.99] has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-primary)]/10 has-[:checked]:shadow-2xs">
+          <input type="radio" name="vehicle" value="sedan" checked class="h-5 w-5 shrink-0" />
+          <span class="flex min-w-0 flex-col text-sm">
+            <span class="font-semibold text-[var(--color-ink)]">{t.booking.sedan}</span>
+            <span class="text-xs font-medium text-[var(--color-ink-muted)] tabular-nums">${pricing.sedan}</span>
           </span>
         </label>
 
-        <label class="flex min-h-14 cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--border-sand)] bg-[var(--bg-papyrus)]/60 p-3 transition has-[:checked]:border-[var(--lapis)] has-[:checked]:bg-[var(--lapis)]/8">
-          <input type="radio" name="vehicle" value="minivan" class="h-4 w-4 shrink-0" />
-          <span class="flex flex-col text-sm">
-            <span class="font-semibold text-[var(--ink)]">{t.booking.minivan}</span>
-            <span class="text-xs text-[var(--ink-muted)]">${pricing.minivan}</span>
+        <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)]/60 p-3.5 transition active:scale-[0.99] has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-primary)]/10 has-[:checked]:shadow-2xs">
+          <input type="radio" name="vehicle" value="minivan" class="h-5 w-5 shrink-0" />
+          <span class="flex min-w-0 flex-col text-sm">
+            <span class="font-semibold text-[var(--color-ink)]">{t.booking.minivan}</span>
+            <span class="text-xs font-medium text-[var(--color-ink-muted)] tabular-nums">${pricing.minivan}</span>
           </span>
         </label>
 
-        <label class="flex min-h-14 cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--border-sand)] bg-[var(--bg-papyrus)]/60 p-3 transition has-[:checked]:border-[var(--lapis)] has-[:checked]:bg-[var(--lapis)]/8">
-          <input type="radio" name="vehicle" value="minibus" class="h-4 w-4 shrink-0" />
-          <span class="flex flex-col text-sm">
-            <span class="font-semibold text-[var(--ink)]">{t.booking.minibus}</span>
-            <span class="text-xs text-[var(--ink-muted)]">${pricing.minibus}</span>
+        <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)]/60 p-3.5 transition active:scale-[0.99] has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-primary)]/10 has-[:checked]:shadow-2xs">
+          <input type="radio" name="vehicle" value="minibus" class="h-5 w-5 shrink-0" />
+          <span class="flex min-w-0 flex-col text-sm">
+            <span class="font-semibold text-[var(--color-ink)]">{t.booking.minibus}</span>
+            <span class="text-xs font-medium text-[var(--color-ink-muted)] tabular-nums">${pricing.minibus}</span>
           </span>
         </label>
       </div>
@@ -129,22 +132,22 @@ const minDate = new Date().toISOString().split('T')[0];
     <div class="grid gap-3 sm:grid-cols-2">
       {
         allowRoundTrip && (
-          <label class="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--border-sand)] px-3.5 py-2.5 text-sm">
-            <input type="checkbox" name="roundTrip" value="true" class="h-4 w-4 shrink-0" />
-            <span>{t.booking.roundTrip}</span>
+          <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[var(--color-border)] px-3.5 py-3 text-sm transition active:scale-[0.99] has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-primary)]/8">
+            <input type="checkbox" name="roundTrip" value="true" class="h-5 w-5 shrink-0" />
+            <span class="text-[var(--color-ink)]">{t.booking.roundTrip}</span>
           </label>
         )
       }
-      <label class="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--border-sand)] px-3.5 py-2.5 text-sm">
-        <input type="checkbox" name="withGuide" value="true" class="h-4 w-4 shrink-0" />
-        <span>{t.booking.withGuide}</span>
+      <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[var(--color-border)] px-3.5 py-3 text-sm transition active:scale-[0.99] has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-primary)]/8">
+        <input type="checkbox" name="withGuide" value="true" class="h-5 w-5 shrink-0" />
+        <span class="text-[var(--color-ink)]">{t.booking.withGuide}</span>
       </label>
     </div>
 
     <div class="grid gap-4 sm:grid-cols-2">
       <div>
-        <label for={`${formId}-name`} class="mb-1.5 block text-sm font-semibold text-[var(--ink)]">
-          {t.booking.travelerName} <span aria-hidden="true" class="text-[var(--terracotta)]">*</span>
+        <label for={`${formId}-name`} class="mb-1.5 block text-sm font-semibold text-[var(--color-ink)]">
+          {t.booking.travelerName} <span aria-hidden="true" class="text-[var(--color-terracotta)]">*</span>
         </label>
         <input
           id={`${formId}-name`}
@@ -156,7 +159,7 @@ const minDate = new Date().toISOString().split('T')[0];
           minlength="2"
           aria-invalid="false"
           data-error={`${formId}-name-err`}
-          class="maat-input"
+          class="maat-input min-h-12"
         />
         <div id={`${formId}-name-err`} class="field-error">
           <span role="img" aria-label="Error">⚠</span> {t.booking.nameError}
@@ -164,10 +167,10 @@ const minDate = new Date().toISOString().split('T')[0];
       </div>
 
       <div>
-        <label for={`${formId}-currency`} class="mb-1.5 block text-sm font-semibold text-[var(--ink)]">
+        <label for={`${formId}-currency`} class="mb-1.5 block text-sm font-semibold text-[var(--color-ink)]">
           {t.booking.currency}
         </label>
-        <select id={`${formId}-currency`} name="currency" class="maat-select">
+        <select id={`${formId}-currency`} name="currency" class="maat-select min-h-12">
           <option value="USD" selected={defaultCurrency === 'USD'}>USD ($)</option>
           <option value="EUR" selected={defaultCurrency === 'EUR'}>EUR (€)</option>
           <option value="EGP" selected={defaultCurrency === 'EGP'}>EGP (E£)</option>
@@ -176,7 +179,7 @@ const minDate = new Date().toISOString().split('T')[0];
     </div>
 
     <div>
-      <label for={`${formId}-notes`} class="mb-1.5 block text-sm font-semibold text-[var(--ink)]">
+      <label for={`${formId}-notes`} class="mb-1.5 block text-sm font-semibold text-[var(--color-ink)]">
         {t.booking.notes}
       </label>
       <textarea
@@ -184,57 +187,66 @@ const minDate = new Date().toISOString().split('T')[0];
         name="notes"
         rows="2"
         enterkeyhint="done"
-        class="maat-textarea"
+        class="maat-textarea min-h-14"
       ></textarea>
     </div>
 
     <!-- Live estimate box -->
-    <div class="rounded-xl border border-[var(--gold)]/50 bg-[var(--bg-sand)]/70 p-4">
+    <div class="rounded-xl border border-[var(--color-accent)]/55 bg-[var(--color-sand)]/75 p-4">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <span class="text-sm font-semibold text-[var(--lapis)]">{t.booking.estimatedTotal}</span>
+        <span class="text-sm font-semibold text-[var(--color-primary)]">{t.booking.estimatedTotal}</span>
         <output
-          class="estimate-output font-display text-3xl font-bold text-[var(--lapis)]"
+          class="estimate-output font-display text-2xl font-bold text-[var(--color-primary)] tabular-nums sm:text-3xl"
           aria-live="polite"
         >
           ${pricing.sedan}
         </output>
       </div>
-      <p class="mt-1 text-xs text-[var(--ink-muted)]">{t.booking.estimateDisclaimer}</p>
+      <p class="mt-1 text-xs leading-relaxed text-[var(--color-ink-muted)]">{t.booking.estimateDisclaimer}</p>
     </div>
 
-    <div class="flex flex-wrap items-center gap-3">
+    <!-- Thumb-zone primary WhatsApp CTA + neatly paired Call & Telegram -->
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-stretch">
       <button
         type="submit"
-        class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--whatsapp)] px-5 py-3 text-base font-semibold text-white shadow-xs transition hover:bg-[var(--whatsapp-hover)]"
+        class="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-whatsapp)] px-5 py-3 text-base font-bold text-white shadow-xs transition hover:bg-[var(--color-whatsapp-hover)] active:scale-[0.99] sm:flex-1"
       >
         <span aria-hidden="true">💬</span>
         <span>{t.booking.bookWhatsApp}</span>
       </button>
 
-      <a
-        href={`tel:${providerPhone}`}
-        class="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--border-sand)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold text-[var(--lapis)] hover:bg-[var(--bg-sand)]"
-      >
-        📞 {t.booking.callProvider}
-      </a>
+      <div class:list={['grid gap-2.5 sm:flex sm:shrink-0', providerTelegram ? 'grid-cols-2' : 'grid-cols-1']}>
+        <a
+          href={`tel:${providerPhone}`}
+          class="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-sand)] active:scale-[0.99]"
+        >
+          <span aria-hidden="true">📞</span>
+          <span>{t.booking.callProvider}</span>
+        </a>
 
-      {
-        providerTelegram && (
-          <a
-            href={`https://t.me/${providerTelegram}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--border-sand)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold text-[var(--lapis)] hover:bg-[var(--bg-sand)]"
-          >
-            ✈ {t.booking.telegram}
-          </a>
-        )
-      }
+        {
+          providerTelegram && (
+            <a
+              href={`https://t.me/${providerTelegram}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-sand)] active:scale-[0.99]"
+            >
+              <span aria-hidden="true">✈</span>
+              <span>{t.booking.telegram}</span>
+            </a>
+          )
+        }
+      </div>
     </div>
 
-    <p class="text-xs text-[var(--ink-muted)]">
-      <a href={localizePath('/contact', lang)} class="underline underline-offset-4 hover:text-[var(--lapis)]">
-        {t.booking.fallbackEmail} →
+    <p class="text-xs text-[var(--color-ink-muted)]">
+      <a
+        href={localizePath('/contact', lang)}
+        class="inline-flex min-h-10 items-center gap-1 py-1 underline underline-offset-4 hover:text-[var(--color-primary)]"
+      >
+        <span>{t.booking.fallbackEmail}</span>
+        <span class="inline-block rtl:rotate-180" aria-hidden="true">→</span>
       </a>
     </p>
   </form>

@@ -17,23 +17,24 @@ export function getStaticPaths() {
 
 const lang: Locale = getLocale(Astro.params.lang);
 const t = getTranslations(lang);
+const arrow = lang === 'ar' ? '←' : '→';
 const sites = await getCollection('sites');
 ---
 
 <BaseLayout lang={lang} title={t.nav.sites}>
-  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
     <span class="cartouche-badge text-[var(--color-primary)]">{t.nav.sites}</span>
-    <h1 class="mt-3 font-display text-4xl font-bold text-[var(--color-primary)] sm:text-5xl">
+    <h1 class="mt-3 font-display text-3xl font-bold text-[var(--color-primary)] sm:text-5xl">
       {t.home.featuredSitesTitle}
     </h1>
-    <p class="mt-3 max-w-2xl text-base text-[var(--color-ink-muted)]">
+    <p class="mt-2.5 max-w-2xl text-sm text-[var(--color-ink-muted)] sm:mt-3 sm:text-base">
       {t.home.featuredSitesSubtitle}
     </p>
 
-    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+    <div class="mt-7 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6">
       {
         sites.map(({ data: site }) => (
-          <a href={localizePath(`/sites/${site.slug}`, lang)} class="temple-card group flex flex-col">
+          <a href={localizePath(`/sites/${site.slug}`, lang)} class="temple-card group flex min-w-0 flex-col active:scale-[0.99]">
             <div class="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-sand)]">
               <img
                 src={withBase(site.image)}
@@ -42,20 +43,25 @@ const sites = await getCollection('sites');
                 decoding="async"
                 class="card-photo h-full w-full object-cover"
               />
-              <span class="absolute bottom-3 start-3 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold tracking-wider text-[var(--color-accent-soft)] uppercase backdrop-blur-xs">
+              <span class="absolute bottom-3 start-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-black/65 px-3 py-1 text-xs font-semibold tracking-wider text-[var(--color-accent-soft)] uppercase backdrop-blur-xs">
                 {getLocalizedText(site.governorate, lang)} · {getLocalizedText(site.era, lang)}
               </span>
             </div>
-            <div class="p-6">
-              <h2 class="font-editorial text-3xl font-bold text-[var(--color-primary)] group-hover:text-[var(--color-terracotta)]">
-                {getLocalizedText(site.name, lang)}
-              </h2>
-              <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-                {getLocalizedText(site.summary, lang)}
-              </p>
-              <div class="mt-4 flex flex-wrap gap-3 text-xs font-medium text-[var(--color-primary)]">
-                <span>🕒 {getLocalizedText(site.hours, lang)}</span>
-                <span>🎟 {getLocalizedText(site.ticketPrice, lang)}</span>
+            <div class="flex min-w-0 flex-1 flex-col justify-between p-4 sm:p-6">
+              <div class="min-w-0">
+                <h2 class="font-editorial text-2xl font-bold leading-snug text-[var(--color-primary)] group-hover:text-[var(--color-terracotta)] sm:text-3xl">
+                  {getLocalizedText(site.name, lang)}
+                </h2>
+                <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                  {getLocalizedText(site.summary, lang)}
+                </p>
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-2 border-t border-[var(--color-border)]/70 pt-3 text-xs font-medium text-[var(--color-primary)]">
+                <div class="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
+                  <span>🕒 {getLocalizedText(site.hours, lang)}</span>
+                  <span>🎟 {getLocalizedText(site.ticketPrice, lang)}</span>
+                </div>
+                <span class="shrink-0 font-semibold" aria-hidden="true">{arrow}</span>
               </div>
             </div>
           </a>

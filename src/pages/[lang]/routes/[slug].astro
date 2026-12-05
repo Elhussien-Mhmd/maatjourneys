@@ -37,40 +37,63 @@ const routeTitle = `${getLocalizedText(route.from, lang)} → ${getLocalizedText
 ---
 
 <BaseLayout lang={lang} title={routeTitle} description={getLocalizedText(route.summary, lang)}>
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-    <nav aria-label="Breadcrumb" class="mb-5 text-xs font-medium text-[var(--color-ink-muted)]">
-      <ol class="flex flex-wrap items-center gap-1.5">
-        <li><a href={localizePath('/', lang)} class="hover:text-[var(--color-primary)] hover:underline">{t.nav.home}</a></li>
-        <li aria-hidden="true">/</li>
-        <li><a href={localizePath('/routes', lang)} class="hover:text-[var(--color-primary)] hover:underline">{t.nav.routes}</a></li>
-        <li aria-hidden="true">/</li>
-        <li aria-current="page" class="font-semibold text-[var(--color-primary)]">{routeTitle}</li>
+  <div class="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-10 sm:pb-12">
+    <nav aria-label="Breadcrumb" class="mb-4 -mx-1 overflow-x-auto px-1 text-xs font-medium text-[var(--color-ink-muted)]">
+      <ol class="flex flex-nowrap items-center gap-1.5 whitespace-nowrap">
+        <li class="shrink-0">
+          <a href={localizePath('/', lang)} class="inline-flex min-h-9 items-center hover:text-[var(--color-primary)] hover:underline">
+            {t.nav.home}
+          </a>
+        </li>
+        <li class="shrink-0 opacity-60" aria-hidden="true">/</li>
+        <li class="shrink-0">
+          <a href={localizePath('/routes', lang)} class="inline-flex min-h-9 items-center hover:text-[var(--color-primary)] hover:underline">
+            {t.nav.routes}
+          </a>
+        </li>
+        <li class="shrink-0 opacity-60" aria-hidden="true">/</li>
+        <li aria-current="page" class="shrink-0 font-semibold text-[var(--color-primary)]">
+          {routeTitle}
+        </li>
       </ol>
     </nav>
 
-    <div class="flex flex-wrap items-start justify-between gap-4">
-      <div>
-        <p class="text-xs font-semibold tracking-wider text-[var(--gold)] uppercase">
+    <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="min-w-0">
+        <p class="text-xs font-semibold tracking-wider text-[var(--color-accent)] uppercase">
           {t.nav.routes} · {route.distanceKm} km · {route.durationHours}
         </p>
-        <h1 class="mt-2 font-display text-4xl font-bold text-[var(--lapis)] sm:text-5xl">
-          {routeTitle}
+        <h1 class="mt-2 font-display text-3xl font-bold leading-tight text-[var(--color-primary)] sm:text-5xl">
+          <span>{getLocalizedText(route.from, lang)}</span>
+          <span class="mx-1.5 inline-block rtl:rotate-180" aria-hidden="true">→</span>
+          <span>{getLocalizedText(route.to, lang)}</span>
         </h1>
-        <p class="mt-3 max-w-2xl text-base text-[var(--ink-muted)]">
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--color-ink-muted)] sm:text-base">
           {getLocalizedText(route.summary, lang)}
         </p>
       </div>
-      <SaveToPlanButton
-        itemType="route"
-        slug={route.slug}
-        label={routeTitle}
-        saveText={t.sites.saveFavorite}
-        savedText={t.sites.savedFavorite}
-      />
+
+      <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center">
+        <a
+          href="#booking-form"
+          class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--color-whatsapp)] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-[var(--color-whatsapp-hover)] active:scale-[0.98] sm:w-auto lg:hidden"
+        >
+          <span aria-hidden="true">💬</span>
+          <span>{t.booking.bookWhatsApp}</span>
+        </a>
+        <SaveToPlanButton
+          itemType="route"
+          slug={route.slug}
+          label={routeTitle}
+          saveText={t.sites.saveFavorite}
+          savedText={t.sites.savedFavorite}
+          fullWidthMobile={true}
+        />
+      </div>
     </div>
 
-    <div class="mt-8 grid gap-8 lg:grid-cols-12">
-      <div class="space-y-6 lg:col-span-5">
+    <div class="mt-6 grid gap-6 sm:mt-8 lg:grid-cols-12 lg:gap-8">
+      <div class="min-w-0 space-y-6 lg:col-span-5">
         <Map
           lat={route.coordinates.from[0]}
           lng={route.coordinates.from[1]}
@@ -80,13 +103,13 @@ const routeTitle = `${getLocalizedText(route.from, lang)} → ${getLocalizedText
           toLabel={getLocalizedText(route.to, lang)}
         />
 
-        <div class="rounded-2xl border border-[var(--border-sand)] bg-[var(--surface)] p-6">
-          <h2 class="font-display text-2xl font-bold text-[var(--lapis)]">{t.routes.highlights}</h2>
-          <ul class="mt-3 space-y-2.5 text-sm text-[var(--ink)]">
+        <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6">
+          <h2 class="font-display text-xl font-bold text-[var(--color-primary)] sm:text-2xl">{t.routes.highlights}</h2>
+          <ul class="mt-3 space-y-2.5 text-sm text-[var(--color-ink)]">
             {
               route.highlights.map((h) => (
                 <li class="flex items-start gap-2">
-                  <span class="mt-0.5 text-[var(--gold)]" aria-hidden="true">✦</span>
+                  <span class="mt-0.5 text-[var(--color-accent)]" aria-hidden="true">✦</span>
                   <span>{getLocalizedText(h, lang)}</span>
                 </li>
               ))
@@ -94,19 +117,19 @@ const routeTitle = `${getLocalizedText(route.from, lang)} → ${getLocalizedText
           </ul>
         </div>
 
-        <div class="rounded-2xl border border-[var(--border-sand)] bg-[var(--surface)] p-6">
-          <h2 class="font-display text-2xl font-bold text-[var(--lapis)]">
+        <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6">
+          <h2 class="font-display text-xl font-bold text-[var(--color-primary)] sm:text-2xl">
             {t.routes.providersTitle}
           </h2>
-          <ul class="mt-4 space-y-4">
+          <ul class="mt-4 space-y-3 sm:space-y-4">
             {
               routeProviders.map((prov) => (
-                <li class="rounded-xl border border-[var(--border-sand)]/80 bg-[var(--bg-papyrus)]/70 p-4">
+                <li class="rounded-xl border border-[var(--color-border)]/80 bg-[var(--color-canvas)]/70 p-4">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="font-semibold text-[var(--lapis)]">{prov.name}</span>
-                    <span class="text-xs font-bold text-[var(--gold)]">★ {prov.rating.toFixed(1)}</span>
+                    <span class="font-semibold text-[var(--color-primary)]">{prov.name}</span>
+                    <span class="shrink-0 text-xs font-bold text-[var(--color-accent)] tabular-nums">★ {prov.rating.toFixed(1)}</span>
                   </div>
-                  <p class="mt-1 text-xs text-[var(--ink-muted)]">
+                  <p class="mt-1 text-xs leading-relaxed text-[var(--color-ink-muted)]">
                     {getLocalizedText(prov.bio, lang)}
                   </p>
                 </li>
@@ -116,7 +139,7 @@ const routeTitle = `${getLocalizedText(route.from, lang)} → ${getLocalizedText
         </div>
       </div>
 
-      <div class="lg:col-span-7">
+      <div class="min-w-0 lg:col-span-7">
         <BookingForm
           lang={lang}
           itemLabel={routeTitle}
