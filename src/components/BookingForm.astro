@@ -2,6 +2,7 @@
 import { getTranslations, localizePath, LOCALE_META, type Locale } from '../lib/i18n';
 import type { VehiclePricing } from '../lib/pricing';
 import Icon from './Icon.astro';
+import { toTelHref } from '../lib/whatsapp';
 
 interface Props {
   id?: string;
@@ -226,7 +227,7 @@ const vehicleOptions = [
 
       <div class:list={['grid gap-2.5 sm:flex sm:shrink-0', providerTelegram ? 'grid-cols-2' : 'grid-cols-1']}>
         <a
-          href={`tel:${providerPhone}`}
+          href={toTelHref(providerPhone)}
           class="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-sand)] active:scale-[0.99]"
         >
           <Icon name="phone" size={16} class="shrink-0" />

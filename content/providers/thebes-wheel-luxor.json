@@ -1,29 +1,34 @@
 {
   "id": "thebes-wheel-luxor",
-  "name": "Thebes Heritage Drivers",
+  "name": "Shabat Adly Ahmed",
   "city": {
-    "en": "Luxor & Aswan",
-    "ar": "الأقصر وأسوان",
-    "fr": "Louxor & Assouan",
-    "de": "Luxor & Assuan",
-    "es": "Lúxor y Asuán",
-    "it": "Luxor e Assuan",
-    "ru": "Луксор и Асуан",
-    "zh": "卢克索与阿斯旺",
-    "ja": "ルクソール・アスワン",
-    "pt": "Luxor e Assuã"
+    "en": "Luxor · Aswan · Hurghada",
+    "ar": "الأقصر · أسوان · الغردقة",
+    "fr": "Louxor · Assouan · Hurghada",
+    "de": "Luxor · Assuan · Hurghada",
+    "es": "Lúxor · Asuán · Hurghada",
+    "it": "Luxor · Assuan · Hurghada",
+    "ru": "Луксор · Асуан · Хургада",
+    "zh": "卢克索 · 阿斯旺 · 赫尔格达",
+    "ja": "ルクソール・アスワン・フルガダ",
+    "pt": "Luxor · Assuã · Hurghada"
   },
   "whatsapp": "+201055963467",
-  "phone": "+201055963467",
+  "phone": "+20 10 55963467",
   "languages": ["en", "ar", "es", "it"],
   "verified": true,
   "rating": 4.9,
   "vehicles": ["sedan", "minivan", "minibus"],
   "bio": {
-    "en": "Family-run Luxor drivers specializing in East & West Bank temple circuits, Aswan transfers, and Red Sea connections.",
-    "ar": "فريق سائقين محلي في الأقصر متخصص في جولات البر الشرقي والغربي والانتقالات إلى أسوان والبحر الأحمر.",
-    "fr": "Chauffeurs locaux à Louxor spécialisés dans les temples de la rive est/ouest et les trajets vers Assouan.",
-    "de": "Familiengeführte Fahrer in Luxor für Tempel-Touren, Assuan-Transfers und Rotes Meer."
+    "en": "Mitsubishi Xpander 2020 (7 seats, A/C, Licence Tourisme). Private Luxor East & West Bank tours, lunch & felucca, Aswan, Abu Simbel, Hurghada & Nile Cruise.",
+    "ar": "ميتسوبيشي إكسباندر 2020 (٧ مقاعد، مكيفة، ترخيص سياحي). جولات خاصة في الأقصر البر الشرقي والغربي مع غداء وفلوكة، وأسوان وأبو سمبل والغردقة والنايل كروز.",
+    "fr": "Mitsubishi Xpander 2020 (7 places, climatisée, Licence Tourisme). Excursions privées à Louxor Rive Est/Ouest, déjeuner & felouque, Assouan, Abou Simbel, Hurghada & croisière.",
+    "de": "Mitsubishi Xpander 2020 (7 Sitze, Klimaanlage, Licence Tourisme). Private Luxor Ost- & Westufer-Touren, Mittagessen & Feluke, Assuan, Abu Simbel, Hurghada & Nilkreuzfahrt.",
+    "es": "Mitsubishi Xpander 2020 (7 plazas, aire acondicionado, Licence Tourisme). Tours privados en Lúxor (orillas Este y Oeste), almuerzo y faluca, Asuán, Abu Simbel, Hurghada y crucero.",
+    "it": "Mitsubishi Xpander 2020 (7 posti, aria condizionata, Licence Tourisme). Tour privati a Luxor Riva Est/Ovest, pranzo e feluca, Assuan, Abu Simbel, Hurghada e crociera sul Nilo.",
+    "ru": "Mitsubishi Xpander 2020 (7 мест, кондиционер, туристическая лицензия). Частные туры по Луксору, обед и фелука, Асуан, Абу-Симбел, Хургада и круиз по Нилу.",
+    "zh": "三菱 Xpander 2020（7座空调旅游执照越野MPV）。卢克索东西岸包车深度游（含午餐与帆船），以及阿斯旺、阿布辛贝、赫尔格达及尼罗河游轮接送。",
+    "ja": "三菱 Xpander 2020（7人乗り・エアコン・観光ライセンス）。ルクソール東西岸プライベートツアー（ランチ・ファルーカ付）、アスワン、アブ・シンベル、フルガダ、ナイルクルーズ対応。",
+    "pt": "Mitsubishi Xpander 2020 (7 lugares, ar-condicionado, Licence Tourisme). Passeios privados em Luxor (margens Leste e Oeste), almoço e feluca, Assuã, Abu Simbel, Hurghada e cruzeiro."
   }
 }
-

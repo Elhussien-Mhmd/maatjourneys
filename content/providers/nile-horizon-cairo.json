@@ -1,29 +1,34 @@
 {
   "id": "nile-horizon-cairo",
-  "name": "Nile Horizon Transfers",
+  "name": "Talaat Adly Ahmed",
   "city": {
-    "en": "Cairo & Giza",
-    "ar": "القاهرة والجيزة",
-    "fr": "Le Caire & Gizeh",
-    "de": "Kairo & Gizeh",
-    "es": "El Cairo y Guiza",
-    "it": "Il Cairo e Giza",
-    "ru": "Каир и Гиза",
-    "zh": "开罗与吉萨",
-    "ja": "カイロ・ギザ",
-    "pt": "Cairo e Gizé"
+    "en": "Luxor · Aswan · Hurghada",
+    "ar": "الأقصر · أسوان · الغردقة",
+    "fr": "Louxor · Assouan · Hurghada",
+    "de": "Luxor · Assuan · Hurghada",
+    "es": "Lúxor · Asuán · Hurghada",
+    "it": "Luxor · Assuan · Hurghada",
+    "ru": "Луксор · Асуан · Хургада",
+    "zh": "卢克索 · 阿斯旺 · 赫尔格达",
+    "ja": "ルクソール・アスワン・フルガダ",
+    "pt": "Luxor · Assuã · Hurghada"
   },
   "whatsapp": "+201009292479",
-  "phone": "+201009292479",
+  "phone": "01009292479",
   "languages": ["en", "ar", "fr", "de"],
   "verified": true,
   "rating": 4.9,
   "vehicles": ["sedan", "minivan", "minibus"],
   "bio": {
-    "en": "Licensed Cairo inter-governorate drivers with air-conditioned modern vehicles and airport meet-and-greet.",
-    "ar": "سائقون مرخّصون في القاهرة للتنقل بين المحافظات بسيارات حديثة مكيفة وخدمة استقبال المطار.",
-    "fr": "Chauffeurs agréés au Caire avec véhicules climatisés récents et accueil aéroport.",
-    "de": "Lizenzierte Fahrer in Kairo mit modernen klimatisierten Fahrzeugen und Flughafenabholung."
+    "en": "Mitsubishi Xpander 2026 (7 seats, A/C, Licence Tourisme). Private Luxor East & West Bank tours, lunch & felucca, Aswan, Abu Simbel, Hurghada & Nile Cruise.",
+    "ar": "ميتسوبيشي إكسباندر 2026 (٧ مقاعد، مكيفة، ترخيص سياحي). جولات خاصة في الأقصر البر الشرقي والغربي مع غداء وفلوكة، وأسوان وأبو سمبل والغردقة والنايل كروز.",
+    "fr": "Mitsubishi Xpander 2026 (7 places, climatisée, Licence Tourisme). Excursions privées à Louxor Rive Est/Ouest, déjeuner & felouque, Assouan, Abou Simbel, Hurghada & croisière.",
+    "de": "Mitsubishi Xpander 2026 (7 Sitze, Klimaanlage, Licence Tourisme). Private Luxor Ost- & Westufer-Touren, Mittagessen & Feluke, Assuan, Abu Simbel, Hurghada & Nilkreuzfahrt.",
+    "es": "Mitsubishi Xpander 2026 (7 plazas, aire acondicionado, Licence Tourisme). Tours privados en Lúxor (orillas Este y Oeste), almuerzo y faluca, Asuán, Abu Simbel, Hurghada y crucero.",
+    "it": "Mitsubishi Xpander 2026 (7 posti, aria condizionata, Licence Tourisme). Tour privati a Luxor Riva Est/Ovest, pranzo e feluca, Assuan, Abu Simbel, Hurghada e crociera sul Nilo.",
+    "ru": "Mitsubishi Xpander 2026 (7 мест, кондиционер, туристическая лицензия). Частные туры по Луксору, обед и фелука, Асуан, Абу-Симбел, Хургада и круиз по Нилу.",
+    "zh": "三菱 Xpander 2026（7座空调旅游执照越野MPV）。卢克索东西岸包车深度游（含午餐与帆船），以及阿斯旺、阿布辛贝、赫尔格达及尼罗河游轮接送。",
+    "ja": "三菱 Xpander 2026（7人乗り・エアコン・観光ライセンス）。ルクソール東西岸プライベートツアー（ランチ・ファルーカ付）、アスワン、アブ・シンベル、フルガダ、ナイルクルーズ対応。",
+    "pt": "Mitsubishi Xpander 2026 (7 lugares, ar-condicionado, Licence Tourisme). Passeios privados em Luxor (margens Leste e Oeste), almoço e feluca, Assuã, Abu Simbel, Hurghada e cruzeiro."
   }
 }
-

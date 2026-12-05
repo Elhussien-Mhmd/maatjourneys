@@ -58,6 +58,15 @@ export function sanitizePhone(phone: string): string {
   return phone.replace(/[^\d]/g, '');
 }
 
+/** Normalize local Egyptian (010...) or international numbers for `tel:` links. */
+export function toTelHref(phone: string): string {
+  const digits = sanitizePhone(phone);
+  if (digits.startsWith('0') && !digits.startsWith('00')) {
+    return `tel:+20${digits.slice(1)}`;
+  }
+  return `tel:+${digits}`;
+}
+
 export function buildWhatsAppMessage(payload: WhatsAppBookingPayload): string {
   const vehicleName = VEHICLE_LABELS[payload.lang][payload.vehicle];
   return TEMPLATES[payload.lang](payload, vehicleName);

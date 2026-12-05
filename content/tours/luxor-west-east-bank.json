@@ -1,26 +1,26 @@
 {
   "slug": "luxor-west-east-bank",
   "title": {
-    "en": "Luxor Complete: Valley of the Kings, Hatshepsut & Karnak",
-    "ar": "الأقصر الشاملة: وادي الملوك، حتشبسوت والكرنك",
-    "fr": "Louxor complet : Vallée des Rois, Hatchepsout & Karnak",
-    "de": "Luxor Komplett: Tal der Könige, Hatschepsut & Karnak",
-    "es": "Lúxor completo: Valle de los Reyes, Hatshepsut y Karnak",
-    "it": "Luxor completa: Valle dei Re, Hatshepsut e Karnak",
-    "ru": "Полный Луксор: Долина Царей, Хатшепсут и Карнак",
-    "zh": "卢克索精华一日游：帝王谷、哈特谢普苏特与卡尔纳克",
-    "ja": "ルクソール満喫：王家の谷・ハトシェプスト・カルナック",
-    "pt": "Luxor Completo: Vale dos Reis, Hatshepsut e Karnak"
+    "en": "Luxor Private Full-Day Tour: West Bank, East Bank, Lunch & Felucca",
+    "ar": "جولة الأقصر الخاصة ليوم كامل: البر الغربي والشرقي والغداء والفلوكة",
+    "fr": "Tour privé à Louxor : Rive Ouest, Rive Est, Déjeuner & Felouque",
+    "de": "Private Luxor-Tagestour: Westufer, Ostufer, Mittagessen & Feluke",
+    "es": "Tour privado en Lúxor: Orilla Oeste, Orilla Este, Almuerzo y Faluca",
+    "it": "Tour privato a Luxor: Riva Ovest, Riva Est, Pranzo e Feluca",
+    "ru": "Частный тур в Луксоре: Западный и Восточный берег, обед и фелука",
+    "zh": "卢克索私人包车一日游：西岸、东岸、午餐与尼罗河帆船",
+    "ja": "ルクソール貸切1日ツアー：西岸・東岸・ランチ＆ファルーカ",
+    "pt": "Tour privado em Luxor: Margem Oeste, Margem Leste, Almoço e Feluca"
   },
   "summary": {
-    "en": "A balanced full-day private journey across both banks of ancient Thebes with a dedicated driver and optional Egyptologist guide.",
-    "ar": "رحلة خاصة متوازنة ليوم كامل عبر البر الغربي والشرقي لطيبة القديمة مع سائق خاص ومرشد اختياري.",
-    "fr": "Journée privée équilibrée sur les deux rives de Thèbes avec chauffeur dédié et égyptologue en option."
+    "en": "Private tours in Luxor with Talaat Adly Ahmed (Mitsubishi Xpander 2026) and Shabat Adly Ahmed (Mitsubishi Xpander 2020) — 7 seats, air-conditioned, Licence Tourisme. Full day covering West Bank & East Bank with lunch and felucca; Aswan, Abu Simbel, Hurghada & Nile Cruise transfers also available.",
+    "ar": "جولات خاصة في الأقصر مع طلعت عدلي أحمد (ميتسوبيشي إكسباندر 2026) وشبات عدلي أحمد (ميتسوبيشي إكسباندر 2020) — ٧ مقاعد مكيفة وترخيص سياحي. يوم كامل يشمل البر الغربي والشرقي مع الغداء وركوب الفلوكة؛ وتتوفر أيضاً رحلات أسوان وأبو سمبل والغردقة والنايل كروز.",
+    "fr": "Excursions privées à Louxor avec Talaat Adly Ahmed (Mitsubishi Xpander 2026) et Shabat Adly Ahmed (Mitsubishi Xpander 2020) — 7 places, climatisées, Licence Tourisme. Journée complète Rive Ouest & Rive Est avec déjeuner et felouque ; Assouan, Abou Simbel, Hurghada & croisière sur le Nil disponibles."
   },
   "duration": {
-    "en": "Full day (8 hours)",
-    "ar": "يوم كامل (٨ ساعات)",
-    "fr": "Journée complète (8h)"
+    "en": "Full day (8–9 hours)",
+    "ar": "يوم كامل (٨–٩ ساعات)",
+    "fr": "Journée complète (8–9h)"
   },
   "startCity": {
     "en": "Luxor",
@@ -29,18 +29,41 @@
   },
   "basePriceUsd": 75,
   "highlights": [
-    { "en": "Valley of the Kings (3 royal tombs)", "ar": "وادي الملوك (٣ مقابر ملكية)" },
-    { "en": "Mortuary Temple of Queen Hatshepsut at Deir el-Bahari", "ar": "معبد الملكة حتشبسوت بالدير البحري" },
-    { "en": "Colossi of Memnon & Great Hypostyle Hall at Karnak", "ar": "تمثالا ممنون وصالة الأعمدة الكبرى بالكرنك" }
+    {
+      "en": "West Bank: Valley of the Kings, Temple of Hatshepsut & Colossi of Memnon",
+      "ar": "البر الغربي: وادي الملوك، معبد حتشبسوت وتمثالا ممنون",
+      "fr": "Rive Ouest : Vallée des Rois, temple d'Hatchepsout & colosses de Memnon"
+    },
+    {
+      "en": "East Bank: Karnak Temple Complex & Luxor Temple",
+      "ar": "البر الشرقي: مجمع معابد الكرنك ومعبد الأقصر",
+      "fr": "Rive Est : complexe de Karnak & temple de Louxor"
+    },
+    {
+      "en": "Full day + lunch + traditional Nile felucca sail (also Aswan, Abu Simbel, Hurghada & Nile Cruise)",
+      "ar": "يوم كامل + غداء + جولة فلوكة نيلية (مع رحلات أسوان وأبو سمبل والغردقة والنايل كروز)",
+      "fr": "Journée complète + déjeuner + balade en felouque (aussi Assouan, Abou Simbel, Hurghada & croisière)"
+    }
   ],
   "includes": [
-    { "en": "Private air-conditioned vehicle & local driver", "ar": "سيارة خاصة مكيفة وسائق محلي" },
-    { "en": "Hotel or Nile cruise pickup & drop-off", "ar": "استقبال وتوصيل من الفندق أو الباخرة النيلية" },
-    { "en": "Cold bottled water & flexible pace", "ar": "مياه باردة ومرونة كاملة في التوقيت" }
+    {
+      "en": "Mitsubishi Xpander 2026 / 2020 (7 seats, air-conditioned, Licence Tourisme)",
+      "ar": "سيارة ميتسوبيشي إكسباندر 2026 / 2020 (٧ مقاعد، مكيفة، ترخيص سياحي)",
+      "fr": "Mitsubishi Xpander 2026 / 2020 (7 places, climatisée, Licence Tourisme)"
+    },
+    {
+      "en": "Private licensed drivers: Talaat Adly Ahmed & Shabat Adly Ahmed",
+      "ar": "سائقان مرخصان: طلعت عدلي أحمد وشبات عدلي أحمد",
+      "fr": "Chauffeurs agréés : Talaat Adly Ahmed & Shabat Adly Ahmed"
+    },
+    {
+      "en": "Full-day itinerary with lunch, felucca ride, and hotel or Nile Cruise pickup",
+      "ar": "برنامج يوم كامل شامل الغداء والفلوكة والاستقبال من الفندق أو الباخرة النيلية",
+      "fr": "Programme journée complète avec déjeuner, felouque et prise en charge hôtel ou croisière"
+    }
   ],
-  "providerId": "thebes-wheel-luxor",
+  "providerId": "nile-horizon-cairo",
   "lat": 25.7402,
   "lng": 32.6014,
   "image": "/images/tours/luxor-west-east-bank.jpg"
 }
-
