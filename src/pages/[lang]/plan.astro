@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
+import Map, { type MapPinItem } from '../../components/Map.astro';
 import {
   BASE_URL,
   LOCALES,
@@ -67,6 +68,25 @@ const catalog: CatalogItem[] = [
   })),
 ];
 
+const mapMarkers: MapPinItem[] = [
+  ...sitesEntries.map(({ data }) => ({
+    label: getLocalizedText(data.name, lang),
+    sublabel: getLocalizedText(data.governorate, lang),
+    lat: data.lat,
+    lng: data.lng,
+    type: 'site' as const,
+    slug: data.slug,
+  })),
+  ...toursEntries.map(({ data }) => ({
+    label: getLocalizedText(data.title, lang),
+    sublabel: `${getLocalizedText(data.startCity, lang)} · $${data.basePriceUsd}`,
+    lat: data.lat,
+    lng: data.lng,
+    type: 'tour' as const,
+    slug: data.slug,
+  })),
+];
+
 const dayWordMap: Record<Locale, string> = {
   en: 'Day',
   ar: 'اليوم',
@@ -120,6 +140,9 @@ const uiLabels = {
     lang === 'ar'
       ? 'حمّل مساراً مصرياً متكاملاً ثم عدّله كما تشاء.'
       : 'Load an instant multi-day Egyptian circuit and customize every stop.',
+  listTab: lang === 'ar' ? 'القائمة' : 'List',
+  mapTab: lang === 'ar' ? 'خريطة مصر' : 'Egypt Map',
+  addMapPin: lang === 'ar' ? 'إضافة هذا الموقع إلى' : 'Add to',
   vehicleLabels: {
     sedan: t.booking.sedan,
     minivan: t.booking.minivan,
@@ -385,38 +408,80 @@ const starterPrograms = [
             </span>
           </div>
 
-          <div id="catalog-filters" class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter catalog">
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <div id="catalog-filters" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter catalog">
+              <button
+                type="button"
+                data-filter="all"
+                aria-pressed="true"
+                class="catalog-filter-btn min-h-10 rounded-full bg-[var(--color-primary)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-on-primary)] transition"
+              >
+                {uiLabels.allLabel}
+              </button>
+              <button
+                type="button"
+                data-filter="site"
+                aria-pressed="false"
+                class="catalog-filter-btn min-h-10 rounded-full border border-[var(--color-border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink)] transition hover:bg-[var(--color-sand)]"
+              >
+                {t.nav.sites}
+              </button>
+              <button
+                type="button"
+                data-filter="route"
+                aria-pressed="false"
+                class="catalog-filter-btn min-h-10 rounded-full border border-[var(--color-border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink)] transition hover:bg-[var(--color-sand)]"
+              >
+                {t.nav.routes}
+              </button>
+              <button
+                type="button"
+                data-filter="tour"
+                aria-pressed="false"
+                class="catalog-filter-btn min-h-10 rounded-full border border-[var(--color-border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink)] transition hover:bg-[var(--color-sand)]"
+              >
+                {t.nav.tours}
+              </button>
+            </div>
+
+            <div class="inline-flex rounded-full border border-[var(--color-border)] bg-[var(--color-canvas)]/70 p-0.5" role="group" aria-label="Catalog view">
+              <button
+                type="button"
+                id="view-list-btn"
+                aria-pressed="true"
+                class="min-h-9 rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-semibold text-[var(--color-on-primary)] transition"
+              >
+                {uiLabels.listTab}
+              </button>
+              <button
+                type="button"
+                id="view-map-btn"
+                aria-pressed="false"
+                class="inline-flex min-h-9 items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold text-[var(--color-ink)] transition hover:text-[var(--color-primary)]"
+              >
+                <Icon name="map-pin" size={13} class="shrink-0" />
+                <span>{uiLabels.mapTab}</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="catalog-map-panel" class="mt-4 hidden space-y-3">
+            <Map
+              id="plan-egypt-map"
+              lat={26.8206}
+              lng={30.8025}
+              label="Egypt"
+              zoom={6}
+              markers={mapMarkers}
+              heightClass="h-64 sm:h-72"
+            />
             <button
+              id="map-add-day-btn"
               type="button"
-              data-filter="all"
-              aria-pressed="true"
-              class="catalog-filter-btn min-h-10 rounded-full bg-[var(--color-primary)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-on-primary)] transition"
+              class="hidden min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent)] px-4 py-2.5 text-xs font-bold text-[#14191d] transition hover:bg-[var(--color-accent-soft)] active:scale-[0.99]"
             >
-              {uiLabels.allLabel}
-            </button>
-            <button
-              type="button"
-              data-filter="site"
-              aria-pressed="false"
-              class="catalog-filter-btn min-h-10 rounded-full border border-[var(--color-border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink)] transition hover:bg-[var(--color-sand)]"
-            >
-              {t.nav.sites}
-            </button>
-            <button
-              type="button"
-              data-filter="route"
-              aria-pressed="false"
-              class="catalog-filter-btn min-h-10 rounded-full border border-[var(--color-border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink)] transition hover:bg-[var(--color-sand)]"
-            >
-              {t.nav.routes}
-            </button>
-            <button
-              type="button"
-              data-filter="tour"
-              aria-pressed="false"
-              class="catalog-filter-btn min-h-10 rounded-full border border-[var(--color-border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink)] transition hover:bg-[var(--color-sand)]"
-            >
-              {t.nav.tours}
+              <Icon name="plus" size={14} class="shrink-0" />
+              <span id="map-add-day-label"></span>
             </button>
           </div>
 
@@ -534,6 +599,12 @@ const starterPrograms = [
     const addDayBtn = document.getElementById('add-day-btn');
     const activeDayPill = document.getElementById('active-day-pill');
     const catalogList = document.getElementById('catalog-list');
+    const catalogFiltersEl = document.getElementById('catalog-filters');
+    const catalogMapPanel = document.getElementById('catalog-map-panel');
+    const viewListBtn = document.getElementById('view-list-btn');
+    const viewMapBtn = document.getElementById('view-map-btn');
+    const mapAddDayBtn = document.getElementById('map-add-day-btn');
+    const mapAddDayLabel = document.getElementById('map-add-day-label');
     const waLink = document.getElementById('wa-plan-link') as HTMLAnchorElement | null;
     const dateInput = document.getElementById('program-date') as HTMLInputElement | null;
     const paxSelect = document.getElementById('program-pax') as HTMLSelectElement | null;
@@ -652,6 +723,7 @@ const starterPrograms = [
       meta.vehicle = (vehicleSelect?.value as ProgramMeta['vehicle']) || 'sedan';
       saveMeta(meta);
       updateWhatsAppLink();
+      syncMapAddButton();
     }
 
     function updateWhatsAppLink() {
@@ -671,6 +743,20 @@ const starterPrograms = [
       }
       const driverWa = driverSelect?.value || defaultWa;
       waLink.href = `https://wa.me/${driverWa}?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
+    let selectedMapPlace: { label: string; lat: number; lng: number; type?: string; slug?: string } | null = null;
+
+    function syncMapAddButton() {
+      if (!mapAddDayBtn || !mapAddDayLabel) return;
+      if (!selectedMapPlace) {
+        mapAddDayBtn.classList.add('hidden');
+        mapAddDayBtn.classList.remove('inline-flex');
+        return;
+      }
+      mapAddDayBtn.classList.remove('hidden');
+      mapAddDayBtn.classList.add('inline-flex');
+      mapAddDayLabel.textContent = `${ui.addMapPin || 'Add to'} ${dayTitle(meta.activeDay)}: ${selectedMapPlace.label}`;
     }
 
     function render() {
@@ -893,6 +979,7 @@ const starterPrograms = [
       }
 
       updateWhatsAppLink();
+      syncMapAddButton();
     }
 
     // Event bindings
@@ -955,6 +1042,68 @@ const starterPrograms = [
     catalogList?.addEventListener('scroll', syncCatalogFade, { passive: true });
     window.addEventListener('resize', syncCatalogFade, { passive: true });
     syncCatalogFade();
+
+    // Map <-> Program Builder integration
+    document.addEventListener('maat:map-select', (ev: Event) => {
+      const custom = ev as CustomEvent<{
+        mapId: string;
+        label: string;
+        lat: number;
+        lng: number;
+        type?: string;
+        slug?: string;
+      }>;
+      if (custom.detail?.mapId !== 'plan-egypt-map') return;
+      selectedMapPlace = custom.detail;
+      syncMapAddButton();
+    });
+
+    mapAddDayBtn?.addEventListener('click', () => {
+      if (!selectedMapPlace) return;
+      const itemType: PlanItem['type'] =
+        selectedMapPlace.type === 'site' || selectedMapPlace.type === 'route' || selectedMapPlace.type === 'tour'
+          ? selectedMapPlace.type
+          : 'custom';
+      items.push({
+        type: itemType,
+        slug: itemType === 'custom' ? '' : (selectedMapPlace.slug || ''),
+        label:
+          itemType === 'custom'
+            ? `${selectedMapPlace.label} (${selectedMapPlace.lat.toFixed(4)}, ${selectedMapPlace.lng.toFixed(4)})`
+            : selectedMapPlace.label,
+        day: meta.activeDay,
+      });
+      saveItems(items);
+      render();
+    });
+
+    function setCatalogView(view: 'list' | 'map') {
+      const showMap = view === 'map';
+      catalogList?.classList.toggle('hidden', showMap);
+      catalogFiltersEl?.classList.toggle('hidden', showMap);
+      catalogMapPanel?.classList.toggle('hidden', !showMap);
+
+      viewListBtn?.setAttribute('aria-pressed', showMap ? 'false' : 'true');
+      viewMapBtn?.setAttribute('aria-pressed', showMap ? 'true' : 'false');
+
+      if (viewListBtn) {
+        viewListBtn.className = !showMap
+          ? 'min-h-9 rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-semibold text-[var(--color-on-primary)] transition'
+          : 'min-h-9 rounded-full px-3 py-1 text-xs font-semibold text-[var(--color-ink)] transition hover:text-[var(--color-primary)]';
+      }
+      if (viewMapBtn) {
+        viewMapBtn.className = showMap
+          ? 'inline-flex min-h-9 items-center gap-1 rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-semibold text-[var(--color-on-primary)] transition'
+          : 'inline-flex min-h-9 items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold text-[var(--color-ink)] transition hover:text-[var(--color-primary)]';
+      }
+
+      if (showMap) {
+        window.dispatchEvent(new Event('resize'));
+      }
+    }
+
+    viewListBtn?.addEventListener('click', () => setCatalogView('list'));
+    viewMapBtn?.addEventListener('click', () => setCatalogView('map'));
 
     copyBtn?.addEventListener('click', async () => {
       const url = new URL(window.location.href);

@@ -1,4 +1,15 @@
 ---
+import Icon from './Icon.astro';
+
+export interface MapPinItem {
+  label: string;
+  sublabel?: string;
+  lat: number;
+  lng: number;
+  type?: 'site' | 'route' | 'tour';
+  slug?: string;
+}
+
 interface Props {
   id?: string;
   lat: number;
@@ -8,6 +19,9 @@ interface Props {
   toLng?: number;
   toLabel?: string;
   zoom?: number;
+  markers?: MapPinItem[];
+  interactive?: boolean;
+  heightClass?: string;
 }
 
 const {
@@ -19,23 +33,130 @@ const {
   toLng,
   toLabel,
   zoom = 12,
+  markers = [],
+  interactive = true,
+  heightClass = 'h-60 sm:h-80',
 } = Astro.props;
+
+const lang = (Astro.params?.lang as string) || 'en';
+const isAr = lang === 'ar';
+const ui = {
+  searchPlaceholder: isAr
+    ? 'ابحث عن فندق أو مطار أو معلم في مصر...'
+    : 'Search hotel, airport, or temple in Egypt...',
+  searchLabel: isAr ? 'بحث في الخريطة' : 'Search map',
+  hint: isAr
+    ? 'اضغط على الخريطة لاختيار نقطة الالتقاء أو ابحث أعلاه'
+    : 'Tap anywhere on the map to pin a location, or search above',
+  myLocation: isAr ? 'موقعي' : 'My location',
+  resetView: isAr ? 'إعادة ضبط' : 'Reset',
+  usePickup: isAr ? 'اعتماد كنقطة استقبال في الحجز' : 'Set as Pickup in Booking',
+  pickupSet: isAr ? 'تمت الإضافة إلى نموذج الحجز' : 'Added to booking notes',
+  openMaps: isAr ? 'خرائط جوجل' : 'Google Maps',
+  away: isAr ? 'كم' : 'km',
+  noResults: isAr ? 'لم يتم العثور على نتائج في مصر' : 'No matching places found in Egypt',
+};
 ---
 
-<div class="relative isolate z-0 min-w-0 max-w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-sand)]/70 p-1 shadow-xs ring-1 ring-[var(--color-accent)]/15">
-  <div
-    id={id}
-    class="maat-map z-0 h-56 w-full rounded-[calc(1rem-0.25rem)] bg-[var(--color-canvas)] sm:h-80"
-    data-lat={lat}
-    data-lng={lng}
-    data-label={label}
-    data-to-lat={toLat}
-    data-to-lng={toLng}
-    data-to-label={toLabel}
-    data-zoom={zoom}
-    role="region"
-    aria-label={label}
-  ></div>
+<div
+  class="maat-map-widget relative isolate z-0 min-w-0 max-w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-2.5 shadow-xs"
+  data-map-id={id}
+  data-ui={JSON.stringify(ui)}
+>
+  {
+    interactive && (
+      <div class="relative z-20 mb-2.5 flex flex-wrap items-center gap-2">
+        <div class="relative min-w-0 flex-1">
+          <input
+            type="search"
+            id={`${id}-search`}
+            name={`${id}-search`}
+            aria-label={ui.searchLabel}
+            placeholder={ui.searchPlaceholder}
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            class="maat-map-search maat-input min-h-11 py-2 ps-3 pe-9 text-sm"
+          />
+          <span class="pointer-events-none absolute inset-y-0 end-3 flex items-center text-[var(--color-ink-muted)]">
+            <Icon name="map-pin" size={15} />
+          </span>
+
+          <ul
+            class="maat-map-results absolute inset-x-0 top-full z-30 mt-1 hidden max-h-56 overflow-y-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-1 shadow-lg"
+            role="listbox"
+            aria-label={ui.searchLabel}
+          ></ul>
+        </div>
+
+        <button
+          type="button"
+          class="maat-map-locate inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)]/70 px-3 py-2 text-xs font-semibold text-[var(--color-primary)] transition hover:border-[var(--color-accent)] hover:bg-[var(--color-sand)] active:scale-95"
+          title={ui.myLocation}
+        >
+          <Icon name="compass" size={14} class="shrink-0 text-[var(--color-accent)]" />
+          <span class="hidden sm:inline">{ui.myLocation}</span>
+        </button>
+
+        <button
+          type="button"
+          class="maat-map-reset inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)]/70 px-3 py-2 text-xs font-semibold text-[var(--color-ink-muted)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-primary)] active:scale-95"
+        >
+          <span>{ui.resetView}</span>
+        </button>
+      </div>
+    )
+  }
+
+  <div class="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-sand)]/70">
+    <div
+      id={id}
+      class:list={['maat-map z-0 w-full bg-[var(--color-canvas)]', heightClass]}
+      data-lat={lat}
+      data-lng={lng}
+      data-label={label}
+      data-to-lat={toLat}
+      data-to-lng={toLng}
+      data-to-label={toLabel}
+      data-zoom={zoom}
+      data-interactive={interactive ? 'true' : 'false'}
+      data-markers={JSON.stringify(markers)}
+      role="region"
+      aria-label={label}
+    ></div>
+  </div>
+
+  {
+    interactive && (
+      <div class="maat-map-footer mt-2.5 flex flex-wrap items-center justify-between gap-2 px-0.5 text-xs">
+        <p class="maat-map-hint text-[var(--color-ink-muted)]">{ui.hint}</p>
+
+        <div class="maat-map-selected hidden w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-accent)]/45 bg-[var(--color-canvas)]/75 px-3 py-2">
+          <div class="min-w-0 flex-1">
+            <p class="maat-map-sel-label truncate font-semibold text-[var(--color-primary)]"></p>
+            <p class="maat-map-sel-meta mt-0.5 text-[11px] text-[var(--color-ink-muted)] tabular-nums" dir="ltr"></p>
+          </div>
+          <div class="flex shrink-0 flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              class="maat-map-pickup hidden min-h-9 items-center gap-1.5 rounded-lg bg-[var(--color-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--color-on-primary)] transition hover:opacity-90 active:scale-95"
+            >
+              <Icon name="check" size={13} class="pickup-check hidden shrink-0" />
+              <span class="pickup-text">{ui.usePickup}</span>
+            </button>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="maat-map-ext inline-flex min-h-9 items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--color-primary)] hover:border-[var(--color-accent)]"
+            >
+              <span>{ui.openMaps} ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    )
+  }
 </div>
 
 <style>
@@ -50,67 +171,373 @@ const {
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
+  import {
+    haversineKm,
+    reverseGeocodeEgypt,
+    searchEgyptPlaces,
+    type EgyptPlace,
+  } from '../lib/egypt-places';
 
-  document.querySelectorAll<HTMLElement>('.maat-map').forEach((el) => {
-    if (el.dataset.initialized === 'true') return;
+  document.querySelectorAll<HTMLElement>('.maat-map-widget').forEach((widget) => {
+    const el = widget.querySelector<HTMLElement>('.maat-map');
+    if (!el || el.dataset.initialized === 'true') return;
     el.dataset.initialized = 'true';
 
+    const ui = JSON.parse(widget.dataset.ui || '{}');
+    const lang = document.documentElement.lang || 'en';
     const lat = Number(el.dataset.lat);
     const lng = Number(el.dataset.lng);
     const label = el.dataset.label || 'Egypt';
     const zoom = Number(el.dataset.zoom || 12);
+    const interactive = el.dataset.interactive !== 'false';
     const hasTo = el.dataset.toLat !== undefined && el.dataset.toLng !== undefined;
+    const customMarkers = JSON.parse(el.dataset.markers || '[]') as Array<{
+      label: string;
+      sublabel?: string;
+      lat: number;
+      lng: number;
+      type?: 'site' | 'route' | 'tour';
+      slug?: string;
+    }>;
 
     const map = L.map(el, { scrollWheelZoom: false }).setView([lat, lng], zoom);
+
+    // Ensure Leaflet re-measures tiles cleanly if container becomes visible or resizes
+    if ('ResizeObserver' in window) {
+      let lastBoundsApplied = false;
+      const ro = new ResizeObserver(() => {
+        if (el.clientWidth > 0 && el.clientHeight > 0) {
+          map.invalidateSize();
+          if (!lastBoundsApplied && routeBounds) {
+            map.fitBounds(routeBounds);
+            lastBoundsApplied = true;
+          }
+        }
+      });
+      ro.observe(el);
+    }
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
       attribution: '&copy; OpenStreetMap contributors',
     }).addTo(map);
 
-    const startMarker = L.circleMarker([lat, lng], {
-      radius: 9,
-      color: '#173753',
-      weight: 3,
-      fillColor: '#B8862D',
-      fillOpacity: 0.95,
-    })
-      .addTo(map)
-      .bindPopup(label);
+    let routeBounds: L.LatLngBounds | null = null;
+    const extraLocalPlaces: EgyptPlace[] = [];
 
-    if (hasTo) {
-      const toLat = Number(el.dataset.toLat);
-      const toLng = Number(el.dataset.toLng);
-      const toLabel = el.dataset.toLabel || 'Destination';
+    if (customMarkers.length > 0) {
+      const group = L.featureGroup();
+      customMarkers.forEach((m) => {
+        extraLocalPlaces.push({
+          name: m.label,
+          sublabel: m.sublabel || '',
+          lat: m.lat,
+          lng: m.lng,
+          type: m.type,
+          slug: m.slug,
+        });
+        const color =
+          m.type === 'site' ? '#B8862D' : m.type === 'tour' ? '#A84A2E' : '#173753';
+        const marker = L.circleMarker([m.lat, m.lng], {
+          radius: 8,
+          color: '#173753',
+          weight: 2.5,
+          fillColor: color,
+          fillOpacity: 0.92,
+        })
+          .addTo(group)
+          .bindPopup(m.sublabel ? `<strong>${m.label}</strong><br/><small>${m.sublabel}</small>` : m.label);
 
-      const endMarker = L.circleMarker([toLat, toLng], {
+        marker.on('click', () => {
+          selectPoint(m.label, m.lat, m.lng, m.type, m.slug, false);
+        });
+      });
+      group.addTo(map);
+      routeBounds = group.getBounds().pad(0.18);
+      map.fitBounds(routeBounds);
+    } else {
+      const startMarker = L.circleMarker([lat, lng], {
         radius: 9,
         color: '#173753',
         weight: 3,
-        fillColor: '#A84A2E',
+        fillColor: '#B8862D',
         fillOpacity: 0.95,
       })
         .addTo(map)
-        .bindPopup(toLabel);
+        .bindPopup(label);
 
-      const line = L.polyline(
-        [
-          [lat, lng],
-          [toLat, toLng],
-        ],
-        {
+      startMarker.on('click', () => selectPoint(label, lat, lng, undefined, undefined, false));
+
+      if (hasTo) {
+        const toLat = Number(el.dataset.toLat);
+        const toLng = Number(el.dataset.toLng);
+        const toLabel = el.dataset.toLabel || 'Destination';
+
+        const endMarker = L.circleMarker([toLat, toLng], {
+          radius: 9,
           color: '#173753',
           weight: 3,
-          dashArray: '8 8',
-        },
-      ).addTo(map);
+          fillColor: '#A84A2E',
+          fillOpacity: 0.95,
+        })
+          .addTo(map)
+          .bindPopup(toLabel);
 
-      map.fitBounds(line.getBounds().pad(0.25));
-      void startMarker;
-      void endMarker;
-    } else {
-      void startMarker;
+        endMarker.on('click', () => selectPoint(toLabel, toLat, toLng, undefined, undefined, false));
+
+        const line = L.polyline(
+          [
+            [lat, lng],
+            [toLat, toLng],
+          ],
+          {
+            color: '#173753',
+            weight: 3,
+            dashArray: '8 8',
+          },
+        ).addTo(map);
+
+        routeBounds = line.getBounds().pad(0.25);
+        map.fitBounds(routeBounds);
+      }
     }
+
+    if (!interactive) return;
+
+    const searchInput = widget.querySelector<HTMLInputElement>('.maat-map-search');
+    const resultsList = widget.querySelector<HTMLUListElement>('.maat-map-results');
+    const locateBtn = widget.querySelector<HTMLButtonElement>('.maat-map-locate');
+    const resetBtn = widget.querySelector<HTMLButtonElement>('.maat-map-reset');
+    const hintEl = widget.querySelector<HTMLElement>('.maat-map-hint');
+    const selectedBox = widget.querySelector<HTMLElement>('.maat-map-selected');
+    const selLabelEl = widget.querySelector<HTMLElement>('.maat-map-sel-label');
+    const selMetaEl = widget.querySelector<HTMLElement>('.maat-map-sel-meta');
+    const pickupBtn = widget.querySelector<HTMLButtonElement>('.maat-map-pickup');
+    const pickupText = widget.querySelector<HTMLElement>('.pickup-text');
+    const pickupCheck = widget.querySelector<HTMLElement>('.pickup-check');
+    const extLink = widget.querySelector<HTMLAnchorElement>('.maat-map-ext');
+
+    let userPin: L.CircleMarker | null = null;
+    let currentSelection: {
+      label: string;
+      lat: number;
+      lng: number;
+      type?: string;
+      slug?: string;
+    } | null = null;
+
+    function selectPoint(
+      name: string,
+      pLat: number,
+      pLng: number,
+      type?: string,
+      slug?: string,
+      dropPin = true,
+    ) {
+      if (dropPin) {
+        if (!userPin) {
+          userPin = L.circleMarker([pLat, pLng], {
+            radius: 10,
+            color: '#fff',
+            weight: 3,
+            fillColor: '#15803d',
+            fillOpacity: 1,
+          }).addTo(map);
+        } else {
+          userPin.setLatLng([pLat, pLng]);
+        }
+        userPin.bindPopup(name).openPopup();
+      }
+
+      currentSelection = { label: name, lat: pLat, lng: pLng, type, slug };
+
+      const dist = haversineKm(lat, lng, pLat, pLng);
+      const distText =
+        dist >= 0.2 ? ` · ~${dist.toFixed(1)} ${ui.away || 'km'}` : '';
+
+      if (hintEl) hintEl.classList.add('hidden');
+      if (selectedBox) {
+        selectedBox.classList.remove('hidden');
+        selectedBox.classList.add('flex');
+      }
+      if (selLabelEl) selLabelEl.textContent = name;
+      if (selMetaEl) {
+        selMetaEl.textContent = `${pLat.toFixed(4)}, ${pLng.toFixed(4)}${distText}`;
+      }
+      if (extLink) {
+        extLink.href = `https://www.google.com/maps/search/?api=1&query=${pLat},${pLng}`;
+      }
+
+      const bookingNotes = document.querySelector<HTMLTextAreaElement>('.booking-form textarea[name="notes"]');
+      if (pickupBtn) {
+        if (bookingNotes) {
+          pickupBtn.classList.remove('hidden');
+          pickupBtn.classList.add('inline-flex');
+          if (pickupText) pickupText.textContent = ui.usePickup || 'Set as Pickup in Booking';
+          pickupCheck?.classList.add('hidden');
+        } else {
+          pickupBtn.classList.add('hidden');
+        }
+      }
+
+      widget.dispatchEvent(
+        new CustomEvent('maat:map-select', {
+          bubbles: true,
+          detail: {
+            mapId: el?.id || '',
+            label: name,
+            lat: pLat,
+            lng: pLng,
+            type,
+            slug,
+          },
+        }),
+      );
+    }
+
+    // Click anywhere on map to pick a location & reverse-geocode it
+    map.on('click', async (ev: L.LeafletMouseEvent) => {
+      const { lat: cLat, lng: cLng } = ev.latlng;
+      const coordLabel = `${cLat.toFixed(4)}, ${cLng.toFixed(4)}`;
+      selectPoint(coordLabel, cLat, cLng, 'custom', '', true);
+      const resolved = await reverseGeocodeEgypt(cLat, cLng, lang);
+      if (
+        currentSelection &&
+        Math.abs(currentSelection.lat - cLat) < 0.0001 &&
+        Math.abs(currentSelection.lng - cLng) < 0.0001
+      ) {
+        selectPoint(resolved, cLat, cLng, 'custom', '', true);
+      }
+    });
+
+    // Debounced Egypt place search
+    let searchTimer: ReturnType<typeof setTimeout> | undefined;
+
+    function closeResults() {
+      resultsList?.classList.add('hidden');
+    }
+
+    async function runSearch(q: string) {
+      if (!resultsList) return;
+      if (!q.trim()) {
+        closeResults();
+        return;
+      }
+      const matches = await searchEgyptPlaces(q, lang, extraLocalPlaces);
+      resultsList.innerHTML = '';
+      if (matches.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'px-3 py-2 text-xs text-[var(--color-ink-muted)]';
+        li.textContent = ui.noResults || 'No matching places found in Egypt';
+        resultsList.append(li);
+      } else {
+        matches.forEach((place) => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'flex w-full flex-col items-start rounded-lg px-3 py-2 text-start text-xs transition hover:bg-[var(--color-sand)]';
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'font-semibold text-[var(--color-primary)]';
+          titleSpan.textContent = place.name;
+          const subSpan = document.createElement('span');
+          subSpan.className = 'text-[11px] text-[var(--color-ink-muted)]';
+          subSpan.textContent = place.sublabel;
+          btn.append(titleSpan, subSpan);
+          btn.addEventListener('click', () => {
+            closeResults();
+            if (searchInput) searchInput.value = place.name;
+            map.setView([place.lat, place.lng], Math.max(zoom, 13), { animate: true });
+            selectPoint(place.name, place.lat, place.lng, place.type, place.slug, true);
+          });
+          li.append(btn);
+          resultsList.append(li);
+        });
+      }
+      resultsList.classList.remove('hidden');
+    }
+
+    searchInput?.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        void runSearch(searchInput.value);
+      }, 280);
+    });
+
+    searchInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        clearTimeout(searchTimer);
+        void runSearch(searchInput.value);
+      } else if (e.key === 'Escape') {
+        closeResults();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target instanceof Node && !widget.contains(e.target)) {
+        closeResults();
+      }
+    });
+
+    // Geolocation button
+    locateBtn?.addEventListener('click', () => {
+      if (!navigator.geolocation) return;
+      locateBtn.disabled = true;
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          locateBtn.disabled = false;
+          const uLat = pos.coords.latitude;
+          const uLng = pos.coords.longitude;
+          map.setView([uLat, uLng], 14, { animate: true });
+          const resolved = await reverseGeocodeEgypt(uLat, uLng, lang);
+          selectPoint(resolved, uLat, uLng, 'custom', '', true);
+        },
+        () => {
+          locateBtn.disabled = false;
+        },
+        { enableHighAccuracy: true, timeout: 7000 },
+      );
+    });
+
+    // Reset view button
+    resetBtn?.addEventListener('click', () => {
+      if (userPin) {
+        map.removeLayer(userPin);
+        userPin = null;
+      }
+      currentSelection = null;
+      if (searchInput) searchInput.value = '';
+      closeResults();
+      if (selectedBox) {
+        selectedBox.classList.add('hidden');
+        selectedBox.classList.remove('flex');
+      }
+      if (hintEl) hintEl.classList.remove('hidden');
+      if (routeBounds) {
+        map.fitBounds(routeBounds, { animate: true });
+      } else {
+        map.setView([lat, lng], zoom, { animate: true });
+      }
+    });
+
+    // Wire selected map pin directly into BookingForm notes
+    pickupBtn?.addEventListener('click', () => {
+      if (!currentSelection) return;
+      const bookingForm = document.querySelector<HTMLFormElement>('.booking-form');
+      const notesEl = bookingForm?.querySelector<HTMLTextAreaElement>('textarea[name="notes"]');
+      if (!notesEl) return;
+      const noteLine = `Pickup: ${currentSelection.label} (https://maps.google.com/?q=${currentSelection.lat.toFixed(5)},${currentSelection.lng.toFixed(5)})`;
+      const existing = notesEl.value
+        .split('\n')
+        .filter((line) => !line.startsWith('Pickup: '))
+        .join('\n')
+        .trim();
+      notesEl.value = existing ? `${noteLine}\n${existing}` : noteLine;
+      notesEl.dispatchEvent(new Event('input', { bubbles: true }));
+      notesEl.focus();
+      if (pickupText) pickupText.textContent = ui.pickupSet || 'Added to booking notes';
+      pickupCheck?.classList.remove('hidden');
+    });
   });
 </script>
-
