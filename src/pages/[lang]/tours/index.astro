@@ -43,9 +43,6 @@ const tours = await getCollection('tours');
                 decoding="async"
                 class="card-photo h-full w-full object-cover"
               />
-              <span class="absolute top-3 start-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-black/65 px-3 py-1 text-xs font-semibold text-[var(--color-accent-soft)] backdrop-blur-xs">
-                {getLocalizedText(tour.startCity, lang)} · {getLocalizedText(tour.duration, lang)}
-              </span>
               <span class="absolute bottom-3 end-3 rounded-full bg-[var(--color-surface)]/95 px-3 py-1 text-xs font-bold text-[var(--color-terracotta)] shadow-xs">
                 {t.home.fromPrice} <span dir="ltr">${tour.basePriceUsd}</span>
               </span>

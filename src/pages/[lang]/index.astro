@@ -42,12 +42,7 @@ const tours = await getCollection('tours');
 
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-24 lg:py-32">
       <div class="max-w-3xl min-w-0">
-        <p class="reveal cartouche-badge max-w-full text-[var(--color-accent-soft)]">
-          <span aria-hidden="true">𓆄</span>
-          <span class="truncate">{t.hero.eyebrow}</span>
-        </p>
-
-        <h1 class="reveal reveal-delay-1 mt-4 font-display text-3xl font-bold leading-[1.12] text-white sm:mt-6 sm:text-5xl lg:text-6xl">
+        <h1 class="reveal font-display text-3xl font-bold leading-[1.12] text-white sm:text-5xl lg:text-6xl">
           {t.hero.title}
         </h1>
 
@@ -87,7 +82,7 @@ const tours = await getCollection('tours');
 
   <!-- Trust & Value Strip -->
   <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)]/90">
-    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-3 gap-y-2.5 px-4 py-3.5 text-xs font-medium leading-tight text-[var(--color-ink-muted)] sm:gap-4 sm:px-6 sm:py-5 lg:grid-cols-4">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-2.5 px-4 py-3.5 text-xs font-medium leading-tight text-[var(--color-ink-muted)] sm:grid-cols-3 sm:gap-4 sm:px-6 sm:py-5">
       <div class="flex min-w-0 items-center gap-2 sm:gap-2.5">
         <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-sand)] text-xs text-[var(--color-primary)] sm:h-8 sm:w-8 sm:text-sm" aria-hidden="true">🌐</span>
         <span class="min-w-0 break-words">{t.nav.language} <span dir="ltr">({LOCALES.length})</span></span>
@@ -99,10 +94,6 @@ const tours = await getCollection('tours');
       <div class="flex min-w-0 items-center gap-2 sm:gap-2.5">
         <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-sand)] text-xs text-[var(--color-accent)] sm:h-8 sm:w-8 sm:text-sm" aria-hidden="true">✓</span>
         <span class="min-w-0 break-words">{t.booking.verifiedProvider}</span>
-      </div>
-      <div class="flex min-w-0 items-center gap-2 sm:gap-2.5">
-        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-sand)] text-xs text-[var(--color-primary)] sm:h-8 sm:w-8 sm:text-sm" aria-hidden="true">✈</span>
-        <span class="min-w-0 break-words">{t.footer.offlineReady}</span>
       </div>
     </div>
   </section>
@@ -140,9 +131,6 @@ const tours = await getCollection('tours');
                 decoding="async"
                 class="card-photo h-full w-full object-cover"
               />
-              <span class="absolute top-3 start-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-black/65 px-3 py-1 text-xs font-semibold text-[var(--color-accent-soft)] backdrop-blur-xs">
-                {getLocalizedText(tour.startCity, lang)} · {getLocalizedText(tour.duration, lang)}
-              </span>
               <span class="absolute bottom-3 end-3 rounded-full bg-[var(--color-surface)]/95 px-3 py-1 text-xs font-bold text-[var(--color-terracotta)] shadow-xs">
                 {t.home.fromPrice} <span dir="ltr">${tour.basePriceUsd}</span>
               </span>
