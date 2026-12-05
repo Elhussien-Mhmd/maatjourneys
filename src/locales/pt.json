@@ -2,7 +2,7 @@
   "brand": {
     "name": "Maat Journeys",
     "tagline": "Rotas honestas, templos eternos.",
-    "description": "Guia open source para viajar pelo Egito: traslados privados entre províncias, templos antigos e reserva direta pelo WhatsApp."
+    "description": "Guia para viajar pelo Egito: traslados privados entre províncias, templos antigos e reserva direta pelo WhatsApp."
   },
   "nav": {
     "home": "Início",
@@ -101,8 +101,8 @@
     "embassyDesc": "A maioria das embaixadas fica em Zamalek e Garden City, no Cairo. Guarde uma foto do passaporte offline."
   },
   "contact": {
-    "title": "Contato e contribuições open source",
-    "subtitle": "Fale conosco por e-mail ou contribua com rotas, templos e traduções no GitHub.",
+    "title": "Fale com nossos motoristas e equipe",
+    "subtitle": "Fale diretamente com nossos motoristas egípcios verificados pelo WhatsApp ou telefone, ou envie os detalhes da sua viagem por e-mail.",
     "emailLabel": "E-mail",
     "messageLabel": "Mensagem",
     "sendEmail": "Enviar solicitação",

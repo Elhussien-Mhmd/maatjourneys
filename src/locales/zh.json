@@ -2,7 +2,7 @@
   "brand": {
     "name": "Maat Journeys",
     "tagline": "透明路线，永恒神庙。",
-    "description": "开源埃及旅行指南：跨省私家包车、古埃及神庙攻略，以及与认证本地司机直接 WhatsApp 预订。"
+    "description": "埃及旅行指南：跨省私家包车、古埃及神庙攻略，以及与认证本地司机直接 WhatsApp 预订。"
   },
   "nav": {
     "home": "首页",
@@ -101,8 +101,8 @@
     "embassyDesc": "多数大使馆位于开罗扎马雷克（Zamalek）和花园城（Garden City）。请在手机离线保存护照与签证照片。"
   },
   "contact": {
-    "title": "联系我们与开源贡献",
-    "subtitle": "如不使用 WhatsApp 可通过邮件联系，也欢迎在 GitHub 提交新路线、神庙指南或翻译。",
+    "title": "联系我们的司机与团队",
+    "subtitle": "通过 WhatsApp 或电话直接联系认证埃及司机，或通过电子邮件发送您的行程需求。",
     "emailLabel": "电子邮箱",
     "messageLabel": "留言内容",
     "sendEmail": "发送咨询",

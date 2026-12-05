@@ -2,7 +2,7 @@
   "brand": {
     "name": "Maat Journeys",
     "tagline": "Honest routes, timeless temples.",
-    "description": "Open-source Egypt travel guide for governorate-to-governorate private rides, ancient temples, and direct WhatsApp booking with verified local drivers."
+    "description": "Egypt travel guide for governorate-to-governorate private rides, ancient temples, and direct WhatsApp booking with verified local drivers."
   },
   "nav": {
     "home": "Home",
@@ -101,14 +101,14 @@
     "embassyDesc": "Most embassies are located in Zamalek and Garden City, Cairo. Always keep a photo of your passport and entry visa offline on your phone."
   },
   "contact": {
-    "title": "Contact & Open-Source Contributions",
-    "subtitle": "Reach us by email if you don't use WhatsApp, or contribute routes, temples, and translations on GitHub.",
+    "title": "Contact Our Drivers & Team",
+    "subtitle": "Reach our verified Egyptian drivers directly on WhatsApp or phone, or send your trip details by email.",
     "emailLabel": "Email address",
     "messageLabel": "Message",
     "sendEmail": "Send inquiry",
     "emailError": "Enter a valid email address like you@example.com.",
     "messageError": "Please write a short message with your travel details.",
-    "submitted": "Opening your email client with your message pre-filled. You can also connect Formspree or Web3Forms in production."
+    "submitted": "Opening your email client with your message pre-filled."
   },
   "footer": {
     "openSource": "Open source under the MIT License.",

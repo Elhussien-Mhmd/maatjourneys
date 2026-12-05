@@ -1,6 +1,8 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { LOCALES, getLocale, getTranslations, type Locale } from '../../lib/i18n';
+import { LOCALES, getLocale, getLocalizedText, getTranslations, type Locale } from '../../lib/i18n';
+import { sanitizePhone } from '../../lib/whatsapp';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -8,6 +10,7 @@ export function getStaticPaths() {
 
 const lang: Locale = getLocale(Astro.params.lang);
 const t = getTranslations(lang);
+const providers = await getCollection('providers');
 ---
 
 <BaseLayout lang={lang} title={t.nav.contact}>
@@ -18,6 +21,55 @@ const t = getTranslations(lang);
     <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)] sm:text-base">
       {t.contact.subtitle}
     </p>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-3">
+      {
+        providers.map(({ data: provider }) => (
+          <div class="temple-card flex min-w-0 flex-col justify-between p-5">
+            <div class="min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold tracking-wider text-[var(--color-accent)] uppercase">
+                  {getLocalizedText(provider.city, lang)}
+                </span>
+                <span class="shrink-0 text-xs font-bold text-[var(--color-accent)]" dir="ltr">
+                  ★ {provider.rating.toFixed(1)}
+                </span>
+              </div>
+              <h2 class="mt-1.5 font-editorial text-xl font-bold text-[var(--color-primary)]">
+                {provider.name}
+              </h2>
+              {provider.verified && (
+                <p class="mt-1 text-xs font-medium text-[var(--color-primary)]">
+                  ✓ {t.booking.verifiedProvider}
+                </p>
+              )}
+              <p class="mt-2 text-xs leading-relaxed text-[var(--color-ink-muted)]">
+                {getLocalizedText(provider.bio, lang)}
+              </p>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <a
+                href={`https://wa.me/${sanitizePhone(provider.whatsapp)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[var(--color-whatsapp)] px-3 py-2 text-xs font-bold text-white transition hover:bg-[var(--color-whatsapp-hover)] active:scale-[0.98]"
+              >
+                <span aria-hidden="true">💬</span>
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href={`tel:${provider.phone}`}
+                class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-sand)] active:scale-[0.98]"
+              >
+                <span aria-hidden="true">📞</span>
+                <span>{t.booking.callProvider}</span>
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
 
     <form
       id="contact-form"

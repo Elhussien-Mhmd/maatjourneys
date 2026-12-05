@@ -2,7 +2,7 @@
   "brand": {
     "name": "Maat Journeys",
     "tagline": "Faire Routen, zeitlose Tempel.",
-    "description": "Open-Source-Reiseführer für Ägypten: private Fahrten zwischen Gouvernements, antike Tempel und direkte WhatsApp-Buchung."
+    "description": "Reiseführer für Ägypten: private Fahrten zwischen Gouvernements, antike Tempel und direkte WhatsApp-Buchung."
   },
   "nav": {
     "home": "Start",
@@ -101,8 +101,8 @@
     "embassyDesc": "Die meisten Botschaften befinden sich in Zamalek und Garden City in Kairo. Bewahren Sie eine Offline-Kopie Ihres Reisepasses auf."
   },
   "contact": {
-    "title": "Kontakt & Open-Source-Beiträge",
-    "subtitle": "Schreiben Sie uns per E-Mail oder tragen Sie Routen, Tempel und Übersetzungen auf GitHub bei.",
+    "title": "Unsere Fahrer & unser Team kontaktieren",
+    "subtitle": "Erreichen Sie unsere geprüften ägyptischen Fahrer direkt per WhatsApp oder Telefon oder senden Sie Ihre Reisedetails per E-Mail.",
     "emailLabel": "E-Mail-Adresse",
     "messageLabel": "Nachricht",
     "sendEmail": "Anfrage senden",

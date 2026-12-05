@@ -2,7 +2,7 @@
   "brand": {
     "name": "Maat Journeys",
     "tagline": "Percorsi onesti, templi eterni.",
-    "description": "Guida open source per viaggiare in Egitto: trasferimenti privati tra governatorati, templi antichi e prenotazione diretta su WhatsApp."
+    "description": "Guida per viaggiare in Egitto: trasferimenti privati tra governatorati, templi antichi e prenotazione diretta su WhatsApp."
   },
   "nav": {
     "home": "Home",
@@ -101,8 +101,8 @@
     "embassyDesc": "La maggior parte delle ambasciate si trova a Zamalek e Garden City, Il Cairo. Conserva una foto del passaporto offline."
   },
   "contact": {
-    "title": "Contatti e contributi open source",
-    "subtitle": "Scrivici via e-mail o contribuisci con tratte, templi e traduzioni su GitHub.",
+    "title": "Contatta i nostri autisti e il team",
+    "subtitle": "Contatta direttamente i nostri autisti egiziani verificati su WhatsApp o telefonicamente, oppure invia i dettagli del viaggio via e-mail.",
     "emailLabel": "Indirizzo e-mail",
     "messageLabel": "Messaggio",
     "sendEmail": "Invia richiesta",

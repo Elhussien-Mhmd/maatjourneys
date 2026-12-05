@@ -2,7 +2,7 @@
   "brand": {
     "name": "Maat Journeys",
     "tagline": "Des routes honnêtes, des temples éternels.",
-    "description": "Guide open source pour voyager en Égypte : trajets privés entre gouvernorats, temples antiques et réservation directe sur WhatsApp."
+    "description": "Guide pour voyager en Égypte : trajets privés entre gouvernorats, temples antiques et réservation directe sur WhatsApp."
   },
   "nav": {
     "home": "Accueil",
@@ -101,8 +101,8 @@
     "embassyDesc": "La plupart des ambassades se trouvent à Zamalek et Garden City au Caire. Conservez une copie hors ligne de votre passeport."
   },
   "contact": {
-    "title": "Contact & contributions open source",
-    "subtitle": "Contactez-nous par e-mail ou ajoutez des trajets, temples et traductions sur GitHub.",
+    "title": "Contacter nos chauffeurs et notre équipe",
+    "subtitle": "Contactez nos chauffeurs égyptiens vérifiés directement sur WhatsApp ou par téléphone, ou envoyez les détails de votre voyage par e-mail.",
     "emailLabel": "Adresse e-mail",
     "messageLabel": "Message",
     "sendEmail": "Envoyer la demande",
