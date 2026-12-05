@@ -102,7 +102,7 @@
   },
   "contact": {
     "title": "Fale com nossos motoristas e equipe",
-    "subtitle": "Fale diretamente com nossos motoristas egípcios verificados pelo WhatsApp ou telefone, ou envie os detalhes da sua viagem por e-mail.",
+    "subtitle": "Fale diretamente com nossos motoristas egípcios verificados pelo WhatsApp ou telefone.",
     "emailLabel": "E-mail",
     "messageLabel": "Mensagem",
     "sendEmail": "Enviar solicitação",
@@ -116,4 +116,3 @@
     "offlineReady": "PWA pronto para uso offline"
   }
 }
-

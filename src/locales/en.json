@@ -102,7 +102,7 @@
   },
   "contact": {
     "title": "Contact Our Drivers & Team",
-    "subtitle": "Reach our verified Egyptian drivers directly on WhatsApp or phone, or send your trip details by email.",
+    "subtitle": "Reach our verified Egyptian drivers directly on WhatsApp or phone.",
     "emailLabel": "Email address",
     "messageLabel": "Message",
     "sendEmail": "Send inquiry",
@@ -116,4 +116,3 @@
     "offlineReady": "Offline-ready PWA"
   }
 }
-

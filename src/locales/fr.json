@@ -102,7 +102,7 @@
   },
   "contact": {
     "title": "Contacter nos chauffeurs et notre équipe",
-    "subtitle": "Contactez nos chauffeurs égyptiens vérifiés directement sur WhatsApp ou par téléphone, ou envoyez les détails de votre voyage par e-mail.",
+    "subtitle": "Contactez nos chauffeurs égyptiens vérifiés directement sur WhatsApp ou par téléphone.",
     "emailLabel": "Adresse e-mail",
     "messageLabel": "Message",
     "sendEmail": "Envoyer la demande",
@@ -116,4 +116,3 @@
     "offlineReady": "PWA hors ligne"
   }
 }
-

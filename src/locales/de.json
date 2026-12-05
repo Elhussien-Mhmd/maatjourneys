@@ -102,7 +102,7 @@
   },
   "contact": {
     "title": "Unsere Fahrer & unser Team kontaktieren",
-    "subtitle": "Erreichen Sie unsere geprüften ägyptischen Fahrer direkt per WhatsApp oder Telefon oder senden Sie Ihre Reisedetails per E-Mail.",
+    "subtitle": "Erreichen Sie unsere geprüften ägyptischen Fahrer direkt per WhatsApp oder Telefon.",
     "emailLabel": "E-Mail-Adresse",
     "messageLabel": "Nachricht",
     "sendEmail": "Anfrage senden",
@@ -116,4 +116,3 @@
     "offlineReady": "Offline-fähige PWA"
   }
 }
-

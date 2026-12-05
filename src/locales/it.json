@@ -102,7 +102,7 @@
   },
   "contact": {
     "title": "Contatta i nostri autisti e il team",
-    "subtitle": "Contatta direttamente i nostri autisti egiziani verificati su WhatsApp o telefonicamente, oppure invia i dettagli del viaggio via e-mail.",
+    "subtitle": "Contatta direttamente i nostri autisti egiziani verificati su WhatsApp o telefonicamente.",
     "emailLabel": "Indirizzo e-mail",
     "messageLabel": "Messaggio",
     "sendEmail": "Invia richiesta",
@@ -116,4 +116,3 @@
     "offlineReady": "PWA pronta offline"
   }
 }
-

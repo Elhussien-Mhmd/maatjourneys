@@ -13,53 +13,6 @@ const lang: Locale = getLocale(Astro.params.lang);
 const t = getTranslations(lang);
 const providers = await getCollection('providers');
 
-const emailSectionCopy: Partial<Record<Locale, { heading: string; responseHint: string }>> & {
-  en: { heading: string; responseHint: string };
-} = {
-  en: {
-    heading: 'Send an Email Inquiry',
-    responseHint: 'Direct driver replies typically within 2 hours.',
-  },
-  ar: {
-    heading: 'أرسل استفساراً عبر البريد',
-    responseHint: 'يرد السائقون مباشرة خلال ساعتين في العادة.',
-  },
-  fr: {
-    heading: 'Envoyer une demande par e-mail',
-    responseHint: 'Réponse directe des chauffeurs généralement sous 2 heures.',
-  },
-  de: {
-    heading: 'Anfrage per E-Mail senden',
-    responseHint: 'Direkte Fahrer-Antworten in der Regel innerhalb von 2 Stunden.',
-  },
-  es: {
-    heading: 'Enviar una consulta por correo',
-    responseHint: 'Los conductores responden directamente en unas 2 horas.',
-  },
-  it: {
-    heading: 'Invia una richiesta via e-mail',
-    responseHint: 'Gli autisti rispondono direttamente di solito entro 2 ore.',
-  },
-  pt: {
-    heading: 'Enviar uma consulta por e-mail',
-    responseHint: 'Os motoristas respondem diretamente em cerca de 2 horas.',
-  },
-  ru: {
-    heading: 'Отправить запрос на почту',
-    responseHint: 'Водители обычно отвечают напрямую в течение 2 часов.',
-  },
-  zh: {
-    heading: '发送邮件咨询',
-    responseHint: '司机通常会在 2 小时内直接回复。',
-  },
-  ja: {
-    heading: 'メールでお問い合わせ',
-    responseHint: 'ドライバーから通常2時間以内に直接返信が届きます。',
-  },
-};
-
-const emailCopy = emailSectionCopy[lang] ?? emailSectionCopy.en;
-
 function formatEgyptPhone(phone: string): string {
   return phone.replace(/^(\+20)(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4');
 }
@@ -100,8 +53,8 @@ function formatEgyptPhone(phone: string): string {
               <p class="mt-2 text-xs leading-relaxed text-[var(--color-ink-muted)]">
                 {getLocalizedText(provider.bio, lang)}
               </p>
-              <p class="mt-2 font-mono text-xs font-semibold text-[var(--color-primary)] tabular-nums" dir="ltr">
-                {formatEgyptPhone(provider.phone)}
+              <p class="mt-2 font-mono text-xs font-semibold text-[var(--color-primary)] tabular-nums">
+                <span dir="ltr">{formatEgyptPhone(provider.phone)}</span>
               </p>
             </div>
 
@@ -127,119 +80,6 @@ function formatEgyptPhone(phone: string): string {
         ))
       }
     </div>
-
-    <form
-      id="contact-form"
-      aria-labelledby="contact-form-heading"
-      class="mt-6 space-y-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-xs sm:mt-8 sm:p-8"
-      data-submitted-msg={t.contact.submitted}
-    >
-      <div class="border-b border-[var(--color-border)]/70 pb-4">
-        <h2 id="contact-form-heading" class="font-display text-xl font-bold text-[var(--color-primary)] sm:text-2xl">
-          {emailCopy.heading}
-        </h2>
-        <p class="mt-1 text-sm text-[var(--color-ink-muted)]">{emailCopy.responseHint}</p>
-      </div>
-      <div>
-        <label for="contact-email" class="mb-1.5 block text-sm font-semibold text-[var(--color-ink)]">
-          {t.contact.emailLabel} <span aria-hidden="true" class="text-[var(--color-terracotta)]">*</span>
-        </label>
-        <input
-          id="contact-email"
-          name="email"
-          type="email"
-          autocomplete="email"
-          autocorrect="off"
-          autocapitalize="none"
-          spellcheck="false"
-          enterkeyhint="next"
-          required
-          aria-invalid="false"
-          data-error="contact-email-err"
-          class="maat-input min-h-12"
-        />
-        <div id="contact-email-err" class="field-error">
-          <span role="img" aria-label="Error">⚠</span> {t.contact.emailError}
-        </div>
-      </div>
-
-      <div>
-        <label for="contact-message" class="mb-1.5 block text-sm font-semibold text-[var(--color-ink)]">
-          {t.contact.messageLabel} <span aria-hidden="true" class="text-[var(--color-terracotta)]">*</span>
-        </label>
-        <textarea
-          id="contact-message"
-          name="message"
-          rows="4"
-          enterkeyhint="send"
-          required
-          minlength="10"
-          aria-invalid="false"
-          data-error="contact-message-err"
-          class="maat-textarea min-h-28"
-        ></textarea>
-        <div id="contact-message-err" class="field-error">
-          <span role="img" aria-label="Error">⚠</span> {t.contact.messageError}
-        </div>
-      </div>
-
-      <button
-        type="submit"
-        class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--color-primary)] px-6 py-3 text-base font-bold text-[var(--color-on-primary)] shadow-xs transition hover:opacity-90 active:scale-[0.99] sm:w-auto sm:text-sm"
-      >
-        {t.contact.sendEmail}
-      </button>
-
-      <p id="contact-status" role="status" aria-live="polite" class="text-sm font-medium text-[var(--color-whatsapp)]"></p>
-    </form>
   </div>
-
-  <script>
-    const form = document.getElementById('contact-form') as HTMLFormElement | null;
-    const status = document.getElementById('contact-status');
-
-    function linkError(el: HTMLElement, shown: boolean) {
-      const errorId = el.dataset.error;
-      if (!errorId) return;
-      const ids = (el.getAttribute('aria-describedby') || '')
-        .split(/\s+/)
-        .filter((id) => id && id !== errorId);
-      if (shown) ids.push(errorId);
-      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
-      else el.removeAttribute('aria-describedby');
-    }
-
-    function syncField(target: EventTarget | null) {
-      if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
-      const invalid = target.matches(':user-invalid');
-      target.setAttribute('aria-invalid', invalid ? 'true' : 'false');
-      linkError(target, invalid);
-    }
-
-    form?.addEventListener('blur', (e) => syncField(e.target), true);
-    form?.addEventListener('input', (e) => syncField(e.target));
-    form?.addEventListener('change', (e) => syncField(e.target));
-    form?.addEventListener('invalid', (e) => syncField(e.target), true);
-    form?.addEventListener('reset', () => {
-      setTimeout(() => {
-        form.querySelectorAll('input, textarea').forEach((el) => syncField(el));
-      });
-    });
-
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!form.reportValidity()) {
-        form.querySelector<HTMLElement>(':invalid')?.focus();
-        return;
-      }
-      const fd = new FormData(form);
-      const email = String(fd.get('email') || '');
-      const message = String(fd.get('message') || '');
-      const subject = encodeURIComponent('Maat Journeys Booking / Inquiry');
-      const body = encodeURIComponent(`From: ${email}\n\n${message}`);
-      if (status) status.textContent = form.dataset.submittedMsg || '';
-      window.location.href = `mailto:hello@maatjourneys.com?subject=${subject}&body=${body}`;
-    });
-  </script>
 </BaseLayout>
 

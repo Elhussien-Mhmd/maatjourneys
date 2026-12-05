@@ -102,7 +102,7 @@
   },
   "contact": {
     "title": "Contacta con nuestros conductores y equipo",
-    "subtitle": "Comunícate directamente con nuestros conductores egipcios verificados por WhatsApp o teléfono, o envía los detalles de tu viaje por correo.",
+    "subtitle": "Comunícate directamente con nuestros conductores egipcios verificados por WhatsApp o teléfono.",
     "emailLabel": "Correo electrónico",
     "messageLabel": "Mensaje",
     "sendEmail": "Enviar consulta",
@@ -116,4 +116,3 @@
     "offlineReady": "PWA lista sin conexión"
   }
 }
-

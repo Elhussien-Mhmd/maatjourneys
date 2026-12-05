@@ -102,7 +102,7 @@
   },
   "contact": {
     "title": "联系我们的司机与团队",
-    "subtitle": "通过 WhatsApp 或电话直接联系认证埃及司机，或通过电子邮件发送您的行程需求。",
+    "subtitle": "通过 WhatsApp 或电话直接联系认证埃及司机。",
     "emailLabel": "电子邮箱",
     "messageLabel": "留言内容",
     "sendEmail": "发送咨询",
@@ -116,4 +116,3 @@
     "offlineReady": "支持离线 PWA"
   }
 }
-
