@@ -235,9 +235,9 @@ const starterPrograms = [
       data-default-wa={drivers[0]?.wa || '201123088785'}
       data-ui={JSON.stringify(uiLabels)}
     >
-      <!-- Trip Details Bar -->
-      <section class="temple-card p-4 sm:p-6" aria-label={t.booking.title}>
-        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
+      <!-- Trip Details Bar (3 balanced columns) -->
+      <section class="temple-card p-4 sm:p-5" aria-label={t.booking.title}>
+        <div class="grid gap-3 sm:grid-cols-3">
           <div class="min-w-0">
             <label for="program-date" class="mb-1.5 block text-xs font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase">
               {t.booking.travelDate}
@@ -266,23 +266,30 @@ const starterPrograms = [
               <option value="minibus">{t.booking.minibus}</option>
             </select>
           </div>
-
-          <button
-            id="add-day-btn"
-            type="button"
-            class="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--color-accent)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-bold text-[var(--color-primary)] transition hover:bg-[var(--color-sand)] active:scale-[0.99]"
-          >
-            <Icon name="plus" size={15} class="shrink-0" />
-            <span>{uiLabels.addDay}</span>
-          </button>
         </div>
       </section>
 
-      <!-- Main 2-column Builder -->
+      <!-- Main 2-column Connected Workspace -->
       <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <!-- Day-by-Day Program Column -->
+        <!-- Left: Day-by-Day Program Column (Day 1 sits directly beside the Catalog) -->
         <div class="min-w-0 space-y-4 lg:col-span-7">
-          <!-- One-click Starter Programs (shown when itinerary is empty) -->
+          <!-- Connected Day Switcher & Add Day Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2.5">
+            <div id="day-tabs" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Days"></div>
+            <button
+              id="add-day-btn"
+              type="button"
+              class="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-transparent px-3 py-1.5 text-xs font-bold text-[var(--color-primary)] transition hover:bg-[var(--color-accent)] hover:text-[#14191d] active:scale-95"
+            >
+              <Icon name="plus" size={14} class="shrink-0" />
+              <span>{uiLabels.addDay}</span>
+            </button>
+          </div>
+
+          <!-- Day Cards (visible right away alongside the Catalog) -->
+          <div id="days-container" class="space-y-4"></div>
+
+          <!-- Compact Quick-Start Circuits (shown below days when itinerary is empty) -->
           <section
             id="starter-programs"
             class="temple-card p-4 sm:p-5"
@@ -291,7 +298,7 @@ const starterPrograms = [
             <div class="flex flex-wrap items-baseline justify-between gap-2">
               <h2
                 id="starter-programs-heading"
-                class="font-display text-base font-bold text-[var(--color-primary)] sm:text-lg"
+                class="font-display text-sm font-bold tracking-wide text-[var(--color-primary)] uppercase"
               >
                 {uiLabels.starterHeading}
               </h2>
@@ -302,18 +309,18 @@ const starterPrograms = [
                 starterPrograms.map((prog) => (
                   <button
                     type="button"
-                    class="starter-program-btn group flex min-h-14 flex-col items-start justify-between gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)]/60 p-3.5 text-start transition hover:border-[var(--color-accent)] hover:bg-[var(--color-sand)]/70 active:scale-[0.99]"
+                    class="starter-program-btn group flex min-h-14 w-full flex-col items-stretch justify-between gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)]/60 p-3.5 text-start transition hover:border-[var(--color-accent)] hover:bg-[var(--color-sand)]/70 active:scale-[0.99]"
                     data-days={prog.days}
                     data-items={JSON.stringify(prog.items)}
                   >
-                    <span class="flex w-full items-center justify-between gap-2">
-                      <span class="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-primary)]">
-                        <Icon name="compass" size={14} class="shrink-0 text-[var(--color-accent)]" />
-                        <span>{prog.title}</span>
+                    <span class="flex w-full items-start justify-between gap-2 text-start">
+                      <span class="inline-flex min-w-0 flex-1 items-start gap-1.5 text-start text-sm font-bold leading-snug text-[var(--color-primary)]">
+                        <Icon name="compass" size={14} class="mt-0.5 shrink-0 text-[var(--color-accent)]" />
+                        <span class="text-start">{prog.title}</span>
                       </span>
-                      <Icon name="plus" size={14} class="shrink-0 text-[var(--color-ink-muted)] transition group-hover:text-[var(--color-primary)]" />
+                      <Icon name="plus" size={14} class="mt-0.5 shrink-0 text-[var(--color-ink-muted)] transition group-hover:text-[var(--color-primary)]" />
                     </span>
-                    <span class="text-xs leading-snug text-[var(--color-ink-muted)]">
+                    <span class="block w-full text-start text-xs leading-snug text-[var(--color-ink-muted)]">
                       {prog.summary}
                     </span>
                   </button>
@@ -321,8 +328,6 @@ const starterPrograms = [
               }
             </div>
           </section>
-
-          <div id="days-container" class="space-y-4"></div>
 
           <div id="plan-actions" class="hidden flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
             <select
@@ -517,6 +522,7 @@ const starterPrograms = [
     }
 
     const root = document.getElementById('plan-root');
+    const dayTabsEl = document.getElementById('day-tabs');
     const daysContainer = document.getElementById('days-container');
     const starterEl = document.getElementById('starter-programs');
     const actionsEl = document.getElementById('plan-actions');
@@ -670,6 +676,27 @@ const starterPrograms = [
     function render() {
       if (!daysContainer || !actionsEl) return;
       daysContainer.innerHTML = '';
+
+      if (dayTabsEl) {
+        dayTabsEl.innerHTML = '';
+        for (let d = 1; d <= meta.totalDays; d++) {
+          const isActive = d === meta.activeDay;
+          const count = items.filter((it) => (it.day || 1) === d).length;
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = isActive
+            ? 'inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[var(--color-primary)] px-3 py-1.5 text-xs font-bold text-[var(--color-on-primary)] transition tabular-nums'
+            : 'inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] transition hover:bg-[var(--color-sand)] tabular-nums';
+          tab.textContent = count > 0 ? `${dayTitle(d)} (${formatDayNum(count)})` : dayTitle(d);
+          tab.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          tab.addEventListener('click', () => {
+            meta.activeDay = d;
+            saveMeta(meta);
+            render();
+          });
+          dayTabsEl.append(tab);
+        }
+      }
 
       if (activeDayPill) {
         activeDayPill.textContent = `${ui.addingTo || 'Adding to:'} ${dayTitle(meta.activeDay)}`;
