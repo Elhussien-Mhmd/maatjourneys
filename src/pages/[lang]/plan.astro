@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
 import {
   BASE_URL,
   LOCALES,
@@ -83,7 +84,28 @@ const uiLabels = {
   dayWord: dayWordMap[lang],
   isSuffixDay: lang === 'zh' || lang === 'ja',
   allLabel: lang === 'ar' ? 'الكل' : 'All',
-  addDay: lang === 'ar' ? '+ يوم جديد' : '+ Add Day',
+  addingTo:
+    lang === 'ar'
+      ? 'الإضافة إلى:'
+      : lang === 'fr'
+        ? 'Ajout à :'
+        : lang === 'de'
+          ? 'Hinzufügen zu:'
+          : lang === 'es'
+            ? 'Añadiendo a:'
+            : lang === 'it'
+              ? 'Aggiungi a:'
+              : lang === 'pt'
+                ? 'Adicionando a:'
+                : lang === 'ru'
+                  ? 'Добавление в:'
+                  : lang === 'zh'
+                    ? '添加到：'
+                    : lang === 'ja'
+                      ? '追加先:'
+                      : 'Adding to:',
+  addingHere: lang === 'ar' ? 'الإضافة هنا' : 'Adding here',
+  addDay: lang === 'ar' ? 'يوم جديد' : 'Add Day',
   customPlaceholder:
     lang === 'ar'
       ? 'أضف محطة مخصصة أو فندق أو ملاحظة...'
@@ -93,12 +115,102 @@ const uiLabels = {
     lang === 'ar'
       ? 'اختر معبداً أو مساراً من القائمة لإضافته إلى هذا اليوم.'
       : 'Pick a temple, route, or tour — or type a custom stop below.',
+  starterHeading: lang === 'ar' ? 'برامج جاهزة بنقرة واحدة' : 'One-Click Starter Programs',
+  starterHint:
+    lang === 'ar'
+      ? 'حمّل مساراً مصرياً متكاملاً ثم عدّله كما تشاء.'
+      : 'Load an instant multi-day Egyptian circuit and customize every stop.',
   vehicleLabels: {
     sedan: t.booking.sedan,
     minivan: t.booking.minivan,
     minibus: t.booking.minibus,
   },
 };
+
+function formatDayNum(n: number): string {
+  return lang === 'ar' ? n.toLocaleString('ar-EG') : String(n);
+}
+
+function findCatalogLabel(type: 'site' | 'route' | 'tour', slug: string): string {
+  return catalog.find((c) => c.type === type && c.slug === slug)?.label ?? slug;
+}
+
+const starterPrograms = [
+  {
+    id: 'cairo-luxor-3d',
+    days: 3,
+    title:
+      lang === 'ar'
+        ? 'القاهرة والأقصر (٣ أيام)'
+        : lang === 'fr'
+          ? 'Le Caire & Louxor (3 jours)'
+          : lang === 'de'
+            ? 'Kairo & Luxor (3 Tage)'
+            : lang === 'es'
+              ? 'El Cairo y Lúxor (3 días)'
+              : lang === 'it'
+                ? 'Il Cairo e Luxor (3 giorni)'
+                : lang === 'pt'
+                  ? 'Cairo e Luxor (3 dias)'
+                  : lang === 'ru'
+                    ? 'Каир и Луксор (3 дня)'
+                    : lang === 'zh'
+                      ? '开罗与卢克索（3日）'
+                      : lang === 'ja'
+                        ? 'カイロ＆ルクソール（3日間）'
+                        : 'Cairo & Luxor (3 Days)',
+    summary:
+      lang === 'ar'
+        ? 'أهرامات الجيزة، طريق الصعيد البري، معبد الكرنك والبر الغربي'
+        : 'Giza Plateau, Nile Valley transfer, Karnak & Valley of the Kings',
+    items: [
+      { type: 'site' as const, slug: 'giza-pyramids', day: 1 },
+      { type: 'tour' as const, slug: 'cairo-giza-saqqara', day: 1 },
+      { type: 'route' as const, slug: 'cairo-luxor', day: 2 },
+      { type: 'site' as const, slug: 'karnak-temple', day: 2 },
+      { type: 'tour' as const, slug: 'luxor-west-east-bank', day: 3 },
+    ].map((it) => ({ ...it, label: findCatalogLabel(it.type, it.slug) })),
+  },
+  {
+    id: 'classic-nile-4d',
+    days: 4,
+    title:
+      lang === 'ar'
+        ? 'الكلاسيكية النيلية: القاهرة والأقصر وأسوان (٤ أيام)'
+        : lang === 'fr'
+          ? 'Nil classique : Le Caire, Louxor & Assouan (4 jours)'
+          : lang === 'de'
+            ? 'Klassischer Nil: Kairo, Luxor & Assuan (4 Tage)'
+            : lang === 'es'
+              ? 'Nilo clásico: El Cairo, Lúxor y Asuán (4 días)'
+              : lang === 'it'
+                ? 'Nilo classico: Cairo, Luxor e Assuan (4 giorni)'
+                : lang === 'pt'
+                  ? 'Nilo Clássico: Cairo, Luxor e Assuã (4 dias)'
+                  : lang === 'ru'
+                    ? 'Классический Нил: Каир, Луксор и Асуан (4 дня)'
+                    : lang === 'zh'
+                      ? '经典尼罗河：开罗、卢克索与阿斯旺（4日）'
+                      : lang === 'ja'
+                        ? '王道ナイル：カイロ・ルクソール・アスワン（4日間）'
+                        : 'Classic Nile: Cairo, Luxor & Aswan (4 Days)',
+    summary:
+      lang === 'ar'
+        ? 'من أهرامات الجيزة إلى الكرنك وفيلة وأبو سمبل'
+        : 'Giza, Luxor East & West Banks, Philae Island & Abu Simbel',
+    items: [
+      { type: 'site' as const, slug: 'giza-pyramids', day: 1 },
+      { type: 'tour' as const, slug: 'cairo-giza-saqqara', day: 1 },
+      { type: 'route' as const, slug: 'cairo-luxor', day: 2 },
+      { type: 'site' as const, slug: 'karnak-temple', day: 2 },
+      { type: 'tour' as const, slug: 'luxor-west-east-bank', day: 3 },
+      { type: 'route' as const, slug: 'luxor-aswan', day: 3 },
+      { type: 'site' as const, slug: 'philae-temple', day: 4 },
+      { type: 'tour' as const, slug: 'aswan-philae-nubia', day: 4 },
+      { type: 'site' as const, slug: 'abu-simbel', day: 4 },
+    ].map((it) => ({ ...it, label: findCatalogLabel(it.type, it.slug) })),
+  },
+];
 ---
 
 <BaseLayout lang={lang} title={t.nav.plan}>
@@ -158,9 +270,10 @@ const uiLabels = {
           <button
             id="add-day-btn"
             type="button"
-            class="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-[var(--color-accent)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-bold text-[var(--color-primary)] transition hover:bg-[var(--color-sand)] active:scale-[0.99]"
+            class="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--color-accent)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-bold text-[var(--color-primary)] transition hover:bg-[var(--color-sand)] active:scale-[0.99]"
           >
-            {uiLabels.addDay}
+            <Icon name="plus" size={15} class="shrink-0" />
+            <span>{uiLabels.addDay}</span>
           </button>
         </div>
       </section>
@@ -169,6 +282,46 @@ const uiLabels = {
       <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
         <!-- Day-by-Day Program Column -->
         <div class="min-w-0 space-y-4 lg:col-span-7">
+          <!-- One-click Starter Programs (shown when itinerary is empty) -->
+          <section
+            id="starter-programs"
+            class="temple-card p-4 sm:p-5"
+            aria-labelledby="starter-programs-heading"
+          >
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2
+                id="starter-programs-heading"
+                class="font-display text-base font-bold text-[var(--color-primary)] sm:text-lg"
+              >
+                {uiLabels.starterHeading}
+              </h2>
+              <p class="text-xs text-[var(--color-ink-muted)]">{uiLabels.starterHint}</p>
+            </div>
+            <div class="mt-3 grid gap-2.5 sm:grid-cols-2">
+              {
+                starterPrograms.map((prog) => (
+                  <button
+                    type="button"
+                    class="starter-program-btn group flex min-h-14 flex-col items-start justify-between gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)]/60 p-3.5 text-start transition hover:border-[var(--color-accent)] hover:bg-[var(--color-sand)]/70 active:scale-[0.99]"
+                    data-days={prog.days}
+                    data-items={JSON.stringify(prog.items)}
+                  >
+                    <span class="flex w-full items-center justify-between gap-2">
+                      <span class="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-primary)]">
+                        <Icon name="compass" size={14} class="shrink-0 text-[var(--color-accent)]" />
+                        <span>{prog.title}</span>
+                      </span>
+                      <Icon name="plus" size={14} class="shrink-0 text-[var(--color-ink-muted)] transition group-hover:text-[var(--color-primary)]" />
+                    </span>
+                    <span class="text-xs leading-snug text-[var(--color-ink-muted)]">
+                      {prog.summary}
+                    </span>
+                  </button>
+                ))
+              }
+            </div>
+          </section>
+
           <div id="days-container" class="space-y-4"></div>
 
           <div id="plan-actions" class="hidden flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
@@ -189,7 +342,7 @@ const uiLabels = {
               rel="noopener noreferrer"
               class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-whatsapp)] px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-[var(--color-whatsapp-hover)] active:scale-[0.99] sm:w-auto"
             >
-              <span aria-hidden="true">💬</span>
+              <Icon name="whatsapp" size={17} class="shrink-0" />
               <span>{t.plan.sendPlanWhatsApp}</span>
             </a>
 
@@ -198,7 +351,9 @@ const uiLabels = {
               type="button"
               class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-5 py-3 text-sm font-semibold text-[var(--color-on-primary)] transition hover:opacity-90 active:scale-[0.99] sm:w-auto"
             >
-              🔗 {t.plan.copyShareLink}
+              <Icon name="link" size={16} class="copy-icon-link shrink-0" />
+              <Icon name="check" size={16} class="copy-icon-check hidden shrink-0" />
+              <span id="copy-plan-label">{t.plan.copyShareLink}</span>
             </button>
 
             <button
@@ -219,9 +374,9 @@ const uiLabels = {
             </h2>
             <span
               id="active-day-pill"
-              class="rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-semibold text-[var(--color-on-primary)]"
+              class="rounded-full border border-[var(--color-accent)]/60 bg-[var(--color-accent)]/15 px-3 py-1 text-xs font-semibold text-[var(--color-primary)] tabular-nums"
             >
-              + {uiLabels.dayWord} 1
+              {uiLabels.addingTo} {uiLabels.isSuffixDay ? (lang === 'zh' ? `第 ${formatDayNum(1)} 天` : `${formatDayNum(1)}日目`) : `${uiLabels.dayWord} ${formatDayNum(1)}`}
             </span>
           </div>
 
@@ -269,19 +424,20 @@ const uiLabels = {
                 >
                   <div class="min-w-0 flex-1">
                     <p class="truncate text-sm font-semibold text-[var(--color-primary)]">{item.label}</p>
-                    <p class="mt-0.5 truncate text-xs text-[var(--color-ink-muted)]">
+                    <p class="mt-0.5 truncate text-xs text-[var(--color-ink-muted)] tabular-nums">
                       {item.meta}
                       {item.priceUsd !== undefined ? ` · $${item.priceUsd}` : ''}
                     </p>
                   </div>
                   <button
                     type="button"
-                    class="catalog-add-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-accent)] px-3.5 py-2 text-xs font-bold text-[#14191d] transition hover:bg-[var(--color-accent-soft)] active:scale-95"
+                    class="catalog-add-btn inline-flex min-h-10 shrink-0 items-center justify-center gap-1 rounded-xl border border-[var(--color-border)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--color-primary)] transition hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-[#14191d] active:scale-95"
                     data-type={item.type}
                     data-slug={item.slug}
                     data-label={item.label}
                   >
-                    + {uiLabels.addStop}
+                    <Icon name="plus" size={13} class="shrink-0" />
+                    <span>{uiLabels.addStop}</span>
                   </button>
                 </li>
               ))
@@ -293,6 +449,53 @@ const uiLabels = {
   </div>
 
   <script type="application/json" id="plan-catalog" set:html={JSON.stringify(catalog)}></script>
+
+  <style>
+    @property --catalog-fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    #catalog-list {
+      --catalog-fade-size: 2.25rem;
+      scroll-padding-block-end: var(--catalog-fade-size);
+      mask-image: linear-gradient(
+        to bottom,
+        #000 0,
+        #000 calc(100% - var(--catalog-fade-end)),
+        transparent 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0,
+        #000 calc(100% - var(--catalog-fade-end)),
+        transparent 100%
+      );
+      transition: --catalog-fade-end 180ms ease;
+    }
+
+    #catalog-list.has-more-below {
+      --catalog-fade-end: var(--catalog-fade-size);
+    }
+
+    @supports (animation-timeline: scroll()) {
+      #catalog-list {
+        animation: catalog-hide-fade-end linear both;
+        animation-timeline: scroll(self block);
+        animation-range: calc(100% - var(--catalog-fade-size)) 100%;
+      }
+
+      @keyframes catalog-hide-fade-end {
+        from {
+          --catalog-fade-end: var(--catalog-fade-size);
+        }
+        to {
+          --catalog-fade-end: 0px;
+        }
+      }
+    }
+  </style>
 
   <script>
     const STORAGE_KEY = 'maat_itinerary_v1';
@@ -315,11 +518,16 @@ const uiLabels = {
 
     const root = document.getElementById('plan-root');
     const daysContainer = document.getElementById('days-container');
+    const starterEl = document.getElementById('starter-programs');
     const actionsEl = document.getElementById('plan-actions');
     const copyBtn = document.getElementById('copy-plan-btn');
+    const copyLabel = document.getElementById('copy-plan-label');
+    const copyIconLink = copyBtn?.querySelector('.copy-icon-link');
+    const copyIconCheck = copyBtn?.querySelector('.copy-icon-check');
     const clearBtn = document.getElementById('clear-plan-btn');
     const addDayBtn = document.getElementById('add-day-btn');
     const activeDayPill = document.getElementById('active-day-pill');
+    const catalogList = document.getElementById('catalog-list');
     const waLink = document.getElementById('wa-plan-link') as HTMLAnchorElement | null;
     const dateInput = document.getElementById('program-date') as HTMLInputElement | null;
     const paxSelect = document.getElementById('program-pax') as HTMLSelectElement | null;
@@ -331,10 +539,42 @@ const uiLabels = {
     const defaultWa = root?.dataset.defaultWa || '201123088785';
     const ui = JSON.parse(root?.dataset.ui || '{}');
 
+    function formatDayNum(dayNum: number): string {
+      return lang === 'ar' ? dayNum.toLocaleString('ar-EG') : String(dayNum);
+    }
+
     function dayTitle(dayNum: number): string {
-      if (lang === 'zh') return `第 ${dayNum} 天`;
-      if (lang === 'ja') return `${dayNum}日目`;
-      return `${ui.dayWord || 'Day'} ${dayNum}`;
+      const formatted = formatDayNum(dayNum);
+      if (lang === 'zh') return `第 ${formatted} 天`;
+      if (lang === 'ja') return `${formatted}日目`;
+      return `${ui.dayWord || 'Day'} ${formatted}`;
+    }
+
+    function createCloseSvg(): SVGSVGElement {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', '15');
+      svg.setAttribute('height', '15');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p1.setAttribute('d', 'M18 6 6 18');
+      const p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p2.setAttribute('d', 'm6 6 12 12');
+      svg.append(p1, p2);
+      return svg;
+    }
+
+    function syncCatalogFade() {
+      if (!catalogList) return;
+      const moreBelow =
+        catalogList.scrollHeight > catalogList.clientHeight + 2 &&
+        catalogList.scrollTop + catalogList.clientHeight < catalogList.scrollHeight - 4;
+      catalogList.classList.toggle('has-more-below', moreBelow);
     }
 
     function loadItems(): PlanItem[] {
@@ -431,7 +671,13 @@ const uiLabels = {
       if (!daysContainer || !actionsEl) return;
       daysContainer.innerHTML = '';
 
-      if (activeDayPill) activeDayPill.textContent = `+ ${dayTitle(meta.activeDay)}`;
+      if (activeDayPill) {
+        activeDayPill.textContent = `${ui.addingTo || 'Adding to:'} ${dayTitle(meta.activeDay)}`;
+      }
+
+      if (starterEl) {
+        starterEl.classList.toggle('hidden', items.length > 0);
+      }
 
       for (let d = 1; d <= meta.totalDays; d++) {
         const isActive = d === meta.activeDay;
@@ -446,16 +692,17 @@ const uiLabels = {
 
         const selectDayBtn = document.createElement('button');
         selectDayBtn.type = 'button';
-        selectDayBtn.className = 'inline-flex min-h-10 items-center gap-2 text-start';
+        selectDayBtn.className = 'inline-flex min-h-10 items-center gap-2.5 text-start';
         const heading = document.createElement('span');
-        heading.className = 'font-display text-lg font-bold text-[var(--color-primary)] sm:text-xl';
+        heading.className = 'font-display text-lg font-bold text-[var(--color-primary)] tabular-nums sm:text-xl';
         heading.textContent = dayTitle(d);
         selectDayBtn.append(heading);
 
         if (isActive) {
           const activeBadge = document.createElement('span');
-          activeBadge.className = 'rounded-full bg-[var(--color-accent)]/20 px-2.5 py-0.5 text-[11px] font-bold text-[var(--color-primary)]';
-          activeBadge.textContent = '★';
+          activeBadge.className =
+            'rounded-full border border-[var(--color-accent)]/60 bg-[var(--color-accent)]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--color-primary)]';
+          activeBadge.textContent = ui.addingHere || 'Adding here';
           selectDayBtn.append(activeBadge);
         }
 
@@ -471,8 +718,8 @@ const uiLabels = {
           const removeDayBtn = document.createElement('button');
           removeDayBtn.type = 'button';
           removeDayBtn.className =
-            'inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-xs font-bold text-[var(--color-terracotta)] hover:bg-[var(--color-sand)]';
-          removeDayBtn.textContent = '✕';
+            'inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-[var(--color-terracotta)] transition hover:bg-[var(--color-sand)]';
+          removeDayBtn.append(createCloseSvg());
           removeDayBtn.setAttribute('aria-label', `Remove ${dayTitle(d)}`);
           removeDayBtn.addEventListener('click', () => {
             items = items
@@ -513,8 +760,8 @@ const uiLabels = {
 
             const numBadge = document.createElement('span');
             numBadge.className =
-              'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-[11px] font-bold text-[var(--color-on-primary)]';
-            numBadge.textContent = String(pos + 1);
+              'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-[11px] font-bold text-[var(--color-on-primary)] tabular-nums';
+            numBadge.textContent = formatDayNum(pos + 1);
             leftWrap.append(numBadge);
 
             if (item.type !== 'custom' && item.slug) {
@@ -536,6 +783,8 @@ const uiLabels = {
 
             if (meta.totalDays > 1) {
               const moveSelect = document.createElement('select');
+              moveSelect.id = `move-stop-${globalIndex}`;
+              moveSelect.name = `move-stop-${globalIndex}`;
               moveSelect.className =
                 'min-h-10 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2 text-xs font-medium text-[var(--color-ink)]';
               moveSelect.setAttribute('aria-label', `Move ${item.label}`);
@@ -557,8 +806,8 @@ const uiLabels = {
             const removeBtn = document.createElement('button');
             removeBtn.type = 'button';
             removeBtn.className =
-              'inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-xs font-bold text-[var(--color-terracotta)] hover:bg-[var(--color-sand)] active:scale-95';
-            removeBtn.textContent = '✕';
+              'inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-[var(--color-terracotta)] transition hover:bg-[var(--color-sand)] active:scale-95';
+            removeBtn.append(createCloseSvg());
             removeBtn.setAttribute('aria-label', `Remove ${item.label}`);
             removeBtn.addEventListener('click', () => {
               items.splice(globalIndex, 1);
@@ -579,6 +828,8 @@ const uiLabels = {
         customForm.className = 'mt-3 flex gap-2 border-t border-[var(--color-border)]/60 pt-3';
 
         const input = document.createElement('input');
+        input.id = `custom-stop-day-${d}`;
+        input.name = `custom-stop-day-${d}`;
         input.type = 'text';
         input.placeholder = ui.customPlaceholder || 'Add custom stop...';
         input.className = 'maat-input min-h-11 flex-1 text-sm';
@@ -588,7 +839,7 @@ const uiLabels = {
         addBtn.type = 'submit';
         addBtn.className =
           'inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary)] px-4 text-xs font-bold text-[var(--color-on-primary)] transition hover:opacity-90 active:scale-95';
-        addBtn.textContent = `+ ${ui.addStop || 'Add'}`;
+        addBtn.textContent = ui.addStop || 'Add';
 
         customForm.addEventListener('submit', (e) => {
           e.preventDefault();
@@ -630,6 +881,21 @@ const uiLabels = {
       render();
     });
 
+    document.querySelectorAll<HTMLButtonElement>('.starter-program-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        try {
+          const parsedItems = JSON.parse(btn.dataset.items || '[]') as PlanItem[];
+          const totalDays = Number(btn.dataset.days || 3);
+          items = parsedItems;
+          meta.totalDays = Math.max(1, totalDays);
+          meta.activeDay = 1;
+          saveItems(items);
+          saveMeta(meta);
+          render();
+        } catch {}
+      });
+    });
+
     document.querySelectorAll<HTMLButtonElement>('.catalog-add-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const type = (btn.dataset.type as PlanItem['type']) || 'site';
@@ -655,8 +921,13 @@ const uiLabels = {
           const match = filter === 'all' || entry.dataset.cat === filter;
           entry.classList.toggle('hidden', !match);
         });
+        syncCatalogFade();
       });
     });
+
+    catalogList?.addEventListener('scroll', syncCatalogFade, { passive: true });
+    window.addEventListener('resize', syncCatalogFade, { passive: true });
+    syncCatalogFade();
 
     copyBtn?.addEventListener('click', async () => {
       const url = new URL(window.location.href);
@@ -664,9 +935,13 @@ const uiLabels = {
       url.searchParams.set('program', encodeURIComponent(JSON.stringify({ items, meta })));
       try {
         await navigator.clipboard.writeText(url.toString());
-        copyBtn.textContent = `✓ ${root?.dataset.copied || 'Copied!'}`;
+        if (copyLabel) copyLabel.textContent = root?.dataset.copied || 'Copied!';
+        copyIconLink?.classList.add('hidden');
+        copyIconCheck?.classList.remove('hidden');
         setTimeout(() => {
-          copyBtn.textContent = `🔗 ${root?.dataset.copyLabel || 'Copy link'}`;
+          if (copyLabel) copyLabel.textContent = root?.dataset.copyLabel || 'Copy link';
+          copyIconLink?.classList.remove('hidden');
+          copyIconCheck?.classList.add('hidden');
         }, 2500);
       } catch {}
     });

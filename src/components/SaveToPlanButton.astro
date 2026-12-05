@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
   itemType: 'site' | 'route' | 'tour';
   slug: string;
@@ -24,7 +26,8 @@ const { itemType, slug, label, saveText, savedText, fullWidthMobile = false } = 
   data-saved-text={savedText}
   aria-pressed="false"
 >
-  <span class="save-icon text-base leading-none" aria-hidden="true">☆</span>
+  <Icon name="star" size={15} class="save-star-outline shrink-0" />
+  <Icon name="star-filled" size={15} class="save-star-filled hidden shrink-0" />
   <span class="save-text">{saveText}</span>
 </button>
 
@@ -58,9 +61,11 @@ const { itemType, slug, label, saveText, savedText, fullWidthMobile = false } = 
       (i) => i.type === btn.dataset.type && i.slug === btn.dataset.slug,
     );
     btn.setAttribute('aria-pressed', exists ? 'true' : 'false');
-    const icon = btn.querySelector('.save-icon');
+    const outlineStar = btn.querySelector('.save-star-outline');
+    const filledStar = btn.querySelector('.save-star-filled');
     const text = btn.querySelector('.save-text');
-    if (icon) icon.textContent = exists ? '★' : '☆';
+    outlineStar?.classList.toggle('hidden', exists);
+    filledStar?.classList.toggle('hidden', !exists);
     if (text) text.textContent = exists ? (btn.dataset.savedText ?? '') : (btn.dataset.saveText ?? '');
     btn.classList.toggle('bg-[var(--color-primary)]', exists);
     btn.classList.toggle('text-[var(--color-on-primary)]', exists);

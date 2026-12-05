@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
 import Map from '../../../components/Map.astro';
 import SaveToPlanButton from '../../../components/SaveToPlanButton.astro';
 import {
@@ -72,11 +73,11 @@ const siteName = getLocalizedText(site.name, lang);
       <dl class="temple-card min-w-0 space-y-4 p-5 text-sm sm:p-6">
         <div>
           <dt class="font-semibold text-[var(--color-primary)]">{t.sites.hours}</dt>
-          <dd class="mt-1 text-[var(--color-ink-muted)]">{getLocalizedText(site.hours, lang)}</dd>
+          <dd class="mt-1 text-[var(--color-ink-muted)] tabular-nums">{getLocalizedText(site.hours, lang)}</dd>
         </div>
         <div>
           <dt class="font-semibold text-[var(--color-primary)]">{t.sites.tickets}</dt>
-          <dd class="mt-1 text-[var(--color-ink-muted)]">{getLocalizedText(site.ticketPrice, lang)}</dd>
+          <dd class="mt-1 text-[var(--color-ink-muted)] tabular-nums">{getLocalizedText(site.ticketPrice, lang)}</dd>
         </div>
         <div>
           <dt class="font-semibold text-[var(--color-primary)]">{t.sites.dressCode}</dt>
@@ -84,7 +85,7 @@ const siteName = getLocalizedText(site.name, lang);
         </div>
         <div>
           <dt class="font-semibold text-[var(--color-primary)]">{t.sites.bestTime}</dt>
-          <dd class="mt-1 text-[var(--color-ink-muted)]">{getLocalizedText(site.bestTime, lang)}</dd>
+          <dd class="mt-1 text-[var(--color-ink-muted)] tabular-nums">{getLocalizedText(site.bestTime, lang)}</dd>
         </div>
       </dl>
 
@@ -104,7 +105,7 @@ const siteName = getLocalizedText(site.name, lang);
           class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--color-primary)] px-6 py-2.5 text-sm font-semibold text-[var(--color-on-primary)] transition hover:opacity-90 active:scale-[0.99] sm:w-auto"
         >
           <span>{t.hero.ctaRoutes}</span>
-          <span class="inline-block rtl:rotate-180" aria-hidden="true">→</span>
+          <Icon name="arrow-right" size={16} class="inline-block shrink-0 rtl:rotate-180" />
         </a>
       </div>
     </article>

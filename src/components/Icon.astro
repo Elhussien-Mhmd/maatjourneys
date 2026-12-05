@@ -1,0 +1,90 @@
+---
+type IconName =
+  'whatsapp' | 'phone' | 'clock' | 'globe' | 'sun' | 'check' | 'star' | 'star-filled' |
+  'arrow-right' | 'chevron-down' | 'close' | 'compass' | 'map-pin' | 'link' | 'plus' | 'shield';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 16, class: className = '' } = Astro.props;
+const isFilled = name === 'star-filled';
+---
+
+<svg
+  aria-hidden="true"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill={isFilled ? 'currentColor' : 'none'}
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+>
+  {name === 'whatsapp' && (
+    <>
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21Z" />
+      <path d="M9 8.5a.5.5 0 0 1 .5-.5h1.1c.24 0 .44.17.49.4l.3 1.4a.5.5 0 0 1-.14.46l-.75.75a6.5 6.5 0 0 0 2.5 2.5l.75-.75a.5.5 0 0 1 .46-.14l1.4.3c.23.05.4.25.4.49v1.1a.5.5 0 0 1-.5.5A7.5 7.5 0 0 1 9 8.5Z" />
+    </>
+  )}
+  {name === 'phone' && (
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
+  )}
+  {name === 'clock' && (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  )}
+  {name === 'globe' && (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18" />
+      <path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18Z" />
+    </>
+  )}
+  {name === 'sun' && (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </>
+  )}
+  {name === 'check' && <path d="M5 12.5l4.5 4.5L19 7.5" />}
+  {(name === 'star' || name === 'star-filled') && (
+    <path d="M12 3l2.78 5.63 6.22.9-4.5 4.39 1.06 6.19L12 17.18l-5.56 2.93 1.06-6.19L3 9.53l6.22-.9L12 3Z" />
+  )}
+  {name === 'arrow-right' && (
+    <>
+      <path d="M5 12h14" />
+      <path d="M13 6l6 6-6 6" />
+    </>
+  )}
+  {name === 'chevron-down' && <path d="M6 9l6 6 6-6" />}
+  {name === 'close' && <path d="M6 6l12 12M18 6L6 18" />}
+  {name === 'compass' && (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
+    </>
+  )}
+  {name === 'map-pin' && (
+    <>
+      <path d="M12 21s-6-5.35-6-10.5a6 6 0 1 1 12 0C18 15.65 12 21 12 21Z" />
+      <circle cx="12" cy="10.5" r="2" />
+    </>
+  )}
+  {name === 'link' && (
+    <>
+      <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.2 4.7" />
+      <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.62-1.6" />
+    </>
+  )}
+  {name === 'plus' && <path d="M12 5v14M5 12h14" />}
+  {name === 'shield' && (
+    <path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6l7-3Z" />
+  )}
+</svg>

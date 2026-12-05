@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
 import { LOCALES, getLocale, getTranslations, type Locale } from '../../lib/i18n';
 
 export function getStaticPaths() {
@@ -32,7 +33,7 @@ const numbers = [
         numbers.map((item) => (
           <a
             href={`tel:${item.dial}`}
-            class="flex min-h-16 items-center justify-between gap-3 rounded-2xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-2xs transition hover:border-[var(--color-terracotta)] hover:shadow-sm active:scale-[0.99] sm:p-5"
+            class="flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-2xs transition hover:border-[var(--color-terracotta)] hover:shadow-sm active:scale-[0.99] sm:p-5"
           >
             <div class="min-w-0">
               <p class="text-base font-bold text-[var(--color-primary)]">{item.label}</p>
@@ -42,7 +43,7 @@ const numbers = [
               class="inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-xl bg-[var(--color-terracotta)] px-3.5 py-2 font-mono text-base font-bold text-white shadow-2xs tabular-nums sm:px-4 sm:text-lg"
               dir="ltr"
             >
-              <span aria-hidden="true">📞</span>
+              <Icon name="phone" size={16} class="shrink-0" />
               <span>{item.dial}</span>
             </span>
           </a>

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BookingForm from '../../../components/BookingForm.astro';
+import Icon from '../../../components/Icon.astro';
 import Map from '../../../components/Map.astro';
 import SaveToPlanButton from '../../../components/SaveToPlanButton.astro';
 import {
@@ -54,7 +55,7 @@ const routeTitle = `${getLocalizedText(route.from, lang)} → ${getLocalizedText
           href="#booking-form"
           class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--color-whatsapp)] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-[var(--color-whatsapp-hover)] active:scale-[0.98] sm:w-auto lg:hidden"
         >
-          <span aria-hidden="true">💬</span>
+          <Icon name="whatsapp" size={17} class="shrink-0" />
           <span>{t.booking.bookWhatsApp}</span>
         </a>
         <SaveToPlanButton
@@ -67,6 +68,34 @@ const routeTitle = `${getLocalizedText(route.from, lang)} → ${getLocalizedText
         />
       </div>
     </div>
+
+    <!-- 3-stat Route Facts Strip -->
+    <dl class="mt-6 grid grid-cols-1 divide-y divide-[var(--color-border)] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] sm:grid-cols-3 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse">
+      <div class="px-5 py-3.5">
+        <dt class="text-[11px] font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase">
+          {t.routes.distance}
+        </dt>
+        <dd class="mt-1 font-display text-lg font-bold text-[var(--color-primary)] tabular-nums">
+          {route.distanceKm} km
+        </dd>
+      </div>
+      <div class="px-5 py-3.5">
+        <dt class="text-[11px] font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase">
+          {t.routes.duration}
+        </dt>
+        <dd class="mt-1 font-display text-lg font-bold text-[var(--color-primary)] tabular-nums">
+          {route.durationHours}
+        </dd>
+      </div>
+      <div class="px-5 py-3.5">
+        <dt class="text-[11px] font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase">
+          {t.booking.sedan}
+        </dt>
+        <dd class="mt-1 font-display text-lg font-bold text-[var(--color-primary)] tabular-nums">
+          {t.home.fromPrice} ${route.pricing.sedan}
+        </dd>
+      </div>
+    </dl>
 
     <div class="mt-6 grid gap-6 sm:mt-8 lg:grid-cols-12 lg:gap-8">
       <div class="min-w-0 space-y-6 lg:col-span-5">
@@ -84,8 +113,8 @@ const routeTitle = `${getLocalizedText(route.from, lang)} → ${getLocalizedText
           <ul class="mt-3 space-y-2.5 text-sm text-[var(--color-ink)]">
             {
               route.highlights.map((h) => (
-                <li class="flex items-start gap-2">
-                  <span class="mt-0.5 text-[var(--color-accent)]" aria-hidden="true">✦</span>
+                <li class="flex items-start gap-2.5">
+                  <Icon name="compass" size={14} class="mt-0.5 shrink-0 text-[var(--color-accent)]" />
                   <span>{getLocalizedText(h, lang)}</span>
                 </li>
               ))
@@ -103,7 +132,10 @@ const routeTitle = `${getLocalizedText(route.from, lang)} → ${getLocalizedText
                 <li class="rounded-xl border border-[var(--color-border)]/80 bg-[var(--color-canvas)]/70 p-4">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-semibold text-[var(--color-primary)]">{prov.name}</span>
-                    <span class="shrink-0 text-xs font-bold text-[var(--color-accent)] tabular-nums">★ {prov.rating.toFixed(1)}</span>
+                    <span class="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[var(--color-accent)] tabular-nums" dir="ltr">
+                      <Icon name="star-filled" size={13} class="shrink-0" />
+                      <span>{prov.rating.toFixed(1)}</span>
+                    </span>
                   </div>
                   <p class="mt-1 text-xs leading-relaxed text-[var(--color-ink-muted)]">
                     {getLocalizedText(prov.bio, lang)}

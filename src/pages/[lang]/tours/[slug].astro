@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BookingForm from '../../../components/BookingForm.astro';
+import Icon from '../../../components/Icon.astro';
 import Map from '../../../components/Map.astro';
 import SaveToPlanButton from '../../../components/SaveToPlanButton.astro';
 import {
@@ -57,6 +58,19 @@ const tourTitle = getLocalizedText(tour.title, lang);
           <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#e6dfd1] sm:text-base">
             {getLocalizedText(tour.summary, lang)}
           </p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#e6dfd1]/95 tabular-nums sm:text-sm">
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="clock" size={14} class="shrink-0 text-[var(--color-accent-soft)]" />
+              <span>{getLocalizedText(tour.duration, lang)}</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="map-pin" size={14} class="shrink-0 text-[var(--color-accent-soft)]" />
+              <span>{getLocalizedText(tour.startCity, lang)}</span>
+            </span>
+            <span class="font-semibold text-[var(--color-accent-soft)] tabular-nums">
+              {t.home.fromPrice} ${tour.basePriceUsd}
+            </span>
+          </div>
         </div>
 
         <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center">
@@ -64,7 +78,7 @@ const tourTitle = getLocalizedText(tour.title, lang);
             href="#booking-form"
             class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--color-whatsapp)] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-[var(--color-whatsapp-hover)] active:scale-[0.98] sm:w-auto lg:hidden"
           >
-            <span aria-hidden="true">💬</span>
+            <Icon name="whatsapp" size={17} class="shrink-0" />
             <span>{t.booking.bookWhatsApp}</span>
           </a>
           <SaveToPlanButton
@@ -90,8 +104,8 @@ const tourTitle = getLocalizedText(tour.title, lang);
           <ul class="mt-3 space-y-2 text-sm text-[var(--color-ink)]">
             {
               tour.highlights.map((h) => (
-                <li class="flex items-start gap-2">
-                  <span class="text-[var(--color-accent)]" aria-hidden="true">✦</span>
+                <li class="flex items-start gap-2.5">
+                  <Icon name="compass" size={14} class="mt-0.5 shrink-0 text-[var(--color-accent)]" />
                   <span>{getLocalizedText(h, lang)}</span>
                 </li>
               ))
@@ -99,14 +113,16 @@ const tourTitle = getLocalizedText(tour.title, lang);
           </ul>
 
           <div class="temple-frieze my-5" aria-hidden="true">
-            <span class="temple-frieze-mark">✦</span>
+            <span class="temple-frieze-mark">
+              <Icon name="compass" size={14} />
+            </span>
           </div>
 
           <ul class="space-y-2 text-sm text-[var(--color-ink-muted)]">
             {
               tour.includes.map((inc) => (
-                <li class="flex items-start gap-2">
-                  <span class="text-[var(--color-whatsapp)]" aria-hidden="true">✓</span>
+                <li class="flex items-start gap-2.5">
+                  <Icon name="check" size={15} class="mt-0.5 shrink-0 text-[var(--color-whatsapp)]" />
                   <span>{getLocalizedText(inc, lang)}</span>
                 </li>
               ))

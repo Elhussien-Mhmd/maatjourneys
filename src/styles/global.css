@@ -127,6 +127,58 @@ html[dir="rtl"] .hero-scrim {
   );
 }
 
+/* Architectural editorial eyebrow with 24px gold hairline rule */
+.editorial-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.editorial-eyebrow::before {
+  content: "";
+  inline-size: 1.5rem;
+  block-size: 1px;
+  flex-shrink: 0;
+  background-color: var(--color-accent);
+}
+
+html[dir="rtl"] .editorial-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.8rem;
+}
+
+/* Architectural fare ledger row */
+.fare-ledger-row {
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 180ms ease;
+}
+
+.fare-ledger-row:hover {
+  background-color: color-mix(in srgb, var(--color-ink) 3%, transparent);
+}
+
+.fare-ledger-row .fare-arrow {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fare-ledger-row:hover .fare-arrow {
+  transform: translateX(3px);
+}
+
+html[dir="rtl"] .fare-ledger-row:hover .fare-arrow {
+  transform: translateX(-3px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Accessible visually-hidden utility */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
@@ -265,9 +317,9 @@ html[dir="rtl"] .hero-scrim {
   inline-size: max-content;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 1rem;
+  border-radius: 0.625rem;
   padding: 0.5rem;
-  box-shadow: var(--shadow-elevated);
+  box-shadow: 0 14px 32px -12px rgba(11, 29, 46, 0.22);
   color: var(--color-ink);
   opacity: 0;
   visibility: hidden;
@@ -444,10 +496,16 @@ html[dir="rtl"] .hero-scrim {
   .hover-dropdown-panel,
   .nav-popover,
   .mobile-tab-link,
-  .mobile-tab-icon {
+  .mobile-tab-icon,
+  .fare-ledger-row,
+  .fare-ledger-row .fare-arrow {
     transition: none;
     transform: none;
     translate: none;
+  }
+  .fare-ledger-row:hover .fare-arrow,
+  html[dir="rtl"] .fare-ledger-row:hover .fare-arrow {
+    transform: none;
   }
 }
 

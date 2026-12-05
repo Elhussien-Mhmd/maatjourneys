@@ -22,10 +22,10 @@ const {
 } = Astro.props;
 ---
 
-<div class="relative isolate z-0 min-w-0 max-w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-sand)] shadow-xs">
+<div class="relative isolate z-0 min-w-0 max-w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-sand)]/70 p-1 shadow-xs ring-1 ring-[var(--color-accent)]/15">
   <div
     id={id}
-    class="maat-map z-0 h-56 w-full sm:h-80"
+    class="maat-map z-0 h-56 w-full rounded-[calc(1rem-0.25rem)] bg-[var(--color-canvas)] sm:h-80"
     data-lat={lat}
     data-lng={lng}
     data-label={label}
@@ -37,6 +37,15 @@ const {
     aria-label={label}
   ></div>
 </div>
+
+<style>
+  .maat-map {
+    background-color: var(--color-canvas);
+  }
+  .maat-map :global(.leaflet-tile-pane) {
+    filter: sepia(0.14) saturate(0.92) contrast(0.98);
+  }
+</style>
 
 <script>
   import L from 'leaflet';
@@ -97,10 +106,10 @@ const {
       ).addTo(map);
 
       map.fitBounds(line.getBounds().pad(0.25));
-      startMarker.openPopup();
+      void startMarker;
       void endMarker;
     } else {
-      startMarker.openPopup();
+      void startMarker;
     }
   });
 </script>

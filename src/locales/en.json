@@ -2,7 +2,7 @@
   "brand": {
     "name": "Maat Journeys",
     "tagline": "Honest routes, timeless temples.",
-    "description": "Egypt travel guide for governorate-to-governorate private rides, ancient temples, and direct WhatsApp booking with verified local drivers."
+    "description": "Private intercity drivers across Egypt, practical temple guides, and direct WhatsApp booking with vetted local drivers."
   },
   "nav": {
     "home": "Home",
@@ -18,25 +18,25 @@
   "hero": {
     "eyebrow": "Open-Source Egypt Travel · 10 Languages",
     "title": "Travel Egypt in balance.",
-    "subtitle": "Transparent governorate-to-governorate rides, ancient temple guides, and direct WhatsApp booking with verified Egyptian drivers — zero middleman fees.",
+    "subtitle": "Fixed-fare private drivers across Egypt. No commissions, no surprise stops, no haggling — just unhurried passage between ancient sites.",
     "ctaRoutes": "Explore Routes",
     "ctaSites": "Discover Temples",
-    "ctaPlan": "Build Itinerary"
+    "ctaPlan": "Plan Your Itinerary"
   },
   "home": {
-    "featuredRoutesTitle": "Popular Governorate Routes",
-    "featuredRoutesSubtitle": "Door-to-door private cars, minivans, and minibuses across Egypt with upfront estimates.",
+    "featuredRoutesTitle": "Intercity Private Routes",
+    "featuredRoutesSubtitle": "Fixed-fare private sedans, minivans, and minibuses between Egypt's historic cities.",
     "featuredSitesTitle": "Iconic Temples & Sacred Sites",
-    "featuredSitesSubtitle": "Opening hours, ticket prices, dress codes, maps, and offline-ready historical notes.",
+    "featuredSitesSubtitle": "Opening hours, ticket prices, dress etiquette, maps, and offline-ready historical notes.",
     "featuredToursTitle": "Curated Day & Multi-Day Tours",
-    "featuredToursSubtitle": "Flexible itineraries confirmed directly with local agencies and Egyptologists.",
-    "howItWorksTitle": "How Direct WhatsApp Booking Works",
-    "step1Title": "1. Pick your route & vehicle",
-    "step1Desc": "Select cities, travel date, passenger count, and vehicle class to see an instant estimate.",
-    "step2Title": "2. Tap Book via WhatsApp",
-    "step2Desc": "A pre-filled message opens in your language directly with a verified local provider.",
-    "step3Title": "3. Confirm & pay on arrival",
-    "step3Desc": "Agree on pickup details directly — pay in cash on arrival or via a provider payment link.",
+    "featuredToursSubtitle": "Unhurried itineraries arranged directly with licensed local guides and drivers.",
+    "howItWorksTitle": "Booking, Directly with Your Driver",
+    "step1Title": "Choose your route and vehicle",
+    "step1Desc": "Pick your cities, travel date, and vehicle class to see a fixed-fare estimate in your browser.",
+    "step2Title": "Message your driver directly",
+    "step2Desc": "Open a pre-filled WhatsApp note in your language and speak straight with a vetted Egyptian driver.",
+    "step3Title": "Meet at pickup, pay on arrival",
+    "step3Desc": "Confirm your hotel or airport pickup time in chat, then settle in cash on arrival or by link.",
     "viewAll": "View all",
     "fromPrice": "From"
   },

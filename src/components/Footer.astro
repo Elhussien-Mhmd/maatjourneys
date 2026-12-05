@@ -18,9 +18,9 @@ const t = getTranslations(lang);
 const currentPath = Astro.url.pathname;
 ---
 
-<footer class="mt-16 border-t border-[var(--color-border)] bg-[var(--color-primary-deep)] text-[#e7e2d8] sm:mt-20">
+<footer class="mt-16 border-t border-[var(--color-hairline)] bg-[var(--color-primary-deep)] text-[#e7e2d8] sm:mt-20">
   <div class="site-footer-inner mx-auto max-w-6xl px-4 pt-12 pb-24 sm:px-6 lg:pb-12">
-    <div class="grid gap-8 md:grid-cols-2 md:gap-10">
+    <div class="grid gap-8 md:grid-cols-2 md:gap-12">
       <div class="min-w-0">
         <div class="flex items-center gap-2.5">
           <img src={withBase('/favicon.svg')} alt="" width="32" height="32" class="shrink-0 rounded-lg" />
@@ -33,7 +33,7 @@ const currentPath = Astro.url.pathname;
 
       <div class="min-w-0">
         <h2 class="font-display text-lg font-semibold text-[var(--color-accent-soft)]">{t.nav.menu}</h2>
-        <ul class="mt-2 grid grid-cols-2 gap-1 text-sm sm:grid-cols-3">
+        <ul class="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-sm sm:grid-cols-3">
           <li>
             <a
               href={localizePath('/routes', lang)}
@@ -87,9 +87,9 @@ const currentPath = Astro.url.pathname;
     </div>
 
     <!-- Full-width single-row language strip (all 10 visible on desktop, horizontal scroll-snap on mobile) -->
-    <div class="mt-8 border-t border-white/10 pt-6">
-      <div class="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
-        <span class="shrink-0 text-xs font-semibold tracking-wider text-[var(--color-accent-soft)] uppercase">
+    <div class="mt-10 border-t border-white/12 pt-6">
+      <div class="flex min-w-0 flex-col gap-2.5 sm:flex-row sm:items-center">
+        <span class="shrink-0 text-xs font-semibold tracking-wider text-[var(--color-accent-soft)] uppercase rtl:tracking-normal rtl:normal-case">
           {t.nav.language}:
         </span>
         <div class="scroll-strip scroll-strip-fade -mx-3 flex min-w-0 flex-1 items-center gap-2 py-1 sm:mx-0">
@@ -116,8 +116,8 @@ const currentPath = Astro.url.pathname;
       </div>
     </div>
 
-    <div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-5 text-xs text-[#a9a192]">
-      <span>© {new Date().getFullYear()} Maat Journeys (maatjourneys.com)</span>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-5 text-xs text-[#a9a192]">
+      <span class="tabular-nums">© {new Date().getFullYear()} Maat Journeys (maatjourneys.com)</span>
     </div>
   </div>
 </footer>

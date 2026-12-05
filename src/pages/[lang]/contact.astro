@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
 import { LOCALES, getLocale, getLocalizedText, getTranslations, type Locale } from '../../lib/i18n';
 import { sanitizePhone } from '../../lib/whatsapp';
 
@@ -11,6 +12,57 @@ export function getStaticPaths() {
 const lang: Locale = getLocale(Astro.params.lang);
 const t = getTranslations(lang);
 const providers = await getCollection('providers');
+
+const emailSectionCopy: Partial<Record<Locale, { heading: string; responseHint: string }>> & {
+  en: { heading: string; responseHint: string };
+} = {
+  en: {
+    heading: 'Send an Email Inquiry',
+    responseHint: 'Direct driver replies typically within 2 hours.',
+  },
+  ar: {
+    heading: 'أرسل استفساراً عبر البريد',
+    responseHint: 'يرد السائقون مباشرة خلال ساعتين في العادة.',
+  },
+  fr: {
+    heading: 'Envoyer une demande par e-mail',
+    responseHint: 'Réponse directe des chauffeurs généralement sous 2 heures.',
+  },
+  de: {
+    heading: 'Anfrage per E-Mail senden',
+    responseHint: 'Direkte Fahrer-Antworten in der Regel innerhalb von 2 Stunden.',
+  },
+  es: {
+    heading: 'Enviar una consulta por correo',
+    responseHint: 'Los conductores responden directamente en unas 2 horas.',
+  },
+  it: {
+    heading: 'Invia una richiesta via e-mail',
+    responseHint: 'Gli autisti rispondono direttamente di solito entro 2 ore.',
+  },
+  pt: {
+    heading: 'Enviar uma consulta por e-mail',
+    responseHint: 'Os motoristas respondem diretamente em cerca de 2 horas.',
+  },
+  ru: {
+    heading: 'Отправить запрос на почту',
+    responseHint: 'Водители обычно отвечают напрямую в течение 2 часов.',
+  },
+  zh: {
+    heading: '发送邮件咨询',
+    responseHint: '司机通常会在 2 小时内直接回复。',
+  },
+  ja: {
+    heading: 'メールでお問い合わせ',
+    responseHint: 'ドライバーから通常2時間以内に直接返信が届きます。',
+  },
+};
+
+const emailCopy = emailSectionCopy[lang] ?? emailSectionCopy.en;
+
+function formatEgyptPhone(phone: string): string {
+  return phone.replace(/^(\+20)(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4');
+}
 ---
 
 <BaseLayout lang={lang} title={t.nav.contact}>
@@ -31,23 +83,25 @@ const providers = await getCollection('providers');
                 <span class="text-xs font-semibold tracking-wider text-[var(--color-accent)] uppercase">
                   {getLocalizedText(provider.city, lang)}
                 </span>
-                <span class="shrink-0 text-xs font-bold text-[var(--color-accent)]" dir="ltr">
-                  ★ {provider.rating.toFixed(1)}
+                <span class="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[var(--color-accent)] tabular-nums" dir="ltr">
+                  <Icon name="star-filled" size={13} class="shrink-0" />
+                  <span>{provider.rating.toFixed(1)}</span>
                 </span>
               </div>
               <h2 class="mt-1.5 font-editorial text-xl font-bold text-[var(--color-primary)]">
                 {provider.name}
               </h2>
               {provider.verified && (
-                <p class="mt-1 text-xs font-medium text-[var(--color-primary)]">
-                  ✓ {t.booking.verifiedProvider}
+                <p class="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-primary)]">
+                  <Icon name="check" size={14} class="shrink-0 text-[var(--color-whatsapp)]" />
+                  <span>{t.booking.verifiedProvider}</span>
                 </p>
               )}
               <p class="mt-2 text-xs leading-relaxed text-[var(--color-ink-muted)]">
                 {getLocalizedText(provider.bio, lang)}
               </p>
-              <p class="mt-2 font-mono text-xs font-semibold text-[var(--color-primary)]" dir="ltr">
-                {provider.phone}
+              <p class="mt-2 font-mono text-xs font-semibold text-[var(--color-primary)] tabular-nums" dir="ltr">
+                {formatEgyptPhone(provider.phone)}
               </p>
             </div>
 
@@ -58,14 +112,14 @@ const providers = await getCollection('providers');
                 rel="noopener noreferrer"
                 class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[var(--color-whatsapp)] px-3 py-2 text-xs font-bold text-white transition hover:bg-[var(--color-whatsapp-hover)] active:scale-[0.98]"
               >
-                <span aria-hidden="true">💬</span>
+                <Icon name="whatsapp" size={16} class="shrink-0" />
                 <span>WhatsApp</span>
               </a>
               <a
                 href={`tel:${provider.phone}`}
                 class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-sand)] active:scale-[0.98]"
               >
-                <span aria-hidden="true">📞</span>
+                <Icon name="phone" size={15} class="shrink-0" />
                 <span>{t.booking.callProvider}</span>
               </a>
             </div>
@@ -76,9 +130,16 @@ const providers = await getCollection('providers');
 
     <form
       id="contact-form"
+      aria-labelledby="contact-form-heading"
       class="mt-6 space-y-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-xs sm:mt-8 sm:p-8"
       data-submitted-msg={t.contact.submitted}
     >
+      <div class="border-b border-[var(--color-border)]/70 pb-4">
+        <h2 id="contact-form-heading" class="font-display text-xl font-bold text-[var(--color-primary)] sm:text-2xl">
+          {emailCopy.heading}
+        </h2>
+        <p class="mt-1 text-sm text-[var(--color-ink-muted)]">{emailCopy.responseHint}</p>
+      </div>
       <div>
         <label for="contact-email" class="mb-1.5 block text-sm font-semibold text-[var(--color-ink)]">
           {t.contact.emailLabel} <span aria-hidden="true" class="text-[var(--color-terracotta)]">*</span>
