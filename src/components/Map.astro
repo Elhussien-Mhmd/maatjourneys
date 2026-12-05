@@ -7,6 +7,9 @@ export interface MapPinItem {
   lat: number;
   lng: number;
   type?: 'site' | 'route' | 'tour';
+  category?: 'temples' | 'museums' | 'activities';
+  image?: string;
+  description?: string;
   slug?: string;
 }
 
@@ -221,6 +224,9 @@ const ui = {
       lat: number;
       lng: number;
       type?: 'site' | 'route' | 'tour';
+      category?: 'temples' | 'museums' | 'activities';
+      image?: string;
+      description?: string;
       slug?: string;
     }>;
 
@@ -247,10 +253,42 @@ const ui = {
     }).addTo(map);
 
     let routeBounds: L.LatLngBounds | null = null;
+    let selectionSeq = 0;
     const extraLocalPlaces: EgyptPlace[] = [];
+    const markerEntries: Array<{ category?: string; marker: L.CircleMarker }> = [];
+    const markersFeatureGroup = L.featureGroup().addTo(map);
+
+    function createMarkerPopup(m: (typeof customMarkers)[number]): HTMLElement {
+      const box = document.createElement('div');
+      box.className = 'w-48 space-y-1.5';
+      if (m.image) {
+        const img = document.createElement('img');
+        img.src = m.image;
+        img.alt = m.label;
+        img.loading = 'lazy';
+        img.className = 'h-24 w-full rounded-lg object-cover';
+        box.append(img);
+      }
+      const title = document.createElement('p');
+      title.className = 'font-bold text-xs leading-snug text-[#173753] m-0';
+      title.textContent = m.label;
+      box.append(title);
+      if (m.sublabel) {
+        const sub = document.createElement('p');
+        sub.className = 'text-[11px] font-medium text-[#525b61] m-0';
+        sub.textContent = m.sublabel;
+        box.append(sub);
+      }
+      if (m.description) {
+        const desc = document.createElement('p');
+        desc.className = 'text-[11px] leading-snug text-[#3a4248] m-0';
+        desc.textContent = m.description;
+        box.append(desc);
+      }
+      return box;
+    }
 
     if (customMarkers.length > 0) {
-      const group = L.featureGroup();
       customMarkers.forEach((m) => {
         extraLocalPlaces.push({
           name: m.label,
@@ -261,7 +299,13 @@ const ui = {
           slug: m.slug,
         });
         const color =
-          m.type === 'site' ? '#B8862D' : m.type === 'tour' ? '#A84A2E' : '#173753';
+          m.category === 'temples' || m.type === 'site'
+            ? '#B8862D'
+            : m.category === 'museums' || m.type === 'tour'
+              ? '#A84A2E'
+              : m.category === 'activities'
+                ? '#0E7490'
+                : '#173753';
         const marker = L.circleMarker([m.lat, m.lng], {
           radius: 8,
           color: '#173753',
@@ -269,15 +313,15 @@ const ui = {
           fillColor: color,
           fillOpacity: 0.92,
         })
-          .addTo(group)
-          .bindPopup(m.sublabel ? `<strong>${m.label}</strong><br/><small>${m.sublabel}</small>` : m.label);
+          .addTo(markersFeatureGroup)
+          .bindPopup(createMarkerPopup(m));
 
         marker.on('click', () => {
           selectPoint(m.label, m.lat, m.lng, m.type, m.slug, false, ++selectionSeq, false);
         });
+        markerEntries.push({ category: m.category, marker });
       });
-      group.addTo(map);
-      routeBounds = group.getBounds().pad(0.18);
+      routeBounds = markersFeatureGroup.getBounds().pad(0.18);
       map.fitBounds(routeBounds);
     } else {
       const startMarker = L.circleMarker([lat, lng], {
@@ -342,7 +386,6 @@ const ui = {
     const extLink = widget.querySelector<HTMLAnchorElement>('.maat-map-ext');
 
     let userPin: L.CircleMarker | null = null;
-    let selectionSeq = 0;
     const routeOverlayLayer = L.layerGroup().addTo(map);
     let currentSelection: {
       label: string;
@@ -476,6 +519,21 @@ const ui = {
       const detail = (ev as CustomEvent<{ mapId: string; lat: number; lng: number }>).detail;
       if (!detail || detail.mapId !== el.id) return;
       map.setView([detail.lat, detail.lng], Math.max(map.getZoom(), 11), { animate: true });
+    });
+
+    document.addEventListener('maat:filter-markers', (ev: Event) => {
+      const detail = (ev as CustomEvent<{ mapId: string; category: string }>).detail;
+      if (!detail || detail.mapId !== el.id || markerEntries.length === 0) return;
+      markersFeatureGroup.clearLayers();
+      markerEntries.forEach(({ category, marker }) => {
+        if (detail.category === 'all' || category === detail.category) {
+          markersFeatureGroup.addLayer(marker);
+        }
+      });
+      if (markersFeatureGroup.getLayers().length > 0) {
+        routeBounds = markersFeatureGroup.getBounds().pad(0.18);
+        map.fitBounds(routeBounds, { animate: true });
+      }
     });
 
     document.dispatchEvent(
