@@ -26,13 +26,6 @@ const tours = await getCollection('tours');
 const featuredTour = tours[0]?.data;
 const secondaryTours = tours.slice(1);
 
-const languageLabel =
-  lang === 'en'
-    ? `${LOCALES.length} Languages`
-    : lang === 'ar'
-      ? '١٠ لغات'
-      : `${LOCALES.length} ${t.nav.language}`;
-
 const stripStepPrefix = (title: string) => title.replace(/^\s*[0-9٠-٩]+[.)\-:]?\s*/, '');
 const steps = [
   { num: '01', title: stripStepPrefix(t.home.step1Title), desc: t.home.step1Desc },
@@ -92,24 +85,6 @@ const steps = [
             <Icon name="arrow-right" size={15} class="shrink-0 rtl:rotate-180" />
           </a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Trust & Value Strip -->
-  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)]/90">
-    <div class="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[var(--color-border)]/70 px-4 text-xs font-medium text-[var(--color-ink-muted)] sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:divide-[var(--color-border)] sm:px-6">
-      <div class="flex min-w-0 items-center gap-2.5 py-3 sm:justify-center sm:px-4 sm:py-4">
-        <Icon name="globe" size={16} class="shrink-0 text-[var(--color-primary)]" />
-        <span class="min-w-0 tabular-nums">{languageLabel}</span>
-      </div>
-      <div class="flex min-w-0 items-center gap-2.5 py-3 sm:justify-center sm:px-4 sm:py-4">
-        <Icon name="whatsapp" size={16} class="shrink-0 text-[var(--color-whatsapp)]" />
-        <span class="min-w-0">{t.booking.bookWhatsApp}</span>
-      </div>
-      <div class="flex min-w-0 items-center gap-2.5 py-3 sm:justify-center sm:px-4 sm:py-4">
-        <Icon name="shield" size={16} class="shrink-0 text-[var(--color-accent)]" />
-        <span class="min-w-0">{t.booking.verifiedProvider}</span>
       </div>
     </div>
   </section>
