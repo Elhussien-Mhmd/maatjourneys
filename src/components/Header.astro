@@ -90,8 +90,8 @@ function isCurrent(href: string): boolean {
           </svg>
         </button>
 
-        <div id="theme-row-panel" class="hover-dropdown-panel" role="group" aria-label="Temple Theme">
-          <div class="flex min-w-[11.5rem] flex-col gap-0.5">
+        <div id="theme-row-panel" class="hover-dropdown-panel theme-menu-panel" role="group" aria-label="Temple Theme">
+          <div class="flex flex-col gap-0.5">
             {
               THEME_PRESETS.map((preset) => (
                 <button
@@ -129,14 +129,14 @@ function isCurrent(href: string): boolean {
           </svg>
         </button>
 
-        <div id="lang-row-panel" class="hover-dropdown-panel lang-row-panel" role="group" aria-label={t.nav.language}>
-          <ul class="grid grid-cols-2 gap-1 sm:min-w-[17.5rem]">
+        <div id="lang-row-panel" class="hover-dropdown-panel lang-menu-panel" role="group" aria-label={t.nav.language}>
+          <ul class="grid grid-cols-2 gap-1.5">
             {
               LOCALES.map((code) => {
                 const meta = LOCALE_META[code];
                 const active = code === lang;
                 return (
-                  <li>
+                  <li class="min-w-0">
                     <a
                       href={switchLocalePath(currentPath, code)}
                       hreflang={code}
@@ -144,14 +144,14 @@ function isCurrent(href: string): boolean {
                       dir={meta.dir}
                       aria-current={active ? 'true' : undefined}
                       class:list={[
-                        'flex min-h-11 items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors md:min-h-10',
+                        'flex min-h-11 items-center justify-between gap-2 overflow-hidden rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors md:min-h-10',
                         active
                           ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)]'
                           : 'text-[var(--color-ink)] hover:bg-[var(--color-sand)]',
                       ]}
                     >
-                      <span>{meta.nativeName}</span>
-                      <span class="text-[11px] uppercase opacity-60">{code}</span>
+                      <span class="truncate">{meta.nativeName}</span>
+                      <span class="shrink-0 text-[11px] uppercase opacity-60">{code}</span>
                     </a>
                   </li>
                 );

@@ -262,6 +262,7 @@ html[dir="rtl"] .hero-scrim {
   inset-block-start: calc(100% + 0.5rem);
   inset-inline-end: 0;
   z-index: 50;
+  inline-size: max-content;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 1rem;
@@ -273,6 +274,14 @@ html[dir="rtl"] .hero-scrim {
   transform: translateY(-4px);
   pointer-events: none;
   transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+}
+
+.theme-menu-panel {
+  inline-size: 13.5rem;
+}
+
+.lang-menu-panel {
+  inline-size: 21rem;
 }
 
 /* Invisible hover bridge so moving pointer from trigger to panel never closes it */
@@ -341,10 +350,13 @@ html[dir="rtl"] .hero-scrim {
 
 /* Keep dropdown column menus cleanly inside mobile viewports */
 @media (max-width: 767px) {
-  .hover-dropdown-panel {
+  .hover-dropdown-panel,
+  .theme-menu-panel,
+  .lang-menu-panel {
     position: fixed;
     inset-block-start: calc(env(safe-area-inset-top, 0px) + 4.25rem);
     inset-inline: 0.75rem;
+    inline-size: auto;
     max-inline-size: calc(100dvw - 1.5rem);
     max-block-size: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 7rem);
     overflow-y: auto;
