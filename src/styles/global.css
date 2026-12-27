@@ -210,6 +210,10 @@ html[dir="rtl"] .fare-ledger-row:hover .fare-arrow {
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
+.maat-select {
+  padding-inline-end: 2.25rem;
+}
+
 .maat-input:is(:user-invalid, .user-invalid-fallback),
 .maat-select:is(:user-invalid, .user-invalid-fallback),
 .maat-textarea:is(:user-invalid, .user-invalid-fallback) {
@@ -433,6 +437,11 @@ html[dir="rtl"] .fare-ledger-row:hover .fare-arrow {
   border-block-start: 1px solid var(--color-border);
   box-shadow: 0 -8px 24px -16px rgba(11, 29, 46, 0.25);
   padding-block-end: env(safe-area-inset-bottom, 0px);
+}
+
+.mobile-tab-bar ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .mobile-tab-link {

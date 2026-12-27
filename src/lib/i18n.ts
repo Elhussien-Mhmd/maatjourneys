@@ -26,6 +26,19 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = 'en';
 
+export const EXPLORE_LABELS: Record<Locale, string> = {
+  en: 'Explore',
+  ar: 'استكشف',
+  fr: 'Explorer',
+  de: 'Entdecken',
+  es: 'Explorar',
+  it: 'Esplora',
+  ru: 'Обзор',
+  zh: '探索',
+  ja: '探す',
+  pt: 'Explorar',
+};
+
 export interface LocaleMeta {
   code: Locale;
   name: string;

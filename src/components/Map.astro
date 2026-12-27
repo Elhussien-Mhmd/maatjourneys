@@ -52,8 +52,8 @@ const ui = {
   searchLabel: isAr ? 'بحث في الخريطة' : 'Search map',
   hint: routeMode
     ? isAr
-      ? 'اضغط على أي مكان في الخريطة أو المعالم أو ابحث أعلاه لإضافة النقطة ١ ثم النقطة ٢...'
-      : 'Tap anywhere on Egypt, click a landmark pin, or search above to add Point 1, Point 2...'
+      ? 'مرّر للتكبير · اضغط على أي معلم لإضافته إلى مسارك'
+      : 'Scroll to zoom · Tap any pin to add it to your route'
     : isAr
       ? 'اضغط على الخريطة لاختيار نقطة الالتقاء أو ابحث أعلاه'
       : 'Tap anywhere on the map to pin a location, or search above',
@@ -65,7 +65,7 @@ const ui = {
   openMaps: isAr ? 'خرائط جوجل' : 'Google Maps',
   away: isAr ? 'كم' : 'km',
   noResults: isAr ? 'لم يتم العثور على نتائج في مصر' : 'No matching places found in Egypt',
-  clickToAdd: isAr ? 'اضغط للإضافة للمسار' : 'Click pin to add Point',
+  clickToAdd: isAr ? 'اضغط للإضافة للمسار' : 'Click to add to route',
 };
 ---
 
@@ -87,7 +87,7 @@ const ui = {
             autocomplete="off"
             autocorrect="off"
             spellcheck="false"
-            class="maat-map-search maat-input min-h-11 py-2 ps-3 pe-9 text-sm"
+            class="maat-map-search maat-input min-h-11 py-2 ps-3 pe-10 text-sm"
           />
           <span class="pointer-events-none absolute inset-y-0 end-3 flex items-center text-[var(--color-ink-muted)]">
             <Icon name="map-pin" size={15} />
@@ -415,12 +415,12 @@ const ui = {
         }
 
         marker.on('click', () => {
-          selectPoint(m.label, m.lat, m.lng, m.type, m.slug, false, ++selectionSeq, false);
+          selectPoint(m.label, m.lat, m.lng, m.type, m.slug, false, ++selectionSeq, false, m.sublabel);
         });
         markerEntries.push({ category: m.category, marker });
       });
-      routeBounds = markersFeatureGroup.getBounds().pad(0.18);
-      map.fitBounds(routeBounds);
+      routeBounds = markersFeatureGroup.getBounds().pad(0.06);
+      map.fitBounds(routeBounds, { maxZoom: 6 });
 
       const syncZoomTier = () => {
         const z = map.getZoom();
@@ -509,6 +509,7 @@ const ui = {
       dropPin = true,
       selectionId = ++selectionSeq,
       isUpdate = false,
+      sublabel?: string,
     ) {
       if (dropPin && !routeMode) {
         if (!userPin) {
@@ -564,6 +565,7 @@ const ui = {
           detail: {
             mapId: el?.id || '',
             label: name,
+            sublabel: sublabel || '',
             lat: pLat,
             lng: pLng,
             type,
@@ -621,9 +623,10 @@ const ui = {
     });
 
     document.addEventListener('maat:focus-point', (ev: Event) => {
-      const detail = (ev as CustomEvent<{ mapId: string; lat: number; lng: number }>).detail;
+      const detail = (ev as CustomEvent<{ mapId: string; lat: number; lng: number; zoom?: number }>).detail;
       if (!detail || detail.mapId !== el.id) return;
-      map.setView([detail.lat, detail.lng], Math.max(map.getZoom(), 11), { animate: true });
+      const targetZoom = typeof detail.zoom === 'number' ? detail.zoom : Math.max(map.getZoom(), 8);
+      map.setView([detail.lat, detail.lng], targetZoom, { animate: true });
     });
 
     document.addEventListener('maat:filter-markers', (ev: Event) => {
@@ -636,8 +639,8 @@ const ui = {
         }
       });
       if (markersFeatureGroup.getLayers().length > 0) {
-        routeBounds = markersFeatureGroup.getBounds().pad(0.18);
-        map.fitBounds(routeBounds, { animate: true });
+        routeBounds = markersFeatureGroup.getBounds().pad(0.08);
+        map.fitBounds(routeBounds, { animate: true, maxZoom: 7 });
       }
     });
 
@@ -682,8 +685,8 @@ const ui = {
           btn.addEventListener('click', () => {
             closeResults();
             if (searchInput) searchInput.value = place.name;
-            map.setView([place.lat, place.lng], Math.max(zoom, 13), { animate: true });
-            selectPoint(place.name, place.lat, place.lng, place.type, place.slug, true, ++selectionSeq, false);
+            map.setView([place.lat, place.lng], routeMode ? Math.max(map.getZoom(), 9) : Math.max(zoom, 13), { animate: true });
+            selectPoint(place.name, place.lat, place.lng, place.type, place.slug, true, ++selectionSeq, false, place.sublabel);
           });
           li.append(btn);
           resultsList.append(li);

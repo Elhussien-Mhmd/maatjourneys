@@ -1,5 +1,6 @@
 ---
 import {
+  EXPLORE_LABELS,
   LOCALES,
   LOCALE_META,
   getTranslations,
@@ -33,29 +34,13 @@ const currentPath = Astro.url.pathname;
 
       <div class="min-w-0">
         <h2 class="font-display text-lg font-semibold text-[var(--color-accent-soft)]">{t.nav.menu}</h2>
-        <ul class="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-sm sm:grid-cols-3">
+        <ul class="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-sm">
           <li>
             <a
-              href={localizePath('/routes', lang)}
+              href={localizePath('/explore', lang)}
               class="inline-flex min-h-11 w-full items-center rounded-lg px-2 text-[#e7e2d8] transition-colors hover:bg-white/10 hover:text-white"
             >
-              {t.nav.routes}
-            </a>
-          </li>
-          <li>
-            <a
-              href={localizePath('/sites', lang)}
-              class="inline-flex min-h-11 w-full items-center rounded-lg px-2 text-[#e7e2d8] transition-colors hover:bg-white/10 hover:text-white"
-            >
-              {t.nav.sites}
-            </a>
-          </li>
-          <li>
-            <a
-              href={localizePath('/tours', lang)}
-              class="inline-flex min-h-11 w-full items-center rounded-lg px-2 text-[#e7e2d8] transition-colors hover:bg-white/10 hover:text-white"
-            >
-              {t.nav.tours}
+              {EXPLORE_LABELS[lang]}
             </a>
           </li>
           <li>

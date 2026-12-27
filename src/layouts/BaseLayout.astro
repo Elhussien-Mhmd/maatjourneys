@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import {
+  EXPLORE_LABELS,
   LOCALES,
   getDir,
   getTranslations,
@@ -40,10 +41,9 @@ function isCurrentTab(href: string): boolean {
 
 const mobileTabs = [
   { key: 'home', href: localizePath('/', lang), label: t.nav.home, shortLabel: shortTabLabel(t.nav.home) },
-  { key: 'routes', href: localizePath('/routes', lang), label: t.nav.routes, shortLabel: shortTabLabel(t.nav.routes) },
-  { key: 'sites', href: localizePath('/sites', lang), label: t.nav.sites, shortLabel: shortTabLabel(t.nav.sites) },
-  { key: 'tours', href: localizePath('/tours', lang), label: t.nav.tours, shortLabel: shortTabLabel(t.nav.tours) },
+  { key: 'explore', href: localizePath('/explore', lang), label: EXPLORE_LABELS[lang], shortLabel: shortTabLabel(EXPLORE_LABELS[lang]) },
   { key: 'plan', href: localizePath('/plan', lang), label: t.nav.plan, shortLabel: shortTabLabel(t.nav.plan) },
+  { key: 'contact', href: localizePath('/contact', lang), label: t.nav.contact, shortLabel: shortTabLabel(t.nav.contact) },
 ] as const;
 ---
 
@@ -100,7 +100,7 @@ const mobileTabs = [
 
     <!-- Fixed Mobile Bottom Tab Bar (Thumb-Zone Navigation) -->
     <nav aria-label={t.nav.menu} class="mobile-tab-bar lg:hidden">
-      <ul class="mx-auto grid max-w-lg grid-cols-5">
+      <ul class="mx-auto grid max-w-lg grid-cols-4">
         {
           mobileTabs.map((tab) => {
             const current = isCurrentTab(tab.href);
@@ -120,21 +120,7 @@ const mobileTabs = [
                         <path d="M9.5 20v-6h5v6" />
                       </svg>
                     )}
-                    {tab.key === 'routes' && (
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="6" cy="6" r="2.5" />
-                        <circle cx="18" cy="18" r="2.5" />
-                        <path d="M8.5 6H15a3 3 0 010 6H9a3 3 0 000 6h6.5" />
-                      </svg>
-                    )}
-                    {tab.key === 'sites' && (
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 20h18" />
-                        <path d="M4 10h16l-2-5H6l-2 5z" />
-                        <path d="M6.5 10v10M10.5 10v10M13.5 10v10M17.5 10v10" />
-                      </svg>
-                    )}
-                    {tab.key === 'tours' && (
+                    {tab.key === 'explore' && (
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="9" />
                         <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
@@ -145,6 +131,11 @@ const mobileTabs = [
                         <rect x="4" y="5" width="16" height="16" rx="2" />
                         <path d="M8 3v4M16 3v4M4 10h16" />
                         <path d="M9 15l2 2 4-4" />
+                      </svg>
+                    )}
+                    {tab.key === 'contact' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
                       </svg>
                     )}
                   </span>

@@ -1,0 +1,237 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  EXPLORE_LABELS,
+  LOCALES,
+  getLocale,
+  getLocalizedText,
+  getTranslations,
+  localizePath,
+  withBase,
+  type Locale,
+} from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const t = getTranslations(lang);
+
+const [routes, sites, tours] = await Promise.all([
+  getCollection('routes'),
+  getCollection('sites'),
+  getCollection('tours'),
+]);
+
+const exploreTitleMap: Record<Locale, string> = {
+  en: 'Routes, Temples & Private Tours',
+  ar: 'الطرق والمعابد والجولات الخاصة',
+  fr: 'Trajets, temples & excursions privées',
+  de: 'Strecken, Tempel & private Touren',
+  es: 'Rutas, templos y tours privados',
+  it: 'Tratte, templi e tour privati',
+  ru: 'Маршруты, храмы и частные туры',
+  zh: '路线、神庙与包车游览',
+  ja: 'ルート・神殿・プライベートツアー',
+  pt: 'Rotas, templos e passeios privados',
+};
+
+const exploreSubtitleMap: Record<Locale, string> = {
+  en: 'Browse every private intercity transfer, historic temple, and curated day tour across Egypt in one place.',
+  ar: 'تصفح جميع خطوط الانتقال الخاصة بين المحافظات، والمعابد التاريخية، والجولات اليومية في مصر في مكان واحد.',
+  fr: 'Retrouvez tous nos transferts privés, temples antiques et excursions à la journée en Égypte sur une seule page.',
+  de: 'Alle privaten Überlandtransfers, historischen Tempel und Tagestouren in Ägypten auf einen Blick.',
+  es: 'Explora todos los traslados privados, templos históricos y excursiones por Egipto en una sola página.',
+  it: 'Tutti i trasferimenti privati, i templi storici e i tour giornalieri in Egitto in un unico posto.',
+  ru: 'Все частные трансферы, древние храмы и дневные туры по Египту на одной странице.',
+  zh: '一页浏览埃及全部城际包车路线、古埃及神庙与精选一日游。',
+  ja: 'エジプトの専用送迎ルート、古代神殿、プライベート日帰りツアーを1ページでご覧いただけます。',
+  pt: 'Veja todos os traslados privados, templos históricos e passeios pelo Egito em um só lugar.',
+};
+---
+
+<BaseLayout lang={lang} title={EXPLORE_LABELS[lang]}>
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-14">
+    <header class="max-w-3xl">
+      <p class="editorial-eyebrow">{EXPLORE_LABELS[lang]}</p>
+      <h1 class="mt-2.5 font-display text-3xl font-bold leading-tight text-[var(--color-primary)] sm:text-5xl">
+        {exploreTitleMap[lang]}
+      </h1>
+      <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)] sm:mt-3 sm:text-base">
+        {exploreSubtitleMap[lang]}
+      </p>
+    </header>
+
+    <div class="mt-10 space-y-12 sm:mt-12 sm:space-y-16">
+      <!-- 1. Private Intercity Routes -->
+      <section id="routes-section" class="scroll-mt-24">
+        <div class="border-b border-[var(--color-border)] pb-3.5 sm:pb-4">
+          <p class="editorial-eyebrow">{t.nav.routes}</p>
+          <h2 class="mt-2 font-display text-2xl font-bold leading-tight text-[var(--color-primary)] sm:text-3xl">
+            {t.home.featuredRoutesTitle}
+          </h2>
+        </div>
+
+        <div class="mt-5 grid gap-4 sm:mt-6 sm:gap-6 md:grid-cols-2">
+          {
+            routes.map(({ data: route }) => (
+              <a href={localizePath(`/routes/${route.slug}`, lang)} class="temple-card group grid min-w-0 overflow-hidden active:scale-[0.99] sm:grid-cols-12">
+                {route.image && (
+                  <div class="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-sand)] sm:col-span-5 sm:aspect-auto">
+                    <img
+                      src={withBase(route.image)}
+                      alt={`${getLocalizedText(route.from, lang)} to ${getLocalizedText(route.to, lang)}`}
+                      loading="lazy"
+                      decoding="async"
+                      class="card-photo h-full w-full object-cover"
+                    />
+                  </div>
+                )}
+                <div class="flex min-w-0 flex-col justify-between p-4 sm:col-span-7 sm:p-6">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+                      <span dir="ltr" class="rounded-full bg-[var(--color-sand)] px-2.5 py-1 tabular-nums text-[var(--color-primary)]">
+                        {route.distanceKm} km · {route.durationHours}
+                      </span>
+                      <span class="text-sm font-bold tabular-nums text-[var(--color-terracotta)] sm:text-base">
+                        {t.home.fromPrice} <span dir="ltr">${route.pricing.sedan}</span>
+                      </span>
+                    </div>
+                    <h3 class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-editorial text-xl font-bold leading-snug text-[var(--color-primary)] group-hover:text-[var(--color-accent)] sm:mt-4 sm:text-2xl">
+                      <span>{getLocalizedText(route.from, lang)}</span>
+                      <Icon name="arrow-right" size={17} class="shrink-0 text-[var(--color-accent)] rtl:rotate-180" />
+                      <span>{getLocalizedText(route.to, lang)}</span>
+                    </h3>
+                    <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                      {getLocalizedText(route.summary, lang)}
+                    </p>
+                  </div>
+                  <div class="mt-4 flex items-center justify-between gap-2 border-t border-[var(--color-border)]/70 pt-3 text-xs font-semibold text-[var(--color-primary)]">
+                    <span class="min-w-0 truncate tabular-nums">
+                      {t.booking.sedan}: <span dir="ltr">${route.pricing.sedan}</span> · {t.booking.minivan}: <span dir="ltr">${route.pricing.minivan}</span>
+                    </span>
+                    <Icon name="arrow-right" size={15} class="shrink-0 transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                  </div>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 2. Temples & Archaeological Sites -->
+      <section id="sites-section" class="scroll-mt-24">
+        <div class="border-b border-[var(--color-border)] pb-3.5 sm:pb-4">
+          <p class="editorial-eyebrow">{t.nav.sites}</p>
+          <h2 class="mt-2 font-display text-2xl font-bold leading-tight text-[var(--color-primary)] sm:text-3xl">
+            {t.home.featuredSitesTitle}
+          </h2>
+        </div>
+
+        <div class="mt-5 grid gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-6">
+          {
+            sites.map(({ data: site }) => (
+              <a href={localizePath(`/sites/${site.slug}`, lang)} class="temple-card group flex min-w-0 flex-col overflow-hidden active:scale-[0.99]">
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-sand)]">
+                  <img
+                    src={withBase(site.image)}
+                    alt={getLocalizedText(site.name, lang)}
+                    loading="lazy"
+                    decoding="async"
+                    class="card-photo h-full w-full object-cover"
+                  />
+                  <span class="absolute bottom-2.5 start-2.5 max-w-[calc(100%-1.25rem)] truncate rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[var(--color-accent-soft)] uppercase backdrop-blur-xs">
+                    {getLocalizedText(site.governorate, lang)} · {getLocalizedText(site.era, lang)}
+                  </span>
+                </div>
+                <div class="flex min-w-0 flex-1 flex-col justify-between p-4 sm:p-6">
+                  <div class="min-w-0">
+                    <h3 class="font-editorial text-xl font-bold leading-snug text-[var(--color-primary)] group-hover:text-[var(--color-terracotta)] sm:text-2xl">
+                      {getLocalizedText(site.name, lang)}
+                    </h3>
+                    <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                      {getLocalizedText(site.summary, lang)}
+                    </p>
+                  </div>
+                  <div class="mt-4 flex items-center justify-between gap-2 border-t border-[var(--color-border)]/70 pt-3 text-xs font-medium text-[var(--color-primary)]">
+                    <div class="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
+                      <span class="inline-flex min-w-0 items-center gap-1.5">
+                        <Icon name="clock" size={14} class="shrink-0 text-[var(--color-accent)]" />
+                        <span class="truncate">{getLocalizedText(site.hours, lang)}</span>
+                      </span>
+                      <span class="inline-flex min-w-0 items-center gap-1.5 tabular-nums">
+                        <Icon name="compass" size={14} class="shrink-0 text-[var(--color-accent)]" />
+                        <span class="truncate">{getLocalizedText(site.ticketPrice, lang)}</span>
+                      </span>
+                    </div>
+                    <Icon name="arrow-right" size={15} class="shrink-0 transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                  </div>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 3. Private Day Tours -->
+      <section id="tours-section" class="scroll-mt-24">
+        <div class="border-b border-[var(--color-border)] pb-3.5 sm:pb-4">
+          <p class="editorial-eyebrow">{t.nav.tours}</p>
+          <h2 class="mt-2 font-display text-2xl font-bold leading-tight text-[var(--color-primary)] sm:text-3xl">
+            {t.home.featuredToursTitle}
+          </h2>
+        </div>
+
+        <div class="mt-5 grid gap-4 sm:mt-6 sm:gap-6 md:grid-cols-3">
+          {
+            tours.map(({ data: tour }) => (
+              <a href={localizePath(`/tours/${tour.slug}`, lang)} class="temple-card group flex min-w-0 flex-col overflow-hidden active:scale-[0.99]">
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-sand)]">
+                  <img
+                    src={withBase(tour.image)}
+                    alt={getLocalizedText(tour.title, lang)}
+                    loading="lazy"
+                    decoding="async"
+                    class="card-photo h-full w-full object-cover"
+                  />
+                  <span class="absolute bottom-2.5 end-2.5 rounded-full bg-[var(--color-surface)]/95 px-2.5 py-1 text-xs font-bold tabular-nums text-[var(--color-terracotta)] shadow-xs">
+                    {t.home.fromPrice} <span dir="ltr">${tour.basePriceUsd}</span>
+                  </span>
+                </div>
+                <div class="flex min-w-0 flex-1 flex-col justify-between p-4 sm:p-6">
+                  <div class="min-w-0">
+                    <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[var(--color-ink-muted)]">
+                      <Icon name="compass" size={14} class="shrink-0 text-[var(--color-accent)]" />
+                      <span>{getLocalizedText(tour.startCity, lang)}</span>
+                      <span aria-hidden="true">·</span>
+                      <span class="inline-flex items-center gap-1">
+                        <Icon name="clock" size={14} class="shrink-0 text-[var(--color-accent)]" />
+                        <span>{getLocalizedText(tour.duration, lang)}</span>
+                      </span>
+                    </p>
+                    <h3 class="mt-2 font-editorial text-xl font-bold leading-snug text-[var(--color-primary)] group-hover:text-[var(--color-accent)] sm:text-2xl">
+                      {getLocalizedText(tour.title, lang)}
+                    </h3>
+                    <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                      {getLocalizedText(tour.summary, lang)}
+                    </p>
+                  </div>
+                  <div class="mt-4 flex items-center justify-between gap-2 border-t border-[var(--color-border)]/70 pt-3 text-xs font-semibold text-[var(--color-primary)]">
+                    <span class="inline-flex min-w-0 items-center gap-1.5 truncate">
+                      <Icon name="whatsapp" size={14} class="shrink-0 text-[var(--color-whatsapp)]" />
+                      <span class="truncate">{t.booking.bookWhatsApp}</span>
+                    </span>
+                    <Icon name="arrow-right" size={15} class="shrink-0 transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                  </div>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

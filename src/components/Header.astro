@@ -1,5 +1,6 @@
 ---
 import {
+  EXPLORE_LABELS,
   LOCALES,
   LOCALE_META,
   getTranslations,
@@ -7,9 +8,9 @@ import {
   switchLocalePath,
   withBase,
   type Locale,
-} from '../lib/i18n';
-import { THEME_PRESETS } from '../lib/theme';
-import Icon from './Icon.astro';
+} from "../lib/i18n";
+import { THEME_PRESETS } from "../lib/theme";
+import Icon from "./Icon.astro";
 
 interface Props {
   lang: Locale;
@@ -20,33 +21,31 @@ const t = getTranslations(lang);
 const currentPath = Astro.url.pathname;
 
 const THEME_LABELS: Record<Locale, string> = {
-  en: 'Theme',
-  ar: 'المظهر',
-  fr: 'Thème',
-  de: 'Design',
-  es: 'Tema',
-  it: 'Tema',
-  ru: 'Тема',
-  zh: '主题',
-  ja: 'テーマ',
-  pt: 'Tema',
+  en: "Theme",
+  ar: "المظهر",
+  fr: "Thème",
+  de: "Design",
+  es: "Tema",
+  it: "Tema",
+  ru: "Тема",
+  zh: "主题",
+  ja: "テーマ",
+  pt: "Tema",
 };
 
 const themeLabel = THEME_LABELS[lang];
 
 const navItems = [
-  { href: localizePath('/', lang), label: t.nav.home },
-  { href: localizePath('/routes', lang), label: t.nav.routes },
-  { href: localizePath('/sites', lang), label: t.nav.sites },
-  { href: localizePath('/tours', lang), label: t.nav.tours },
-  { href: localizePath('/plan', lang), label: t.nav.plan },
-  { href: localizePath('/emergency', lang), label: t.nav.emergency },
-  { href: localizePath('/contact', lang), label: t.nav.contact },
+  { href: localizePath("/", lang), label: t.nav.home },
+  { href: localizePath("/explore", lang), label: EXPLORE_LABELS[lang] },
+  { href: localizePath("/plan", lang), label: t.nav.plan },
+  { href: localizePath("/emergency", lang), label: t.nav.emergency },
+  { href: localizePath("/contact", lang), label: t.nav.contact },
 ];
 
 function isCurrent(href: string): boolean {
-  if (href === localizePath('/', lang)) {
-    return currentPath === href || currentPath === href.replace(/\/$/, '');
+  if (href === localizePath("/", lang)) {
+    return currentPath === href || currentPath === href.replace(/\/$/, "");
   }
   return currentPath.startsWith(href);
 }
@@ -55,39 +54,42 @@ function isCurrent(href: string): boolean {
 <header class="site-header sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-canvas)]/95 backdrop-blur-md">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-2.5">
     <a
-      href={localizePath('/', lang)}
+      href={localizePath("/", lang)}
       class="flex min-h-11 min-w-0 shrink items-center gap-2 text-[var(--color-primary)] no-underline sm:gap-2.5"
     >
       <img
-        src={withBase('/favicon.svg')}
+        src={withBase("/favicon.svg")}
         alt=""
         width="32"
         height="32"
         class="h-8 w-8 shrink-0 rounded-lg shadow-xs ring-1 ring-[var(--color-accent)]/40 sm:h-9 sm:w-9"
       />
       <span class="flex min-w-0 flex-col leading-tight">
-        <span class="truncate font-display text-base font-bold tracking-wider sm:text-xl">{t.brand.name}</span>
+        <span class="truncate font-display text-base font-bold tracking-wider sm:text-xl">
+          {t.brand.name}
+        </span>
         <span class="hidden text-[10px] font-medium tracking-[0.2em] text-[var(--color-ink-muted)] uppercase sm:block">
           maatjourneys.com
         </span>
       </span>
     </a>
 
-    <nav aria-label="Primary" class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+    <nav
+      aria-label="Primary"
+      class="flex shrink-0 items-center gap-1.5 sm:gap-2"
+    >
       <ul class="hidden items-center gap-0.5 lg:flex">
-        {
-          navItems.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={isCurrent(item.href) ? 'page' : undefined}
-                class="nav-link inline-flex min-h-11 items-center rounded-lg px-2.5 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sand)]"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+              class="nav-link inline-flex min-h-11 items-center rounded-lg px-2.5 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sand)]"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
 
       <!-- Temple Theme switcher -->
@@ -101,28 +103,35 @@ function isCurrent(href: string): boolean {
         >
           <Icon name="sun" size={15} class="text-[var(--color-accent)]" />
           <span class="hidden sm:inline">{themeLabel}</span>
-          <Icon name="chevron-down" size={14} class="dropdown-chevron opacity-65 transition-transform duration-150" />
+          <Icon
+            name="chevron-down"
+            size={14}
+            class="dropdown-chevron opacity-65 transition-transform duration-150"
+          />
         </button>
 
-        <div id="theme-row-panel" class="hover-dropdown-panel theme-menu-panel" role="group" aria-label={themeLabel}>
+        <div
+          id="theme-row-panel"
+          class="hover-dropdown-panel theme-menu-panel"
+          role="group"
+          aria-label={themeLabel}
+        >
           <div class="flex flex-col gap-0.5">
-            {
-              THEME_PRESETS.map((preset) => (
-                <button
-                  type="button"
-                  data-theme-choice={preset.id}
-                  aria-pressed="false"
-                  class="theme-choice-btn flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sand)] md:min-h-10"
-                >
-                  <span
-                    class="h-3.5 w-3.5 shrink-0 rounded-full border border-black/20"
-                    style={`background: linear-gradient(135deg, ${preset.swatch} 50%, ${preset.accent} 50%);`}
-                    aria-hidden="true"
-                  />
-                  <span>{preset.label}</span>
-                </button>
-              ))
-            }
+            {THEME_PRESETS.map((preset) => (
+              <button
+                type="button"
+                data-theme-choice={preset.id}
+                aria-pressed="false"
+                class="theme-choice-btn flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sand)] md:min-h-10"
+              >
+                <span
+                  class="h-3.5 w-3.5 shrink-0 rounded-full border border-black/20"
+                  style={`background: linear-gradient(135deg, ${preset.swatch} 50%, ${preset.accent} 50%);`}
+                  aria-hidden="true"
+                />
+                <span>{preset.label}</span>
+              </button>
+            ))}
           </div>
         </div>
       </div>
@@ -138,36 +147,47 @@ function isCurrent(href: string): boolean {
         >
           <span class="hidden sm:inline">{LOCALE_META[lang].nativeName}</span>
           <span class="uppercase sm:hidden">{lang}</span>
-          <Icon name="chevron-down" size={14} class="dropdown-chevron opacity-65 transition-transform duration-150" />
+          <Icon
+            name="chevron-down"
+            size={14}
+            class="dropdown-chevron opacity-65 transition-transform duration-150"
+          />
         </button>
 
-        <div id="lang-row-panel" class="hover-dropdown-panel lang-menu-panel" role="group" aria-label={t.nav.language}>
+        <div
+          id="lang-row-panel"
+          class="hover-dropdown-panel lang-menu-panel"
+          role="group"
+          aria-label={t.nav.language}
+        >
           <ul class="grid grid-cols-2 gap-1.5">
-            {
-              LOCALES.map((code) => {
-                const meta = LOCALE_META[code];
-                const active = code === lang;
-                return (
-                  <li class="min-w-0">
-                    <a
-                      href={switchLocalePath(currentPath, code)}
-                      hreflang={code}
-                      dir="ltr"
-                      aria-current={active ? 'true' : undefined}
-                      class:list={[
-                        'flex min-h-11 items-center justify-between gap-2 overflow-hidden rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors md:min-h-10',
-                        active
-                          ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)]'
-                          : 'text-[var(--color-ink)] hover:bg-[var(--color-sand)]',
-                      ]}
-                    >
-                      <span lang={code} dir={meta.dir} class="truncate">{meta.nativeName}</span>
-                      <span class="shrink-0 text-[11px] uppercase opacity-60">{code}</span>
-                    </a>
-                  </li>
-                );
-              })
-            }
+            {LOCALES.map((code) => {
+              const meta = LOCALE_META[code];
+              const active = code === lang;
+              return (
+                <li class="min-w-0">
+                  <a
+                    href={switchLocalePath(currentPath, code)}
+                    hreflang={code}
+                    dir="ltr"
+                    aria-current={active ? "true" : undefined}
+                    class:list={[
+                      "flex min-h-11 items-center justify-between gap-2 overflow-hidden rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors md:min-h-10",
+                      active
+                        ? "bg-[var(--color-primary)] text-[var(--color-on-primary)]"
+                        : "text-[var(--color-ink)] hover:bg-[var(--color-sand)]",
+                    ]}
+                  >
+                    <span lang={code} dir={meta.dir} class="truncate">
+                      {meta.nativeName}
+                    </span>
+                    <span class="shrink-0 text-[11px] uppercase opacity-60">
+                      {code}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>
@@ -181,7 +201,15 @@ function isCurrent(href: string): boolean {
         aria-label={t.nav.menu}
         class="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full bg-[var(--color-primary)] px-3 py-2 text-sm font-semibold text-[var(--color-on-primary)] shadow-2xs transition hover:opacity-95 lg:hidden"
       >
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
           <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
         </svg>
         <span class="hidden sm:inline">{t.nav.menu}</span>
@@ -204,33 +232,31 @@ function isCurrent(href: string): boolean {
         </div>
 
         <ul class="space-y-1">
-          {
-            navItems.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  aria-current={isCurrent(item.href) ? 'page' : undefined}
-                  class="mobile-sheet-link flex min-h-12 items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sand)]"
+          {navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+                class="mobile-sheet-link flex min-h-12 items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sand)]"
+              >
+                <span class="truncate">{item.label}</span>
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  class="shrink-0 opacity-45 rtl:rotate-180"
                 >
-                  <span class="truncate">{item.label}</span>
-                  <svg
-                    aria-hidden="true"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    class="shrink-0 opacity-45 rtl:rotate-180"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </a>
-              </li>
-            ))
-          }
+                  <path
+                    fill-rule="evenodd"
+                    d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </nav>
@@ -239,40 +265,50 @@ function isCurrent(href: string): boolean {
 
 <script>
   // Hover + click + keyboard accessible dropdown behavior
-  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-hover-dropdown]'));
-  const mobileSheet = document.getElementById('mobile-nav-popover');
+  const dropdowns = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-hover-dropdown]"),
+  );
+  const mobileSheet = document.getElementById("mobile-nav-popover");
 
   const THEME_COLORS: Record<string, string> = {
-    'karnak-gold': '#132E47',
-    'nile-night': '#0C1A2A',
-    'aswan-sandstone': '#7D3322',
+    "karnak-gold": "#132E47",
+    "nile-night": "#0C1A2A",
+    "aswan-sandstone": "#7D3322",
   };
 
   function setOpen(dd: HTMLElement, open: boolean) {
-    dd.classList.toggle('is-open', open);
-    const btn = dd.querySelector<HTMLButtonElement>('.dropdown-toggle');
-    btn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    dd.classList.toggle("is-open", open);
+    const btn = dd.querySelector<HTMLButtonElement>(".dropdown-toggle");
+    btn?.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
   function syncThemeButtons(activeTheme: string) {
-    document.querySelectorAll<HTMLButtonElement>('.theme-choice-btn').forEach((btn) => {
-      const isMatch = btn.dataset.themeChoice === activeTheme;
-      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-    });
-    const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    document
+      .querySelectorAll<HTMLButtonElement>(".theme-choice-btn")
+      .forEach((btn) => {
+        const isMatch = btn.dataset.themeChoice === activeTheme;
+        btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+      });
+    const metaTheme = document.querySelector<HTMLMetaElement>(
+      'meta[name="theme-color"]',
+    );
     if (metaTheme && THEME_COLORS[activeTheme]) {
       metaTheme.content = THEME_COLORS[activeTheme];
     }
   }
 
-  const initialTheme = document.documentElement.getAttribute('data-theme') || 'karnak-gold';
+  const initialTheme =
+    document.documentElement.getAttribute("data-theme") || "karnak-gold";
   syncThemeButtons(initialTheme);
 
   dropdowns.forEach((dd) => {
-    const btn = dd.querySelector<HTMLButtonElement>('.dropdown-toggle');
+    const btn = dd.querySelector<HTMLButtonElement>(".dropdown-toggle");
 
-    dd.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'touch' && window.matchMedia('(hover: hover)').matches) {
+    dd.addEventListener("pointerenter", (e) => {
+      if (
+        e.pointerType !== "touch" &&
+        window.matchMedia("(hover: hover)").matches
+      ) {
         dropdowns.forEach((other) => {
           if (other !== dd) setOpen(other, false);
         });
@@ -280,50 +316,52 @@ function isCurrent(href: string): boolean {
       }
     });
 
-    dd.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'touch') {
+    dd.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "touch") {
         setOpen(dd, false);
       }
     });
 
-    btn?.addEventListener('click', () => {
-      const next = !dd.classList.contains('is-open');
+    btn?.addEventListener("click", () => {
+      const next = !dd.classList.contains("is-open");
       dropdowns.forEach((other) => {
         if (other !== dd) setOpen(other, false);
       });
       setOpen(dd, next);
     });
 
-    dd.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
+    dd.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
         setOpen(dd, false);
         btn?.focus();
       }
     });
   });
 
-  mobileSheet?.addEventListener('toggle', () => {
+  mobileSheet?.addEventListener("toggle", () => {
     dropdowns.forEach((dd) => setOpen(dd, false));
   });
 
-  document.addEventListener('click', (e) => {
+  document.addEventListener("click", (e) => {
     const target = e.target as Node | null;
     dropdowns.forEach((dd) => {
       if (target && !dd.contains(target)) setOpen(dd, false);
     });
   });
 
-  document.querySelectorAll<HTMLButtonElement>('.theme-choice-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const theme = btn.dataset.themeChoice;
-      if (!theme) return;
-      document.documentElement.setAttribute('data-theme', theme);
-      syncThemeButtons(theme);
-      try {
-        localStorage.setItem('maat_theme_v1', theme);
-      } catch {}
-      const parent = btn.closest<HTMLElement>('[data-hover-dropdown]');
-      if (parent) setOpen(parent, false);
+  document
+    .querySelectorAll<HTMLButtonElement>(".theme-choice-btn")
+    .forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const theme = btn.dataset.themeChoice;
+        if (!theme) return;
+        document.documentElement.setAttribute("data-theme", theme);
+        syncThemeButtons(theme);
+        try {
+          localStorage.setItem("maat_theme_v1", theme);
+        } catch {}
+        const parent = btn.closest<HTMLElement>("[data-hover-dropdown]");
+        if (parent) setOpen(parent, false);
+      });
     });
-  });
 </script>

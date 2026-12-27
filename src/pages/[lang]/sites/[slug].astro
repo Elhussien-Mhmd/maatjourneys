@@ -101,7 +101,7 @@ const siteName = getLocalizedText(site.name, lang);
       </p>
       <div class="mt-6">
         <a
-          href={localizePath('/routes', lang)}
+          href={`${localizePath('/explore', lang)}#routes-section`}
           class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--color-primary)] px-6 py-2.5 text-sm font-semibold text-[var(--color-on-primary)] transition hover:opacity-90 active:scale-[0.99] sm:w-auto"
         >
           <span>{t.hero.ctaRoutes}</span>
