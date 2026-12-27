@@ -1,9 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../../components/Icon.astro';
-import Map, { type MapPinItem } from '../../components/Map.astro';
-import { DISCOVER_PLACES, type DiscoverCategory } from '../../lib/egypt-discover';
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import Map, { type MapPinItem } from "../../components/Map.astro";
+import {
+  DISCOVER_PLACES,
+  type DiscoverCategory,
+} from "../../lib/egypt-discover";
 import {
   BASE_URL,
   LOCALES,
@@ -12,8 +15,8 @@ import {
   getTranslations,
   withBase,
   type Locale,
-} from '../../lib/i18n';
-import { sanitizePhone } from '../../lib/whatsapp';
+} from "../../lib/i18n";
+import { sanitizePhone } from "../../lib/whatsapp";
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -21,11 +24,11 @@ export function getStaticPaths() {
 
 const lang: Locale = getLocale(Astro.params.lang);
 const t = getTranslations(lang);
-const isAr = lang === 'ar';
+const isAr = lang === "ar";
 
 const [sitesEntries, providersEntries] = await Promise.all([
-  getCollection('sites'),
-  getCollection('providers'),
+  getCollection("sites"),
+  getCollection("providers"),
 ]);
 
 const drivers = providersEntries.map(({ data }) => ({
@@ -35,20 +38,30 @@ const drivers = providersEntries.map(({ data }) => ({
   phone: data.phone,
 }));
 
-const siteBySlug = new globalThis.Map(sitesEntries.map((entry) => [entry.data.slug, entry.data]));
+const siteBySlug = new globalThis.Map(
+  sitesEntries.map((entry) => [entry.data.slug, entry.data]),
+);
 
 const places = DISCOVER_PLACES.map((p) => {
   const site = p.slug ? siteBySlug.get(p.slug) : undefined;
   const label = isAr ? p.ar : site ? getLocalizedText(site.name, lang) : p.en;
-  const city = isAr ? p.cityAr : site ? getLocalizedText(site.governorate, lang) : p.cityEn;
-  const shortDesc = isAr ? p.shortAr : site ? getLocalizedText(site.summary, lang) : p.shortEn;
+  const city = isAr
+    ? p.cityAr
+    : site
+      ? getLocalizedText(site.governorate, lang)
+      : p.cityEn;
+  const shortDesc = isAr
+    ? p.shortAr
+    : site
+      ? getLocalizedText(site.summary, lang)
+      : p.shortEn;
   return {
     ...p,
     label,
     city,
     shortDesc,
     resolvedImage: withBase(p.image),
-    itemType: p.slug ? ('site' as const) : ('custom' as const),
+    itemType: p.slug ? ("site" as const) : ("custom" as const),
   };
 });
 
@@ -57,7 +70,7 @@ const baseMarkers: MapPinItem[] = places.map((p) => ({
   sublabel: p.city,
   lat: p.lat,
   lng: p.lng,
-  type: p.slug ? ('site' as const) : undefined,
+  type: p.slug ? ("site" as const) : undefined,
   category: p.category,
   image: p.resolvedImage,
   description: p.shortDesc,
@@ -66,72 +79,163 @@ const baseMarkers: MapPinItem[] = places.map((p) => ({
 
 const categoryCounts = {
   all: places.length,
-  temples: places.filter((p) => p.category === 'temples').length,
-  museums: places.filter((p) => p.category === 'museums').length,
-  activities: places.filter((p) => p.category === 'activities').length,
+  temples: places.filter((p) => p.category === "temples").length,
+  museums: places.filter((p) => p.category === "museums").length,
+  activities: places.filter((p) => p.category === "activities").length,
 };
 
-const categoryMeta: Record<'all' | DiscoverCategory, { label: string; dotColor: string; count: number }> = {
+const categoryMeta: Record<
+  "all" | DiscoverCategory,
+  { label: string; dotColor: string; count: number }
+> = {
   all: {
     label:
-      lang === 'ar' ? 'الكل' : lang === 'fr' ? 'Tout' : lang === 'de' ? 'Alle' : lang === 'es' ? 'Todo' : lang === 'it' ? 'Tutti' : lang === 'pt' ? 'Todos' : lang === 'ru' ? 'Все' : lang === 'zh' ? '全部' : lang === 'ja' ? 'すべて' : 'All',
-    dotColor: '#173753',
+      lang === "ar"
+        ? "الكل"
+        : lang === "fr"
+          ? "Tout"
+          : lang === "de"
+            ? "Alle"
+            : lang === "es"
+              ? "Todo"
+              : lang === "it"
+                ? "Tutti"
+                : lang === "pt"
+                  ? "Todos"
+                  : lang === "ru"
+                    ? "Все"
+                    : lang === "zh"
+                      ? "全部"
+                      : lang === "ja"
+                        ? "すべて"
+                        : "All",
+    dotColor: "#173753",
     count: categoryCounts.all,
   },
   temples: {
     label:
-      lang === 'ar' ? 'المعابد والآثار' : lang === 'fr' ? 'Temples antiques' : lang === 'de' ? 'Antike Tempel' : lang === 'es' ? 'Templos antiguos' : lang === 'it' ? 'Templi antichi' : lang === 'pt' ? 'Templos antigos' : lang === 'ru' ? 'Древние храмы' : lang === 'zh' ? '古埃及神庙' : lang === 'ja' ? '古代神殿・遺跡' : 'Ancient Temples',
-    dotColor: '#B8862D',
+      lang === "ar"
+        ? "المعابد والآثار"
+        : lang === "fr"
+          ? "Temples antiques"
+          : lang === "de"
+            ? "Antike Tempel"
+            : lang === "es"
+              ? "Templos antiguos"
+              : lang === "it"
+                ? "Templi antichi"
+                : lang === "pt"
+                  ? "Templos antigos"
+                  : lang === "ru"
+                    ? "Древние храмы"
+                    : lang === "zh"
+                      ? "古埃及神庙"
+                      : lang === "ja"
+                        ? "古代神殿・遺跡"
+                        : "Ancient Temples",
+    dotColor: "#B8862D",
     count: categoryCounts.temples,
   },
   museums: {
     label:
-      lang === 'ar' ? 'المتاحف والتاريخ' : lang === 'fr' ? 'Musées & Histoire' : lang === 'de' ? 'Museen & Geschichte' : lang === 'es' ? 'Museos e Historia' : lang === 'it' ? 'Musei e Storia' : lang === 'pt' ? 'Museus e História' : lang === 'ru' ? 'Музеи и история' : lang === 'zh' ? '博物馆与古迹' : lang === 'ja' ? '博物館・歴史地区' : 'Museums & Historic',
-    dotColor: '#A84A2E',
+      lang === "ar"
+        ? "المتاحف والتاريخ"
+        : lang === "fr"
+          ? "Musées & Histoire"
+          : lang === "de"
+            ? "Museen & Geschichte"
+            : lang === "es"
+              ? "Museos e Historia"
+              : lang === "it"
+                ? "Musei e Storia"
+                : lang === "pt"
+                  ? "Museus e História"
+                  : lang === "ru"
+                    ? "Музеи и история"
+                    : lang === "zh"
+                      ? "博物馆与古迹"
+                      : lang === "ja"
+                        ? "博物館・歴史地区"
+                        : "Museums & Historic",
+    dotColor: "#A84A2E",
     count: categoryCounts.museums,
   },
   activities: {
     label:
-      lang === 'ar' ? 'أنشطة وتجارب' : lang === 'fr' ? 'Expériences' : lang === 'de' ? 'Aktivitäten' : lang === 'es' ? 'Actividades' : lang === 'it' ? 'Esperienze' : lang === 'pt' ? 'Atividades' : lang === 'ru' ? 'Впечатления' : lang === 'zh' ? '热门体验' : lang === 'ja' ? 'アクティビティ' : 'Activities',
-    dotColor: '#0E7490',
+      lang === "ar"
+        ? "أنشطة وتجارب"
+        : lang === "fr"
+          ? "Expériences"
+          : lang === "de"
+            ? "Aktivitäten"
+            : lang === "es"
+              ? "Actividades"
+              : lang === "it"
+                ? "Esperienze"
+                : lang === "pt"
+                  ? "Atividades"
+                  : lang === "ru"
+                    ? "Впечатления"
+                    : lang === "zh"
+                      ? "热门体验"
+                      : lang === "ja"
+                        ? "アクティビティ"
+                        : "Activities",
+    dotColor: "#0E7490",
     count: categoryCounts.activities,
   },
 };
 
 const pointWordMap: Record<Locale, string> = {
-  en: 'Point', ar: 'النقطة', fr: 'Point', de: 'Punkt', es: 'Punto', it: 'Punto', ru: 'Точка', zh: '第', ja: 'ポイント', pt: 'Ponto',
+  en: "Point",
+  ar: "النقطة",
+  fr: "Point",
+  de: "Punkt",
+  es: "Punto",
+  it: "Punto",
+  ru: "Точка",
+  zh: "第",
+  ja: "ポイント",
+  pt: "Ponto",
 };
 
 function formatStaticNum(n: number): string {
-  return isAr ? n.toLocaleString('ar-EG') : String(n);
+  return isAr ? n.toLocaleString("ar-EG") : String(n);
 }
 
 const uiLabels = {
   pointWord: pointWordMap[lang],
-  isSuffixPoint: lang === 'zh',
+  isSuffixPoint: lang === "zh",
   pageSubtitle: isAr
-    ? 'اختر محطاتك من الخريطة أو من القائمة بالأسفل لبناء مسار رحلتك في مصر وإرساله مباشرة عبر واتساب.'
-    : 'Pick stops on the map or from the highlights below to build your Egypt route and send it straight on WhatsApp.',
-  topEmptyPrompt: isAr ? 'لا توجد محطات بعد — اضغط على أي معلم' : 'No stops yet — tap any pin to start',
-  routeHeading: isAr ? 'مسار رحلتك المختار' : 'Your Selected Route',
-  browseHeading: isAr ? 'إضافة سريعة للمعالم والتجارب' : 'Quick-Add Places & Experiences',
-  searchPlacesPlaceholder: isAr ? 'ابحث في المعالم...' : 'Filter 32 places...',
-  showAllPlaces: isAr ? 'عرض جميع الأماكن' : 'Show all places',
-  showLessPlaces: isAr ? 'عرض أقل' : 'Show less',
-  clearShort: isAr ? 'مسح' : 'Clear',
-  addPointBtn: isAr ? 'إضافة للمسار' : 'Add to route',
-  addedBadge: isAr ? 'مُضاف' : 'Added',
-  alreadyAddedToast: isAr ? 'مُضاف بالفعل كـ' : 'Already in your route as',
-  addedToast: isAr ? 'تمت الإضافة كـ' : 'Added as',
-  viewOnMap: isAr ? 'عرض على الخريطة' : 'Show on map',
-  customPlaceholder: isAr ? 'أضف فندقاً أو مطاراً أو ملاحظة...' : 'Add a hotel, airport, or custom stop...',
-  addStop: isAr ? 'إضافة' : 'Add',
-  emptyPrompt: isAr ? 'اضغط على أي صورة في الخريطة أو البطاقات لإضافة النقطة ١.' : 'Tap any pin on the map or card to add Point 1.',
-  moveUp: isAr ? 'تحريك لأعلى' : 'Move up',
-  moveDown: isAr ? 'تحريك لأسفل' : 'Move down',
-  removePoint: isAr ? 'حذف النقطة' : 'Remove point',
+    ? "اختر محطاتك من الخريطة أو من القائمة بالأسفل لبناء مسار رحلتك في مصر وإرساله مباشرة عبر واتساب."
+    : "Pick stops on the map or from the highlights below to build your Egypt route and send it straight on WhatsApp.",
+  topEmptyPrompt: isAr
+    ? "لا توجد محطات بعد — اضغط على أي معلم"
+    : "No stops yet — tap any pin to start",
+  routeHeading: isAr ? "مسار رحلتك المختار" : "Your Selected Route",
+  browseHeading: isAr
+    ? "إضافة سريعة للمعالم والتجارب"
+    : "Quick-Add Places & Experiences",
+  searchPlacesPlaceholder: isAr ? "ابحث في المعالم..." : "Filter 32 places...",
+  showAllPlaces: isAr ? "عرض جميع الأماكن" : "Show all places",
+  showLessPlaces: isAr ? "عرض أقل" : "Show less",
+  clearShort: isAr ? "مسح" : "Clear",
+  addPointBtn: isAr ? "إضافة للمسار" : "Add to route",
+  addedBadge: isAr ? "مُضاف" : "Added",
+  alreadyAddedToast: isAr ? "مُضاف بالفعل كـ" : "Already in your route as",
+  addedToast: isAr ? "تمت الإضافة كـ" : "Added as",
+  viewOnMap: isAr ? "عرض على الخريطة" : "Show on map",
+  customPlaceholder: isAr
+    ? "أضف فندقاً أو مطاراً أو ملاحظة..."
+    : "Add a hotel, airport, or custom stop...",
+  addStop: isAr ? "إضافة" : "Add",
+  emptyPrompt: isAr
+    ? "اضغط على أي صورة في الخريطة أو البطاقات لإضافة النقطة ١."
+    : "Tap any pin on the map or card to add Point 1.",
+  moveUp: isAr ? "تحريك لأعلى" : "Move up",
+  moveDown: isAr ? "تحريك لأسفل" : "Move down",
+  removePoint: isAr ? "حذف النقطة" : "Remove point",
   vehicleLabels: {
-    sedan: t.booking.sedan,
     minivan: t.booking.minivan,
     minibus: t.booking.minibus,
   },
@@ -156,7 +260,7 @@ const uiLabels = {
       data-base={BASE_URL}
       data-copied={t.plan.copied}
       data-copy-label={t.plan.copyShareLink}
-      data-default-wa={drivers[0]?.wa || '201009292479'}
+      data-default-wa={drivers[0]?.wa || "201009292479"}
       data-ui={JSON.stringify(uiLabels)}
     >
       <!-- 1. Live Route Arrow Trail + Interactive Egypt Map -->
@@ -168,7 +272,11 @@ const uiLabels = {
             aria-live="polite"
           >
             <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-ink-muted)] whitespace-nowrap">
-              <Icon name="map-pin" size={14} class="shrink-0 text-[var(--color-accent)]" />
+              <Icon
+                name="map-pin"
+                size={14}
+                class="shrink-0 text-[var(--color-accent)]"
+              />
               <span>{uiLabels.topEmptyPrompt}</span>
             </span>
           </div>
@@ -200,44 +308,42 @@ const uiLabels = {
           role="group"
           aria-label="Filter Egypt places by category"
         >
-          {
-            (['all', 'temples', 'museums', 'activities'] as const).map((cat) => {
-              const info = categoryMeta[cat];
-              const isDefault = cat === 'all';
-              return (
-                <button
-                  type="button"
-                  data-cat-filter={cat}
-                  aria-pressed={isDefault ? 'true' : 'false'}
+          {(["all", "temples", "museums", "activities"] as const).map((cat) => {
+            const info = categoryMeta[cat];
+            const isDefault = cat === "all";
+            return (
+              <button
+                type="button"
+                data-cat-filter={cat}
+                aria-pressed={isDefault ? "true" : "false"}
+                class:list={[
+                  "plan-cat-btn inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition tabular-nums",
+                  isDefault
+                    ? "bg-[var(--color-primary)] text-[var(--color-on-primary)]"
+                    : "bg-[var(--color-canvas)]/65 text-[var(--color-ink)] hover:bg-[var(--color-sand)]",
+                ]}
+              >
+                {cat !== "all" && (
+                  <span
+                    class="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-black/15"
+                    style={`background-color: ${info.dotColor};`}
+                    aria-hidden="true"
+                  />
+                )}
+                <span>{info.label}</span>
+                <span
                   class:list={[
-                    'plan-cat-btn inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition tabular-nums',
+                    "cat-count-badge rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none",
                     isDefault
-                      ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)]'
-                      : 'bg-[var(--color-canvas)]/65 text-[var(--color-ink)] hover:bg-[var(--color-sand)]',
+                      ? "bg-white/20 text-white"
+                      : "bg-[var(--color-border)]/50 text-[var(--color-ink-muted)]",
                   ]}
                 >
-                  {cat !== 'all' && (
-                    <span
-                      class="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-black/15"
-                      style={`background-color: ${info.dotColor};`}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span>{info.label}</span>
-                  <span
-                    class:list={[
-                      'cat-count-badge rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none',
-                      isDefault
-                        ? 'bg-white/20 text-white'
-                        : 'bg-[var(--color-border)]/50 text-[var(--color-ink-muted)]',
-                    ]}
-                  >
-                    {formatStaticNum(info.count)}
-                  </span>
-                </button>
-              );
-            })
-          }
+                  {formatStaticNum(info.count)}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -245,23 +351,41 @@ const uiLabels = {
       <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
         <!-- Left (Sticky on desktop): Selected Route Points + Trip Details -->
         <div class="min-w-0 space-y-4 lg:sticky lg:top-20 lg:col-span-5">
-          <section class="temple-card p-4 sm:p-5" aria-labelledby="route-points-heading">
+          <section
+            class="temple-card p-4 sm:p-5"
+            aria-labelledby="route-points-heading"
+          >
             <div class="flex items-center justify-between gap-2 border-b border-[var(--color-border)] pb-3">
-              <h2 id="route-points-heading" class="font-display text-lg font-bold text-[var(--color-primary)] sm:text-xl">
+              <h2
+                id="route-points-heading"
+                class="font-display text-lg font-bold text-[var(--color-primary)] sm:text-xl"
+              >
                 {uiLabels.routeHeading}
               </h2>
-              <span id="points-count-pill" class="rounded-full bg-[var(--color-sand)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-primary)] tabular-nums">
+              <span
+                id="points-count-pill"
+                class="rounded-full bg-[var(--color-sand)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-primary)] tabular-nums"
+              >
                 {formatStaticNum(0)}
               </span>
             </div>
 
-            <div id="points-empty" class="py-5 text-center text-sm text-[var(--color-ink-muted)]">
+            <div
+              id="points-empty"
+              class="py-5 text-center text-sm text-[var(--color-ink-muted)]"
+            >
               {uiLabels.emptyPrompt}
             </div>
 
-            <ol id="points-list" class="mt-3 hidden space-y-2 lg:max-h-[38vh] lg:overflow-y-auto lg:pe-1"></ol>
+            <ol
+              id="points-list"
+              class="mt-3 hidden space-y-2 lg:max-h-[38vh] lg:overflow-y-auto lg:pe-1"
+            ></ol>
 
-            <form id="custom-point-form" class="mt-3.5 flex gap-2 border-t border-[var(--color-border)]/70 pt-3.5">
+            <form
+              id="custom-point-form"
+              class="mt-3.5 flex gap-2 border-t border-[var(--color-border)]/70 pt-3.5"
+            >
               <input
                 id="custom-point-input"
                 name="custom-point"
@@ -283,39 +407,62 @@ const uiLabels = {
           <section class="temple-card p-4 sm:p-5" aria-label={t.booking.title}>
             <div class="grid gap-3 sm:grid-cols-2">
               <div class="min-w-0">
-                <label for="program-date" class="mb-1.5 block text-xs font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase">
+                <label
+                  for="program-date"
+                  class="mb-1.5 block text-xs font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase"
+                >
                   {t.booking.travelDate}
                 </label>
-                <input id="program-date" type="date" class="maat-input min-h-11 text-sm" />
+                <input
+                  id="program-date"
+                  type="date"
+                  class="maat-input min-h-11 text-sm"
+                />
               </div>
 
               <div class="min-w-0">
-                <label for="program-pax" class="mb-1.5 block text-xs font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase">
+                <label
+                  for="program-pax"
+                  class="mb-1.5 block text-xs font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase"
+                >
                   {t.booking.passengers}
                 </label>
                 <select id="program-pax" class="maat-select min-h-11 text-sm">
                   {Array.from({ length: 14 }, (_, i) => i + 1).map((n) => (
-                    <option value={n} selected={n === 2}>{n}</option>
+                    <option value={n} selected={n === 2}>
+                      {n}
+                    </option>
                   ))}
                 </select>
               </div>
 
               <div class="min-w-0">
-                <label for="program-vehicle" class="mb-1.5 block text-xs font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase">
+                <label
+                  for="program-vehicle"
+                  class="mb-1.5 block text-xs font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase"
+                >
                   {t.booking.vehicle}
                 </label>
-                <select id="program-vehicle" class="maat-select min-h-11 text-sm">
-                  <option value="sedan">{t.booking.sedan}</option>
+                <select
+                  id="program-vehicle"
+                  class="maat-select min-h-11 text-sm"
+                >
                   <option value="minivan">{t.booking.minivan}</option>
                   <option value="minibus">{t.booking.minibus}</option>
                 </select>
               </div>
 
               <div class="min-w-0">
-                <label for="program-driver" class="mb-1.5 block text-xs font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase">
+                <label
+                  for="program-driver"
+                  class="mb-1.5 block text-xs font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase"
+                >
                   {t.booking.verifiedProvider}
                 </label>
-                <select id="program-driver" class="maat-select min-h-11 text-sm">
+                <select
+                  id="program-driver"
+                  class="maat-select min-h-11 text-sm"
+                >
                   {drivers.map((d) => (
                     <option value={d.wa}>{d.name}</option>
                   ))}
@@ -323,7 +470,10 @@ const uiLabels = {
               </div>
             </div>
 
-            <div id="plan-actions" class="mt-4 hidden flex-col gap-2.5 border-t border-[var(--color-border)]/70 pt-4">
+            <div
+              id="plan-actions"
+              class="mt-4 hidden flex-col gap-2.5 border-t border-[var(--color-border)]/70 pt-4"
+            >
               <a
                 id="wa-plan-link"
                 href="#"
@@ -342,8 +492,14 @@ const uiLabels = {
                   class="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-3 py-2 text-xs font-semibold text-[var(--color-on-primary)] transition hover:opacity-90 active:scale-[0.99]"
                 >
                   <Icon name="link" size={14} class="copy-icon-link shrink-0" />
-                  <Icon name="check" size={14} class="copy-icon-check hidden shrink-0" />
-                  <span id="copy-plan-label" class="truncate">{t.plan.copyShareLink}</span>
+                  <Icon
+                    name="check"
+                    size={14}
+                    class="copy-icon-check hidden shrink-0"
+                  />
+                  <span id="copy-plan-label" class="truncate">
+                    {t.plan.copyShareLink}
+                  </span>
                 </button>
 
                 <button
@@ -359,14 +515,24 @@ const uiLabels = {
         </div>
 
         <!-- Right: Categorized Photo Gallery with Inline Search & Pagination -->
-        <section class="min-w-0 space-y-4 lg:col-span-7" aria-labelledby="discover-places-heading">
+        <section
+          class="min-w-0 space-y-4 lg:col-span-7"
+          aria-labelledby="discover-places-heading"
+        >
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div class="min-w-0">
-              <h2 id="discover-places-heading" class="font-display text-xl font-bold text-[var(--color-primary)] sm:text-2xl">
+              <h2
+                id="discover-places-heading"
+                class="font-display text-xl font-bold text-[var(--color-primary)] sm:text-2xl"
+              >
                 {uiLabels.browseHeading}
               </h2>
-              <span id="discover-active-label" class="text-xs font-semibold text-[var(--color-ink-muted)]">
-                {categoryMeta.all.label} {formatStaticNum(categoryMeta.all.count)}
+              <span
+                id="discover-active-label"
+                class="text-xs font-semibold text-[var(--color-ink-muted)]"
+              >
+                {categoryMeta.all.label}{" "}
+                {formatStaticNum(categoryMeta.all.count)}
               </span>
             </div>
 
@@ -385,81 +551,91 @@ const uiLabels = {
           </div>
 
           <div id="discover-grid" class="grid gap-3.5 sm:grid-cols-2 sm:gap-4">
-            {
-              places.map((place) => (
-                <article
-                  class="discover-card temple-card group flex min-w-0 flex-col overflow-hidden transition duration-200"
-                  data-category={place.category}
-                  data-place-id={place.id}
-                  data-label={place.label}
-                  data-city={place.city}
-                  data-lat={place.lat}
-                  data-lng={place.lng}
-                  data-slug={place.slug || ''}
-                  data-search={`${place.label} ${place.en} ${place.ar} ${place.city} ${place.shortDesc}`.toLowerCase()}
-                >
-                  <div class="relative aspect-[16/9] w-full overflow-hidden bg-[var(--color-sand)]">
-                    <img
-                      src={place.resolvedImage}
-                      alt={place.label}
-                      loading="lazy"
-                      decoding="async"
-                      class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+            {places.map((place) => (
+              <article
+                class="discover-card temple-card group flex min-w-0 flex-col overflow-hidden transition duration-200"
+                data-category={place.category}
+                data-place-id={place.id}
+                data-label={place.label}
+                data-city={place.city}
+                data-lat={place.lat}
+                data-lng={place.lng}
+                data-slug={place.slug || ""}
+                data-search={`${place.label} ${place.en} ${place.ar} ${place.city} ${place.shortDesc}`.toLowerCase()}
+              >
+                <div class="relative aspect-[16/9] w-full overflow-hidden bg-[var(--color-sand)]">
+                  <img
+                    src={place.resolvedImage}
+                    alt={place.label}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  />
+                  <span class="absolute top-2 start-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-surface)]/92 px-2 py-0.5 text-[11px] font-semibold text-[var(--color-primary)] shadow-xs backdrop-blur-xs">
+                    <span
+                      class="h-2 w-2 shrink-0 rounded-full"
+                      style={`background-color: ${categoryMeta[place.category].dotColor};`}
+                      aria-hidden="true"
                     />
-                    <span class="absolute top-2 start-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-surface)]/92 px-2 py-0.5 text-[11px] font-semibold text-[var(--color-primary)] shadow-xs backdrop-blur-xs">
-                      <span
-                        class="h-2 w-2 shrink-0 rounded-full"
-                        style={`background-color: ${categoryMeta[place.category].dotColor};`}
-                        aria-hidden="true"
+                    <span>{categoryMeta[place.category].label}</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-1 flex-col justify-between gap-2.5 p-3.5 sm:p-4">
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-semibold tracking-wider text-[var(--color-accent)] uppercase">
+                      {place.city}
+                    </p>
+                    <h3 class="mt-0.5 font-editorial text-base font-bold leading-snug text-[var(--color-primary)]">
+                      {place.label}
+                    </h3>
+                    <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--color-ink-muted)]">
+                      {place.shortDesc}
+                    </p>
+                  </div>
+
+                  <div class="flex items-center gap-2 border-t border-[var(--color-border)]/70 pt-2.5">
+                    <button
+                      type="button"
+                      class="place-add-btn inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-3 py-1.5 text-xs font-bold text-[var(--color-on-primary)] transition hover:opacity-90 active:scale-95"
+                      data-label={place.label}
+                      data-city={place.city}
+                      data-lat={place.lat}
+                      data-lng={place.lng}
+                      data-type={place.itemType}
+                      data-slug={place.slug || ""}
+                    >
+                      <Icon
+                        name="plus"
+                        size={13}
+                        class="btn-icon-plus shrink-0"
                       />
-                      <span>{categoryMeta[place.category].label}</span>
-                    </span>
+                      <Icon
+                        name="check"
+                        size={13}
+                        class="btn-icon-check hidden shrink-0"
+                      />
+                      <span class="btn-label">{uiLabels.addPointBtn}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="place-focus-btn inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-primary)] transition hover:border-[var(--color-accent)] hover:bg-[var(--color-sand)] active:scale-95"
+                      data-lat={place.lat}
+                      data-lng={place.lng}
+                      title={uiLabels.viewOnMap}
+                      aria-label={`${uiLabels.viewOnMap}: ${place.label}`}
+                    >
+                      <Icon
+                        name="map-pin"
+                        size={14}
+                        class="shrink-0 text-[var(--color-accent)]"
+                      />
+                    </button>
                   </div>
-
-                  <div class="flex flex-1 flex-col justify-between gap-2.5 p-3.5 sm:p-4">
-                    <div class="min-w-0">
-                      <p class="text-[11px] font-semibold tracking-wider text-[var(--color-accent)] uppercase">
-                        {place.city}
-                      </p>
-                      <h3 class="mt-0.5 font-editorial text-base font-bold leading-snug text-[var(--color-primary)]">
-                        {place.label}
-                      </h3>
-                      <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--color-ink-muted)]">
-                        {place.shortDesc}
-                      </p>
-                    </div>
-
-                    <div class="flex items-center gap-2 border-t border-[var(--color-border)]/70 pt-2.5">
-                      <button
-                        type="button"
-                        class="place-add-btn inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-3 py-1.5 text-xs font-bold text-[var(--color-on-primary)] transition hover:opacity-90 active:scale-95"
-                        data-label={place.label}
-                        data-city={place.city}
-                        data-lat={place.lat}
-                        data-lng={place.lng}
-                        data-type={place.itemType}
-                        data-slug={place.slug || ''}
-                      >
-                        <Icon name="plus" size={13} class="btn-icon-plus shrink-0" />
-                        <Icon name="check" size={13} class="btn-icon-check hidden shrink-0" />
-                        <span class="btn-label">{uiLabels.addPointBtn}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        class="place-focus-btn inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-primary)] transition hover:border-[var(--color-accent)] hover:bg-[var(--color-sand)] active:scale-95"
-                        data-lat={place.lat}
-                        data-lng={place.lng}
-                        title={uiLabels.viewOnMap}
-                        aria-label={`${uiLabels.viewOnMap}: ${place.label}`}
-                      >
-                        <Icon name="map-pin" size={14} class="shrink-0 text-[var(--color-accent)]" />
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              ))
-            }
+                </div>
+              </article>
+            ))}
           </div>
 
           <div class="flex justify-center pt-1">
@@ -485,13 +661,13 @@ const uiLabels = {
   ></div>
 
   <script>
-    const STORAGE_KEY = 'maat_itinerary_v1';
-    const META_KEY = 'maat_program_meta_v1';
-    const DRIVER_ROTATION_KEY = 'maat_next_driver_idx_v1';
+    const STORAGE_KEY = "maat_itinerary_v1";
+    const META_KEY = "maat_program_meta_v1";
+    const DRIVER_ROTATION_KEY = "maat_next_driver_idx_v1";
     const INITIAL_VISIBLE_ALL = 8;
 
     interface PlanItem {
-      type: 'site' | 'route' | 'tour' | 'custom';
+      type: "site" | "route" | "tour" | "custom";
       slug: string;
       label: string;
       city?: string;
@@ -503,58 +679,76 @@ const uiLabels = {
     interface ProgramMeta {
       startDate: string;
       passengers: number;
-      vehicle: 'sedan' | 'minivan' | 'minibus';
+      vehicle: "minivan" | "minibus";
     }
 
-    const root = document.getElementById('plan-root');
-    const topRouteChain = document.getElementById('top-route-chain');
-    const topClearBtn = document.getElementById('top-clear-btn');
-    const pointsCountPill = document.getElementById('points-count-pill');
-    const pointsEmpty = document.getElementById('points-empty');
-    const pointsList = document.getElementById('points-list');
-    const customPointForm = document.getElementById('custom-point-form') as HTMLFormElement | null;
-    const customPointInput = document.getElementById('custom-point-input') as HTMLInputElement | null;
-    const actionsEl = document.getElementById('plan-actions');
-    const copyBtn = document.getElementById('copy-plan-btn');
-    const copyLabel = document.getElementById('copy-plan-label');
-    const copyIconLink = copyBtn?.querySelector('.copy-icon-link');
-    const copyIconCheck = copyBtn?.querySelector('.copy-icon-check');
-    const clearBtn = document.getElementById('clear-plan-btn');
-    const waLink = document.getElementById('wa-plan-link') as HTMLAnchorElement | null;
-    const dateInput = document.getElementById('program-date') as HTMLInputElement | null;
-    const paxSelect = document.getElementById('program-pax') as HTMLSelectElement | null;
-    const vehicleSelect = document.getElementById('program-vehicle') as HTMLSelectElement | null;
-    const driverSelect = document.getElementById('program-driver') as HTMLSelectElement | null;
-    const discoverActiveLabel = document.getElementById('discover-active-label');
-    const discoverSearch = document.getElementById('discover-search') as HTMLInputElement | null;
-    const toggleMoreBtn = document.getElementById('discover-toggle-more');
-    const toastEl = document.getElementById('plan-toast');
+    const root = document.getElementById("plan-root");
+    const topRouteChain = document.getElementById("top-route-chain");
+    const topClearBtn = document.getElementById("top-clear-btn");
+    const pointsCountPill = document.getElementById("points-count-pill");
+    const pointsEmpty = document.getElementById("points-empty");
+    const pointsList = document.getElementById("points-list");
+    const customPointForm = document.getElementById(
+      "custom-point-form",
+    ) as HTMLFormElement | null;
+    const customPointInput = document.getElementById(
+      "custom-point-input",
+    ) as HTMLInputElement | null;
+    const actionsEl = document.getElementById("plan-actions");
+    const copyBtn = document.getElementById("copy-plan-btn");
+    const copyLabel = document.getElementById("copy-plan-label");
+    const copyIconLink = copyBtn?.querySelector(".copy-icon-link");
+    const copyIconCheck = copyBtn?.querySelector(".copy-icon-check");
+    const clearBtn = document.getElementById("clear-plan-btn");
+    const waLink = document.getElementById(
+      "wa-plan-link",
+    ) as HTMLAnchorElement | null;
+    const dateInput = document.getElementById(
+      "program-date",
+    ) as HTMLInputElement | null;
+    const paxSelect = document.getElementById(
+      "program-pax",
+    ) as HTMLSelectElement | null;
+    const vehicleSelect = document.getElementById(
+      "program-vehicle",
+    ) as HTMLSelectElement | null;
+    const driverSelect = document.getElementById(
+      "program-driver",
+    ) as HTMLSelectElement | null;
+    const discoverActiveLabel = document.getElementById(
+      "discover-active-label",
+    );
+    const discoverSearch = document.getElementById(
+      "discover-search",
+    ) as HTMLInputElement | null;
+    const toggleMoreBtn = document.getElementById("discover-toggle-more");
+    const toastEl = document.getElementById("plan-toast");
 
-    const lang = root?.dataset.lang || 'en';
-    const base = root?.dataset.base || '';
-    const defaultWa = root?.dataset.defaultWa || '201009292479';
-    const ui = JSON.parse(root?.dataset.ui || '{}');
+    const lang = root?.dataset.lang || "en";
+    const base = root?.dataset.base || "";
+    const defaultWa = root?.dataset.defaultWa || "201009292479";
+    const ui = JSON.parse(root?.dataset.ui || "{}");
 
     let toastTimer: ReturnType<typeof setTimeout> | undefined;
     function showToast(message: string) {
       if (!toastEl) return;
       toastEl.textContent = message;
-      toastEl.classList.remove('hidden', 'opacity-0');
+      toastEl.classList.remove("hidden", "opacity-0");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toastEl.classList.add('opacity-0');
-        setTimeout(() => toastEl.classList.add('hidden'), 200);
+        toastEl.classList.add("opacity-0");
+        setTimeout(() => toastEl.classList.add("hidden"), 200);
       }, 2200);
     }
 
     function formatNum(n: number): string {
-      return lang === 'ar' ? n.toLocaleString('ar-EG') : String(n);
+      return lang === "ar" ? n.toLocaleString("ar-EG") : String(n);
     }
 
     function pointTitle(n: number): string {
       const formatted = formatNum(n);
       if (ui.isSuffixPoint) return `第 ${formatted} 站`;
-      return `${ui.pointWord || 'Point'} ${formatted}`;
+      return `${ui.pointWord || "Point"} ${formatted}`;
     }
 
     function findExistingIndex(candidate: {
@@ -565,13 +759,15 @@ const uiLabels = {
     }): number {
       const normLabel = candidate.label.trim().toLowerCase();
       return items.findIndex((it) => {
-        if (candidate.slug && it.slug && candidate.slug === it.slug) return true;
-        if (normLabel && it.label.trim().toLowerCase() === normLabel) return true;
+        if (candidate.slug && it.slug && candidate.slug === it.slug)
+          return true;
+        if (normLabel && it.label.trim().toLowerCase() === normLabel)
+          return true;
         if (
-          typeof candidate.lat === 'number' &&
-          typeof candidate.lng === 'number' &&
-          typeof it.lat === 'number' &&
-          typeof it.lng === 'number' &&
+          typeof candidate.lat === "number" &&
+          typeof candidate.lng === "number" &&
+          typeof it.lat === "number" &&
+          typeof it.lng === "number" &&
           Math.abs(candidate.lat - it.lat) < 0.002 &&
           Math.abs(candidate.lng - it.lng) < 0.002
         ) {
@@ -585,11 +781,20 @@ const uiLabels = {
       const existingIdx = findExistingIndex(newItem);
       if (existingIdx !== -1) {
         const existing = items[existingIdx];
-        showToast(`${ui.alreadyAddedToast || 'Already in your route as'} ${pointTitle(existingIdx + 1)}`);
-        if (typeof existing.lat === 'number' && typeof existing.lng === 'number') {
+        showToast(
+          `${ui.alreadyAddedToast || "Already in your route as"} ${pointTitle(existingIdx + 1)}`,
+        );
+        if (
+          typeof existing.lat === "number" &&
+          typeof existing.lng === "number"
+        ) {
           document.dispatchEvent(
-            new CustomEvent('maat:focus-point', {
-              detail: { mapId: 'plan-egypt-map', lat: existing.lat, lng: existing.lng },
+            new CustomEvent("maat:focus-point", {
+              detail: {
+                mapId: "plan-egypt-map",
+                lat: existing.lat,
+                lng: existing.lng,
+              },
             }),
           );
         }
@@ -599,24 +804,27 @@ const uiLabels = {
       items.push(newItem);
       saveItems(items);
       render();
-      showToast(`${ui.addedToast || 'Added as'} ${pointTitle(items.length)}`);
+      showToast(`${ui.addedToast || "Added as"} ${pointTitle(items.length)}`);
       return true;
     }
 
     function createSvgIcon(paths: string[], size = 15): SVGSVGElement {
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('width', String(size));
-      svg.setAttribute('height', String(size));
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('fill', 'none');
-      svg.setAttribute('stroke', 'currentColor');
-      svg.setAttribute('stroke-width', '2');
-      svg.setAttribute('stroke-linecap', 'round');
-      svg.setAttribute('stroke-linejoin', 'round');
-      svg.setAttribute('aria-hidden', 'true');
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("width", String(size));
+      svg.setAttribute("height", String(size));
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
       paths.forEach((d) => {
-        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        p.setAttribute('d', d);
+        const p = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "path",
+        );
+        p.setAttribute("d", d);
         svg.append(p);
       });
       return svg;
@@ -628,7 +836,7 @@ const uiLabels = {
 
     function loadItems(): PlanItem[] {
       const params = new URLSearchParams(window.location.search);
-      const sharedProgram = params.get('program');
+      const sharedProgram = params.get("program");
       if (sharedProgram) {
         try {
           const parsed = JSON.parse(decodeURIComponent(sharedProgram));
@@ -638,7 +846,7 @@ const uiLabels = {
           }
         } catch {}
       }
-      const shared = params.get('items');
+      const shared = params.get("items");
       if (shared) {
         try {
           const parsed = JSON.parse(decodeURIComponent(shared));
@@ -660,7 +868,7 @@ const uiLabels = {
     }
 
     function defaultMeta(): ProgramMeta {
-      return { startDate: '', passengers: 2, vehicle: 'sedan' };
+      return { startDate: "", passengers: 2, vehicle: "minivan" };
     }
 
     function loadMeta(): ProgramMeta {
@@ -681,7 +889,7 @@ const uiLabels = {
 
     let items: PlanItem[] = loadItems();
     let meta: ProgramMeta = loadMeta();
-    let activeCategory = 'all';
+    let activeCategory = "all";
     let showAllGallery = false;
 
     if (dateInput) dateInput.value = meta.startDate;
@@ -705,166 +913,190 @@ const uiLabels = {
     }
 
     function syncMetaInputs() {
-      meta.startDate = dateInput?.value || '';
+      meta.startDate = dateInput?.value || "";
       meta.passengers = Number(paxSelect?.value || 2);
-      meta.vehicle = (vehicleSelect?.value as ProgramMeta['vehicle']) || 'sedan';
+      meta.vehicle =
+        (vehicleSelect?.value as ProgramMeta["vehicle"]) || "minivan";
       saveMeta(meta);
       updateWhatsAppLink();
     }
 
     function updateWhatsAppLink() {
       if (!waLink) return;
-      const lines: string[] = ['Hello Maat Journeys! Here is my custom Egypt route:'];
+      const lines: string[] = [
+        "Hello Maat Journeys! Here is my custom Egypt route:",
+      ];
       if (meta.startDate) lines.push(`Date: ${meta.startDate}`);
       const vehicleLabel = ui.vehicleLabels?.[meta.vehicle] || meta.vehicle;
       lines.push(`Passengers: ${meta.passengers} | Vehicle: ${vehicleLabel}`);
-      lines.push('');
+      lines.push("");
 
       items.forEach((st, idx) => {
         const coords =
-          typeof st.lat === 'number' && typeof st.lng === 'number'
+          typeof st.lat === "number" && typeof st.lng === "number"
             ? ` (https://maps.google.com/?q=${st.lat.toFixed(5)},${st.lng.toFixed(5)})`
-            : '';
+            : "";
         lines.push(`${idx + 1}. ${st.label}${coords}`);
       });
 
       const driverWa = driverSelect?.value || defaultWa;
-      waLink.href = `https://wa.me/${driverWa}?text=${encodeURIComponent(lines.join('\n'))}`;
+      waLink.href = `https://wa.me/${driverWa}?text=${encodeURIComponent(lines.join("\n"))}`;
     }
 
     function syncMapRoute() {
       const mappablePoints = items
-        .filter((it): it is PlanItem & { lat: number; lng: number } =>
-          typeof it.lat === 'number' && typeof it.lng === 'number',
+        .filter(
+          (it): it is PlanItem & { lat: number; lng: number } =>
+            typeof it.lat === "number" && typeof it.lng === "number",
         )
         .map((it) => ({ label: it.label, lat: it.lat, lng: it.lng }));
 
       document.dispatchEvent(
-        new CustomEvent('maat:set-route-points', {
-          detail: { mapId: 'plan-egypt-map', points: mappablePoints },
+        new CustomEvent("maat:set-route-points", {
+          detail: { mapId: "plan-egypt-map", points: mappablePoints },
         }),
       );
     }
 
-    const discoverCards = Array.from(document.querySelectorAll<HTMLElement>('.discover-card'));
+    const discoverCards = Array.from(
+      document.querySelectorAll<HTMLElement>(".discover-card"),
+    );
 
     function syncDiscoverCardStates() {
       discoverCards.forEach((card) => {
         const lat = Number(card.dataset.lat);
         const lng = Number(card.dataset.lng);
         const existingIdx = findExistingIndex({
-          slug: card.dataset.slug || '',
-          label: card.dataset.label || '',
+          slug: card.dataset.slug || "",
+          label: card.dataset.label || "",
           lat,
           lng,
         });
         const isAdded = existingIdx !== -1;
 
-        card.classList.toggle('ring-2', isAdded);
-        card.classList.toggle('ring-[var(--color-accent)]', isAdded);
+        card.classList.toggle("ring-2", isAdded);
+        card.classList.toggle("ring-[var(--color-accent)]", isAdded);
 
-        const btn = card.querySelector<HTMLButtonElement>('.place-add-btn');
+        const btn = card.querySelector<HTMLButtonElement>(".place-add-btn");
         if (!btn) return;
-        const plusIcon = btn.querySelector('.btn-icon-plus');
-        const checkIcon = btn.querySelector('.btn-icon-check');
-        const labelSpan = btn.querySelector('.btn-label');
+        const plusIcon = btn.querySelector(".btn-icon-plus");
+        const checkIcon = btn.querySelector(".btn-icon-check");
+        const labelSpan = btn.querySelector(".btn-label");
 
-        plusIcon?.classList.toggle('hidden', isAdded);
-        checkIcon?.classList.toggle('hidden', !isAdded);
+        plusIcon?.classList.toggle("hidden", isAdded);
+        checkIcon?.classList.toggle("hidden", !isAdded);
 
-        btn.classList.toggle('bg-[var(--color-primary)]', !isAdded);
-        btn.classList.toggle('text-[var(--color-on-primary)]', !isAdded);
-        btn.classList.toggle('bg-[var(--color-accent)]/20', isAdded);
-        btn.classList.toggle('text-[var(--color-primary)]', isAdded);
-        btn.classList.toggle('border', isAdded);
-        btn.classList.toggle('border-[var(--color-accent)]', isAdded);
+        btn.classList.toggle("bg-[var(--color-primary)]", !isAdded);
+        btn.classList.toggle("text-[var(--color-on-primary)]", !isAdded);
+        btn.classList.toggle("bg-[var(--color-accent)]/20", isAdded);
+        btn.classList.toggle("text-[var(--color-primary)]", isAdded);
+        btn.classList.toggle("border", isAdded);
+        btn.classList.toggle("border-[var(--color-accent)]", isAdded);
 
         if (labelSpan) {
           labelSpan.textContent = isAdded
-            ? `${pointTitle(existingIdx + 1)} · ${ui.addedBadge || 'Added'}`
-            : ui.addPointBtn || 'Add to route';
+            ? `${pointTitle(existingIdx + 1)} · ${ui.addedBadge || "Added"}`
+            : ui.addPointBtn || "Add to route";
         }
       });
     }
 
     function applyGalleryFilters() {
-      const q = (discoverSearch?.value || '').trim().toLowerCase();
+      const q = (discoverSearch?.value || "").trim().toLowerCase();
       let matchingCount = 0;
 
       discoverCards.forEach((card) => {
-        const catMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
-        const searchMatch = !q || (card.dataset.search || '').includes(q);
+        const catMatch =
+          activeCategory === "all" || card.dataset.category === activeCategory;
+        const searchMatch = !q || (card.dataset.search || "").includes(q);
         const matches = catMatch && searchMatch;
         if (matches) matchingCount += 1;
 
         const withinLimit =
-          activeCategory !== 'all' || q.length > 0 || showAllGallery || matchingCount <= INITIAL_VISIBLE_ALL;
-        card.classList.toggle('hidden', !(matches && withinLimit));
+          activeCategory !== "all" ||
+          q.length > 0 ||
+          showAllGallery ||
+          matchingCount <= INITIAL_VISIBLE_ALL;
+        card.classList.toggle("hidden", !(matches && withinLimit));
       });
 
       if (toggleMoreBtn) {
-        const canPaginate = activeCategory === 'all' && !q && matchingCount > INITIAL_VISIBLE_ALL;
-        toggleMoreBtn.classList.toggle('hidden', !canPaginate);
-        toggleMoreBtn.classList.toggle('inline-flex', canPaginate);
+        const canPaginate =
+          activeCategory === "all" && !q && matchingCount > INITIAL_VISIBLE_ALL;
+        toggleMoreBtn.classList.toggle("hidden", !canPaginate);
+        toggleMoreBtn.classList.toggle("inline-flex", canPaginate);
         toggleMoreBtn.textContent = showAllGallery
-          ? ui.showLessPlaces || 'Show less'
-          : `${ui.showAllPlaces || 'Show all places'} (${formatNum(matchingCount)})`;
+          ? ui.showLessPlaces || "Show less"
+          : `${ui.showAllPlaces || "Show all places"} (${formatNum(matchingCount)})`;
       }
     }
 
     function renderTopRouteChain() {
       if (!topRouteChain) return;
-      topRouteChain.innerHTML = '';
+      topRouteChain.innerHTML = "";
 
       if (items.length === 0) {
-        const emptyWrap = document.createElement('span');
-        emptyWrap.className = 'inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-ink-muted)] whitespace-nowrap';
-        emptyWrap.textContent = ui.topEmptyPrompt || 'No stops yet — tap any pin to start';
+        const emptyWrap = document.createElement("span");
+        emptyWrap.className =
+          "inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-ink-muted)] whitespace-nowrap";
+        emptyWrap.textContent =
+          ui.topEmptyPrompt || "No stops yet — tap any pin to start";
         topRouteChain.append(emptyWrap);
         return;
       }
 
-      const arrowChar = lang === 'ar' ? '←' : '→';
+      const arrowChar = lang === "ar" ? "←" : "→";
       items.forEach((item, idx) => {
         if (idx > 0) {
-          const arrow = document.createElement('span');
-          arrow.setAttribute('aria-hidden', 'true');
-          arrow.className = 'shrink-0 px-0.5 text-sm font-bold text-[var(--color-accent)]';
+          const arrow = document.createElement("span");
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.className =
+            "shrink-0 px-0.5 text-sm font-bold text-[var(--color-accent)]";
           arrow.textContent = arrowChar;
           topRouteChain.append(arrow);
         }
 
-        const pill = document.createElement('span');
+        const pill = document.createElement("span");
         pill.className =
-          'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-accent)]/60 bg-[var(--color-canvas)]/70 ps-1 pe-1.5 py-0.5 text-xs font-semibold text-[var(--color-primary)] whitespace-nowrap';
+          "inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-accent)]/60 bg-[var(--color-canvas)]/70 ps-1 pe-1.5 py-0.5 text-xs font-semibold text-[var(--color-primary)] whitespace-nowrap";
 
-        const numDot = document.createElement('span');
+        const numDot = document.createElement("span");
         numDot.className =
-          'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-[10px] font-bold text-[var(--color-on-primary)] tabular-nums';
+          "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-[10px] font-bold text-[var(--color-on-primary)] tabular-nums";
         numDot.textContent = formatNum(idx + 1);
         pill.append(numDot);
 
-        const nameBtn = document.createElement('button');
-        nameBtn.type = 'button';
-        nameBtn.className = 'max-w-[8.5rem] truncate text-start hover:underline sm:max-w-[11rem]';
+        const nameBtn = document.createElement("button");
+        nameBtn.type = "button";
+        nameBtn.className =
+          "max-w-[8.5rem] truncate text-start hover:underline sm:max-w-[11rem]";
         nameBtn.textContent = item.label;
-        nameBtn.addEventListener('click', () => {
-          if (typeof item.lat === 'number' && typeof item.lng === 'number') {
+        nameBtn.addEventListener("click", () => {
+          if (typeof item.lat === "number" && typeof item.lng === "number") {
             document.dispatchEvent(
-              new CustomEvent('maat:focus-point', {
-                detail: { mapId: 'plan-egypt-map', lat: item.lat, lng: item.lng, zoom: 10 },
+              new CustomEvent("maat:focus-point", {
+                detail: {
+                  mapId: "plan-egypt-map",
+                  lat: item.lat,
+                  lng: item.lng,
+                  zoom: 10,
+                },
               }),
             );
           }
         });
         pill.append(nameBtn);
 
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[var(--color-terracotta)] hover:bg-[var(--color-sand)]';
-        delBtn.setAttribute('aria-label', `${ui.removePoint || 'Remove'} ${item.label}`);
-        delBtn.append(createSvgIcon(['M18 6 6 18', 'm6 6 12 12'], 11));
-        delBtn.addEventListener('click', () => {
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className =
+          "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[var(--color-terracotta)] hover:bg-[var(--color-sand)]";
+        delBtn.setAttribute(
+          "aria-label",
+          `${ui.removePoint || "Remove"} ${item.label}`,
+        );
+        delBtn.append(createSvgIcon(["M18 6 6 18", "m6 6 12 12"], 11));
+        delBtn.addEventListener("click", () => {
           items.splice(idx, 1);
           saveItems(items);
           render();
@@ -877,103 +1109,136 @@ const uiLabels = {
 
     function render() {
       renderTopRouteChain();
-      if (pointsCountPill) pointsCountPill.textContent = formatNum(items.length);
-      topClearBtn?.classList.toggle('hidden', items.length === 0);
-      topClearBtn?.classList.toggle('inline-flex', items.length > 0);
-      if (pointsEmpty) pointsEmpty.classList.toggle('hidden', items.length > 0);
+      if (pointsCountPill)
+        pointsCountPill.textContent = formatNum(items.length);
+      topClearBtn?.classList.toggle("hidden", items.length === 0);
+      topClearBtn?.classList.toggle("inline-flex", items.length > 0);
+      if (pointsEmpty) pointsEmpty.classList.toggle("hidden", items.length > 0);
 
       if (pointsList) {
-        pointsList.innerHTML = '';
-        pointsList.classList.toggle('hidden', items.length === 0);
+        pointsList.innerHTML = "";
+        pointsList.classList.toggle("hidden", items.length === 0);
 
         items.forEach((item, index) => {
-          const li = document.createElement('li');
+          const li = document.createElement("li");
           li.className =
-            'flex items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)]/55 px-3 py-2.5';
+            "flex items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)]/55 px-3 py-2.5";
 
-          const left = document.createElement('div');
-          left.className = 'flex min-w-0 flex-1 items-center gap-2.5';
+          const left = document.createElement("div");
+          left.className = "flex min-w-0 flex-1 items-center gap-2.5";
 
-          const badge = document.createElement('span');
+          const badge = document.createElement("span");
           badge.className =
-            'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--color-accent)] bg-[var(--color-primary)] text-[11px] font-bold text-[var(--color-on-primary)] tabular-nums';
+            "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--color-accent)] bg-[var(--color-primary)] text-[11px] font-bold text-[var(--color-on-primary)] tabular-nums";
           badge.textContent = formatNum(index + 1);
           left.append(badge);
 
-          const textWrap = document.createElement('div');
-          textWrap.className = 'min-w-0 flex-1';
+          const textWrap = document.createElement("div");
+          textWrap.className = "min-w-0 flex-1";
 
-          if (item.type !== 'custom' && item.slug) {
-            const section = item.type === 'site' ? 'sites' : item.type === 'route' ? 'routes' : 'tours';
-            const link = document.createElement('a');
+          if (item.type !== "custom" && item.slug) {
+            const section =
+              item.type === "site"
+                ? "sites"
+                : item.type === "route"
+                  ? "routes"
+                  : "tours";
+            const link = document.createElement("a");
             link.href = `${base}/${lang}/${section}/${item.slug}/`;
-            link.className = 'block truncate text-sm font-semibold text-[var(--color-primary)] hover:underline';
+            link.className =
+              "block truncate text-sm font-semibold text-[var(--color-primary)] hover:underline";
             link.textContent = item.label;
             textWrap.append(link);
-          } else if (typeof item.lat === 'number' && typeof item.lng === 'number') {
-            const focusBtn = document.createElement('button');
-            focusBtn.type = 'button';
+          } else if (
+            typeof item.lat === "number" &&
+            typeof item.lng === "number"
+          ) {
+            const focusBtn = document.createElement("button");
+            focusBtn.type = "button";
             focusBtn.className =
-              'block max-w-full truncate text-start text-sm font-semibold text-[var(--color-primary)] hover:underline';
+              "block max-w-full truncate text-start text-sm font-semibold text-[var(--color-primary)] hover:underline";
             focusBtn.textContent = item.label;
-            focusBtn.addEventListener('click', () => {
+            focusBtn.addEventListener("click", () => {
               document.dispatchEvent(
-                new CustomEvent('maat:focus-point', {
-                  detail: { mapId: 'plan-egypt-map', lat: item.lat, lng: item.lng, zoom: 10 },
+                new CustomEvent("maat:focus-point", {
+                  detail: {
+                    mapId: "plan-egypt-map",
+                    lat: item.lat,
+                    lng: item.lng,
+                    zoom: 10,
+                  },
                 }),
               );
             });
             textWrap.append(focusBtn);
           } else {
-            const span = document.createElement('span');
-            span.className = 'block truncate text-sm font-semibold text-[var(--color-ink)]';
+            const span = document.createElement("span");
+            span.className =
+              "block truncate text-sm font-semibold text-[var(--color-ink)]";
             span.textContent = item.label;
             textWrap.append(span);
           }
 
           if (item.city) {
-            const cityP = document.createElement('p');
-            cityP.className = 'truncate text-[11px] text-[var(--color-ink-muted)]';
+            const cityP = document.createElement("p");
+            cityP.className =
+              "truncate text-[11px] text-[var(--color-ink-muted)]";
             cityP.textContent = item.city;
             textWrap.append(cityP);
-          } else if (typeof item.lat === 'number' && typeof item.lng === 'number') {
-            const metaP = document.createElement('p');
-            metaP.className = 'text-[11px] text-[var(--color-ink-muted)] tabular-nums';
-            metaP.dir = 'ltr';
+          } else if (
+            typeof item.lat === "number" &&
+            typeof item.lng === "number"
+          ) {
+            const metaP = document.createElement("p");
+            metaP.className =
+              "text-[11px] text-[var(--color-ink-muted)] tabular-nums";
+            metaP.dir = "ltr";
             metaP.textContent = `${item.lat.toFixed(3)}, ${item.lng.toFixed(3)}`;
             textWrap.append(metaP);
           }
 
           left.append(textWrap);
 
-          const controls = document.createElement('div');
-          controls.className = 'flex shrink-0 items-center gap-0.5';
+          const controls = document.createElement("div");
+          controls.className = "flex shrink-0 items-center gap-0.5";
 
           if (items.length > 1) {
-            const upBtn = document.createElement('button');
-            upBtn.type = 'button';
+            const upBtn = document.createElement("button");
+            upBtn.type = "button";
             upBtn.disabled = index === 0;
             upBtn.className =
-              'inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-ink)] transition hover:bg-[var(--color-sand)] disabled:opacity-30';
-            upBtn.setAttribute('aria-label', `${ui.moveUp || 'Move up'} ${pointTitle(index + 1)}`);
-            upBtn.append(createSvgIcon(['m18 15-6-6-6 6'], 14));
-            upBtn.addEventListener('click', () => {
+              "inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-ink)] transition hover:bg-[var(--color-sand)] disabled:opacity-30";
+            upBtn.setAttribute(
+              "aria-label",
+              `${ui.moveUp || "Move up"} ${pointTitle(index + 1)}`,
+            );
+            upBtn.append(createSvgIcon(["m18 15-6-6-6 6"], 14));
+            upBtn.addEventListener("click", () => {
               if (index === 0) return;
-              [items[index - 1], items[index]] = [items[index], items[index - 1]];
+              [items[index - 1], items[index]] = [
+                items[index],
+                items[index - 1],
+              ];
               saveItems(items);
               render();
             });
 
-            const downBtn = document.createElement('button');
-            downBtn.type = 'button';
+            const downBtn = document.createElement("button");
+            downBtn.type = "button";
             downBtn.disabled = index === items.length - 1;
             downBtn.className =
-              'inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-ink)] transition hover:bg-[var(--color-sand)] disabled:opacity-30';
-            downBtn.setAttribute('aria-label', `${ui.moveDown || 'Move down'} ${pointTitle(index + 1)}`);
-            downBtn.append(createSvgIcon(['m6 9 6 6 6-6'], 14));
-            downBtn.addEventListener('click', () => {
+              "inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-ink)] transition hover:bg-[var(--color-sand)] disabled:opacity-30";
+            downBtn.setAttribute(
+              "aria-label",
+              `${ui.moveDown || "Move down"} ${pointTitle(index + 1)}`,
+            );
+            downBtn.append(createSvgIcon(["m6 9 6 6 6-6"], 14));
+            downBtn.addEventListener("click", () => {
               if (index === items.length - 1) return;
-              [items[index + 1], items[index]] = [items[index], items[index + 1]];
+              [items[index + 1], items[index]] = [
+                items[index],
+                items[index + 1],
+              ];
               saveItems(items);
               render();
             });
@@ -981,13 +1246,16 @@ const uiLabels = {
             controls.append(upBtn, downBtn);
           }
 
-          const removeBtn = document.createElement('button');
-          removeBtn.type = 'button';
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
           removeBtn.className =
-            'inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-terracotta)] transition hover:bg-[var(--color-sand)] active:scale-95';
-          removeBtn.setAttribute('aria-label', `${ui.removePoint || 'Remove'} ${pointTitle(index + 1)}`);
-          removeBtn.append(createSvgIcon(['M18 6 6 18', 'm6 6 12 12'], 14));
-          removeBtn.addEventListener('click', () => {
+            "inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-terracotta)] transition hover:bg-[var(--color-sand)] active:scale-95";
+          removeBtn.setAttribute(
+            "aria-label",
+            `${ui.removePoint || "Remove"} ${pointTitle(index + 1)}`,
+          );
+          removeBtn.append(createSvgIcon(["M18 6 6 18", "m6 6 12 12"], 14));
+          removeBtn.addEventListener("click", () => {
             items.splice(index, 1);
             saveItems(items);
             render();
@@ -1000,8 +1268,8 @@ const uiLabels = {
       }
 
       if (actionsEl) {
-        actionsEl.classList.toggle('hidden', items.length === 0);
-        actionsEl.classList.toggle('flex', items.length > 0);
+        actionsEl.classList.toggle("hidden", items.length === 0);
+        actionsEl.classList.toggle("flex", items.length > 0);
       }
 
       syncDiscoverCardStates();
@@ -1010,98 +1278,111 @@ const uiLabels = {
     }
 
     // Category filter buttons
-    const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.plan-cat-btn'));
+    const catButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>(".plan-cat-btn"),
+    );
     function setCategoryFilter(cat: string) {
       activeCategory = cat;
       catButtons.forEach((btn) => {
         const active = btn.dataset.catFilter === cat;
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        btn.classList.toggle('bg-[var(--color-primary)]', active);
-        btn.classList.toggle('text-[var(--color-on-primary)]', active);
-        btn.classList.toggle('bg-[var(--color-canvas)]/65', !active);
-        btn.classList.toggle('text-[var(--color-ink)]', !active);
-        btn.classList.toggle('hover:bg-[var(--color-sand)]', !active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("bg-[var(--color-primary)]", active);
+        btn.classList.toggle("text-[var(--color-on-primary)]", active);
+        btn.classList.toggle("bg-[var(--color-canvas)]/65", !active);
+        btn.classList.toggle("text-[var(--color-ink)]", !active);
+        btn.classList.toggle("hover:bg-[var(--color-sand)]", !active);
 
-        const countBadge = btn.querySelector('.cat-count-badge');
+        const countBadge = btn.querySelector(".cat-count-badge");
         if (countBadge) {
-          countBadge.classList.toggle('bg-white/20', active);
-          countBadge.classList.toggle('text-white', active);
-          countBadge.classList.toggle('bg-[var(--color-border)]/50', !active);
-          countBadge.classList.toggle('text-[var(--color-ink-muted)]', !active);
+          countBadge.classList.toggle("bg-white/20", active);
+          countBadge.classList.toggle("text-white", active);
+          countBadge.classList.toggle("bg-[var(--color-border)]/50", !active);
+          countBadge.classList.toggle("text-[var(--color-ink-muted)]", !active);
         }
 
         if (active && discoverActiveLabel) {
-          discoverActiveLabel.textContent = btn.textContent?.replace(/\s+/g, ' ').trim() || '';
+          discoverActiveLabel.textContent =
+            btn.textContent?.replace(/\s+/g, " ").trim() || "";
         }
       });
 
       applyGalleryFilters();
 
       document.dispatchEvent(
-        new CustomEvent('maat:filter-markers', {
-          detail: { mapId: 'plan-egypt-map', category: cat },
+        new CustomEvent("maat:filter-markers", {
+          detail: { mapId: "plan-egypt-map", category: cat },
         }),
       );
     }
 
     catButtons.forEach((btn) => {
-      btn.addEventListener('click', () => setCategoryFilter(btn.dataset.catFilter || 'all'));
+      btn.addEventListener("click", () =>
+        setCategoryFilter(btn.dataset.catFilter || "all"),
+      );
     });
 
-    discoverSearch?.addEventListener('input', applyGalleryFilters);
+    discoverSearch?.addEventListener("input", applyGalleryFilters);
 
-    toggleMoreBtn?.addEventListener('click', () => {
+    toggleMoreBtn?.addEventListener("click", () => {
       showAllGallery = !showAllGallery;
       applyGalleryFilters();
     });
 
     // Quick-add buttons on photo cards (strictly prevents duplicates)
-    document.querySelectorAll<HTMLButtonElement>('.place-add-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const label = btn.dataset.label || '';
-        const city = btn.dataset.city || '';
-        const lat = Number(btn.dataset.lat);
-        const lng = Number(btn.dataset.lng);
-        const type = (btn.dataset.type as PlanItem['type']) || 'custom';
-        const slug = btn.dataset.slug || '';
-        const added = addPointUnique({ type, slug, label, city, lat, lng });
-        if (added) {
+    document
+      .querySelectorAll<HTMLButtonElement>(".place-add-btn")
+      .forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const label = btn.dataset.label || "";
+          const city = btn.dataset.city || "";
+          const lat = Number(btn.dataset.lat);
+          const lng = Number(btn.dataset.lng);
+          const type = (btn.dataset.type as PlanItem["type"]) || "custom";
+          const slug = btn.dataset.slug || "";
+          const added = addPointUnique({ type, slug, label, city, lat, lng });
+          if (added) {
+            document.dispatchEvent(
+              new CustomEvent("maat:focus-point", {
+                detail: { mapId: "plan-egypt-map", lat, lng },
+              }),
+            );
+          }
+        });
+      });
+
+    document
+      .querySelectorAll<HTMLButtonElement>(".place-focus-btn")
+      .forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lat = Number(btn.dataset.lat);
+          const lng = Number(btn.dataset.lng);
           document.dispatchEvent(
-            new CustomEvent('maat:focus-point', {
-              detail: { mapId: 'plan-egypt-map', lat, lng },
+            new CustomEvent("maat:focus-point", {
+              detail: { mapId: "plan-egypt-map", lat, lng, zoom: 10 },
             }),
           );
-        }
+          document
+            .getElementById("plan-map-section")
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
       });
-    });
-
-    document.querySelectorAll<HTMLButtonElement>('.place-focus-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const lat = Number(btn.dataset.lat);
-        const lng = Number(btn.dataset.lng);
-        document.dispatchEvent(
-          new CustomEvent('maat:focus-point', {
-            detail: { mapId: 'plan-egypt-map', lat, lng, zoom: 10 },
-          }),
-        );
-        document.getElementById('plan-map-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
 
     // Map click / landmark pin / search selection (strictly prevents duplicates)
-    document.addEventListener('maat:map-select', (ev: Event) => {
-      const detail = (ev as CustomEvent<{
-        mapId: string;
-        label: string;
-        sublabel?: string;
-        lat: number;
-        lng: number;
-        type?: string;
-        slug?: string;
-        selectionId?: number;
-        isUpdate?: boolean;
-      }>).detail;
-      if (!detail || detail.mapId !== 'plan-egypt-map') return;
+    document.addEventListener("maat:map-select", (ev: Event) => {
+      const detail = (
+        ev as CustomEvent<{
+          mapId: string;
+          label: string;
+          sublabel?: string;
+          lat: number;
+          lng: number;
+          type?: string;
+          slug?: string;
+          selectionId?: number;
+          isUpdate?: boolean;
+        }>
+      ).detail;
+      if (!detail || detail.mapId !== "plan-egypt-map") return;
 
       if (detail.isUpdate && detail.selectionId !== undefined) {
         const target = items.find((it) => it._selId === detail.selectionId);
@@ -1113,14 +1394,16 @@ const uiLabels = {
         return;
       }
 
-      const itemType: PlanItem['type'] =
-        detail.type === 'site' || detail.type === 'route' || detail.type === 'tour'
+      const itemType: PlanItem["type"] =
+        detail.type === "site" ||
+        detail.type === "route" ||
+        detail.type === "tour"
           ? detail.type
-          : 'custom';
+          : "custom";
 
       addPointUnique({
         type: itemType,
-        slug: itemType === 'custom' ? '' : (detail.slug || ''),
+        slug: itemType === "custom" ? "" : detail.slug || "",
         label: detail.label,
         city: detail.sublabel || undefined,
         lat: detail.lat,
@@ -1129,21 +1412,21 @@ const uiLabels = {
       });
     });
 
-    customPointForm?.addEventListener('submit', (e) => {
+    customPointForm?.addEventListener("submit", (e) => {
       e.preventDefault();
-      const val = customPointInput?.value.trim() || '';
+      const val = customPointInput?.value.trim() || "";
       if (!val) return;
-      if (addPointUnique({ type: 'custom', slug: '', label: val })) {
-        if (customPointInput) customPointInput.value = '';
+      if (addPointUnique({ type: "custom", slug: "", label: val })) {
+        if (customPointInput) customPointInput.value = "";
       }
     });
 
-    dateInput?.addEventListener('change', syncMetaInputs);
-    paxSelect?.addEventListener('change', syncMetaInputs);
-    vehicleSelect?.addEventListener('change', syncMetaInputs);
-    driverSelect?.addEventListener('change', updateWhatsAppLink);
+    dateInput?.addEventListener("change", syncMetaInputs);
+    paxSelect?.addEventListener("change", syncMetaInputs);
+    vehicleSelect?.addEventListener("change", syncMetaInputs);
+    driverSelect?.addEventListener("change", updateWhatsAppLink);
 
-    waLink?.addEventListener('click', () => {
+    waLink?.addEventListener("click", () => {
       if (!driverSelect || driverSelect.options.length <= 1) return;
       const count = driverSelect.options.length;
       const nextIdx = (driverSelect.selectedIndex + 1) % count;
@@ -1156,19 +1439,26 @@ const uiLabels = {
       }, 250);
     });
 
-    copyBtn?.addEventListener('click', async () => {
+    copyBtn?.addEventListener("click", async () => {
       const url = new URL(window.location.href);
-      url.searchParams.delete('items');
-      url.searchParams.set('program', encodeURIComponent(JSON.stringify({ items: stripTransient(items), meta })));
+      url.searchParams.delete("items");
+      url.searchParams.set(
+        "program",
+        encodeURIComponent(
+          JSON.stringify({ items: stripTransient(items), meta }),
+        ),
+      );
       try {
         await navigator.clipboard.writeText(url.toString());
-        if (copyLabel) copyLabel.textContent = root?.dataset.copied || 'Copied!';
-        copyIconLink?.classList.add('hidden');
-        copyIconCheck?.classList.remove('hidden');
+        if (copyLabel)
+          copyLabel.textContent = root?.dataset.copied || "Copied!";
+        copyIconLink?.classList.add("hidden");
+        copyIconCheck?.classList.remove("hidden");
         setTimeout(() => {
-          if (copyLabel) copyLabel.textContent = root?.dataset.copyLabel || 'Copy link';
-          copyIconLink?.classList.remove('hidden');
-          copyIconCheck?.classList.add('hidden');
+          if (copyLabel)
+            copyLabel.textContent = root?.dataset.copyLabel || "Copy link";
+          copyIconLink?.classList.remove("hidden");
+          copyIconCheck?.classList.add("hidden");
         }, 2500);
       } catch {}
     });
@@ -1176,21 +1466,21 @@ const uiLabels = {
     function clearAllPoints() {
       items = [];
       meta = defaultMeta();
-      if (dateInput) dateInput.value = '';
-      if (paxSelect) paxSelect.value = '2';
-      if (vehicleSelect) vehicleSelect.value = 'sedan';
+      if (dateInput) dateInput.value = "";
+      if (paxSelect) paxSelect.value = "2";
+      if (vehicleSelect) vehicleSelect.value = "minivan";
       saveItems(items);
       saveMeta(meta);
-      window.history.replaceState({}, '', window.location.pathname);
+      window.history.replaceState({}, "", window.location.pathname);
       render();
     }
 
-    clearBtn?.addEventListener('click', clearAllPoints);
-    topClearBtn?.addEventListener('click', clearAllPoints);
+    clearBtn?.addEventListener("click", clearAllPoints);
+    topClearBtn?.addEventListener("click", clearAllPoints);
 
-    document.addEventListener('maat:map-ready', (ev: Event) => {
+    document.addEventListener("maat:map-ready", (ev: Event) => {
       const detail = (ev as CustomEvent<{ mapId: string }>).detail;
-      if (detail?.mapId === 'plan-egypt-map') syncMapRoute();
+      if (detail?.mapId === "plan-egypt-map") syncMapRoute();
     });
 
     applyGalleryFilters();

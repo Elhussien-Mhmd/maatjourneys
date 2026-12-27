@@ -43,8 +43,7 @@ function splitVehicleLabel(raw: string): { name: string; capacity: string } {
 }
 
 const vehicleOptions = [
-  { value: 'sedan', ...splitVehicleLabel(t.booking.sedan), price: pricing.sedan, checked: true },
-  { value: 'minivan', ...splitVehicleLabel(t.booking.minivan), price: pricing.minivan, checked: false },
+  { value: 'minivan', ...splitVehicleLabel(t.booking.minivan), price: pricing.minivan, checked: true },
   { value: 'minibus', ...splitVehicleLabel(t.booking.minibus), price: pricing.minibus, checked: false },
 ];
 ---
@@ -209,7 +208,7 @@ const vehicleOptions = [
           class="estimate-output font-display text-2xl font-bold text-[var(--color-primary)] tabular-nums sm:text-3xl"
           aria-live="polite"
         >
-          ${pricing.sedan}
+          ${pricing.minivan}
         </output>
       </div>
       <p class="mt-1 text-xs leading-relaxed text-[var(--color-ink-muted)]">{t.booking.estimateDisclaimer}</p>
@@ -307,7 +306,7 @@ const vehicleOptions = [
 
     function compute() {
       const fd = new FormData(form);
-      const vehicle = (fd.get('vehicle') as VehicleType) || 'sedan';
+      const vehicle = (fd.get('vehicle') as VehicleType) || 'minivan';
       const roundTrip = fd.get('roundTrip') === 'true';
       const withGuide = fd.get('withGuide') === 'true';
       const currency = ((fd.get('currency') as CurrencyCode) || 'USD') as CurrencyCode;

@@ -55,7 +55,6 @@ export function formatMoney(
 }
 
 export function recommendedVehicleForPassengers(passengers: number): VehicleType {
-  if (passengers <= 3) return 'sedan';
   if (passengers <= 7) return 'minivan';
   return 'minibus';
 }
