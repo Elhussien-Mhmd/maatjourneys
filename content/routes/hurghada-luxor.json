@@ -39,14 +39,29 @@
     "minibus": 160
   },
   "coordinates": {
-    "from": [27.2579, 33.8116],
-    "to": [25.6872, 32.6396]
+    "from": [
+      27.2579,
+      33.8116
+    ],
+    "to": [
+      25.6872,
+      32.6396
+    ]
   },
   "highlights": [
-    { "en": "Red Sea mountain pass scenery through Safaga and Qena", "ar": "مناظر جبال البحر الأحمر عبر سفاجا وقنا", "fr": "Paysages montagneux via Safaga et Qena" },
-    { "en": "Optional stop at Dendera Temple near Qena", "ar": "توقف اختياري في معبد دندرة قرب قنا", "fr": "Arrêt optionnel au temple de Dendérah" }
+    {
+      "en": "Red Sea mountain pass scenery through Safaga and Qena",
+      "ar": "مناظر جبال البحر الأحمر عبر سفاجا وقنا",
+      "fr": "Paysages montagneux via Safaga et Qena"
+    },
+    {
+      "en": "Optional stop at Dendera Temple near Qena",
+      "ar": "توقف اختياري في معبد دندرة قرب قنا",
+      "fr": "Arrêt optionnel au temple de Dendérah"
+    }
   ],
-  "providerIds": ["thebes-wheel-luxor"],
+  "providerIds": [
+    "thebes-wheel-luxor"
+  ],
   "image": "/images/tours/luxor-west-east-bank.jpg"
 }
-
